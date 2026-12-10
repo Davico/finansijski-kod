@@ -1,5 +1,6 @@
 // Generiše statičke HTML stranice iz zajedničkog layout-a.  Pokretanje: node build.mjs
 import { writeFileSync } from 'node:fs';
+import { ILL, SCENE, PHOTO } from './illustrations.mjs';
 
 const SRC = {
   bolovanje: 'https://biznis.rs/vesti/srbija/kako-preduzetnik-moze-da-otvori-bolovanje/',
@@ -10,12 +11,6 @@ const SRC = {
 
 const NAV = [['index.html', 'Početna'], ['provera.html', 'Provera'], ['alati.html', 'Alati'], ['edukacija.html', 'Edukacija'], ['o-meni.html', 'O meni']];
 
-const ICON = {
-  zaposlen: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="13" width="28" height="20" rx="4" fill="#8fd3ff"/><path d="M15 13v-3a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3" stroke="#0a2540" stroke-width="2.4" fill="none"/><rect x="6" y="20" width="28" height="3" fill="#0a2540" opacity=".25"/></svg>',
-  pausalac: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="20" rx="3" fill="#8fd3ff"/><path d="M14 15l-4 3 4 3M26 15l4 3-4 3M22 13l-4 10" stroke="#0a2540" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="30" width="16" height="3" rx="1.5" fill="#0a2540"/></svg>',
-  roditelj: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="11" r="5" fill="#0a2540"/><path d="M5 34c0-7 4-12 9-12s9 5 9 12z" fill="#8fd3ff"/><circle cx="28" cy="18" r="4" fill="#0a2540"/><path d="M21 34c0-5 3-9 7-9s7 4 7 9z" fill="#8fd3ff" opacity=".7"/></svg>',
-  penzija: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#8fd3ff"/><path d="M20 11v9l6 4" stroke="#0a2540" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>'
-};
 
 const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
 <html lang="sr-Latn">
@@ -33,8 +28,9 @@ const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
 <body>
 <div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#8fd3ff"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#0a2540" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#0a2540"/></svg>Finansijski kod</a>
-  <nav class="main" aria-label="Glavna navigacija">${NAV.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<a class="cta" href="kontakt.html"${file === 'kontakt.html' ? ' aria-current="page"' : ''}>Zakaži razgovor</a></nav>
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija">${NAV.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
 </div></header>
 <main>
 ${body}
@@ -74,22 +70,35 @@ const sampleReport = `<div class="report" aria-label="Primer finansijskog pregle
 
 pages['index.html'] = {
   title: 'Finansijski kod',
-  search: 'Edukativna platforma o ličnim finansijama u Srbiji sa besplatnim alatima, proverom finansijskog redosleda u 7 koraka i člancima. Za zaposlene, paušalce i preduzetnike, roditelje i one pred penziju. Tamnoplavi i beli dizajn sa primerom finansijskog izveštaja.',
-  body: `<section class="band dark"><div class="wrap hero">
+  search: 'Edukativna platforma o ličnim finansijama u Srbiji sa besplatnim alatima, proverom finansijskog redosleda u 7 koraka i člancima. Za zaposlene, paušalce i preduzetnike, roditelje i one pred penziju. Svetao, topao dizajn sa primerom finansijskog izveštaja, ilustracijama i mestom za fotografiju savetnika.',
+  body: `<section class="band"><div class="wrap hero">
   <div>
     <div class="kicker">Finansijsko planiranje, pošteno i sa brojevima</div>
     <h1>Tvoj novac, posložen pravim redom.</h1>
-    <p class="lead" style="color:#cfe0f0">Besplatni alati i edukacija pokazuju gde si danas i koji je tvoj sledeći korak. Kada ti zatreba, plan pravimo zajedno, sa svim troškovima na stolu.</p>
+    <p class="lead">Besplatni alati i edukacija pokazuju gde si danas i koji je tvoj sledeći korak. Kada ti zatreba, plan pravimo zajedno, sa svim troškovima na stolu.</p>
     <div class="actions"><a class="btn" href="provera.html">Pokreni proveru, 2 minuta</a><a class="btn ghost" href="alati.html">Pogledaj alate</a></div>
     <ul class="trust"><li>Bez prodaje na prvom razgovoru</li><li>Svaka naknada na stolu</li><li>Tvoji odgovori ostaju kod tebe</li></ul>
   </div>
-  <div>${sampleReport}</div>
+  <div class="hero-art"><div class="blob"></div>${sampleReport}</div>
+</div></section>
+
+<section class="band paper"><div class="wrap person">
+  <div class="photo">${PHOTO}<span>Mesto za fotografiju</span></div>
+  <div>
+    <p class="quote">„Petnaest godina pravim softver. Naučio sam da visok prihod nije isto što i sigurnost. Sada pomažem ljudima da im novac radi kao dobro napravljen sistem.“</p>
+    <p class="mute" style="margin:0">David, finansijski savetnik u pripremi, Novi Sad · <a href="o-meni.html">više o meni</a></p>
+  </div>
+  <div class="money">
+    <h3>Kako zarađujem</h3>
+    <p>Saradnik sam WVP-a. Kada izabereš proizvod koji WVP nudi, proviziju plaća osiguravajuća kuća ili društvo za upravljanje fondom.</p>
+    <p style="margin:0">Za razgovor ne plaćaš ništa. Pišem to ovde, a ne u sitnim slovima, jer poverenje počinje od toga.</p>
+  </div>
 </div></section>
 
 <section class="band"><div class="wrap">
   <h2>Šta te najbolje opisuje?</h2>
   <p class="mute">Put od 7 koraka je isti za sve. Menja se naglasak: šta je hitno, šta može da sačeka i koliki rizik ima smisla.</p>
-  <div class="segs">${SEGCARDS.map(([h, k, t, d]) => `<a class="seg-card" href="${h}">${ICON[k]}<h3>${t}</h3><p>${d}</p><span class="go">Pogledaj plan →</span></a>`).join('')}</div>
+  <div class="segs">${SEGCARDS.map(([h, k, t, d]) => `<a class="seg-card" href="${h}"><div class="ill">${ILL[k]}</div><div class="txt"><h3>${t}</h3><p>${d}</p><span class="go">Pogledaj plan →</span></div></a>`).join('')}</div>
 </div></section>
 
 <section class="band tint"><div class="wrap runway">
@@ -102,7 +111,7 @@ pages['index.html'] = {
     </div>
     <p class="note">Za paušalce postoji <a href="alati.html#bez-prihoda">napredna verzija</a> sa naknadom od RFZO i doprinosima.</p>
   </div>
-  <div class="out" style="background:var(--bg)" aria-live="polite">
+  <div class="out" style="background:var(--card)" aria-live="polite">
     <div class="mute small">Tvoja rezerva traje</div>
     <div class="big" id="rw-out">0</div>
     <div class="cells" id="rw-cells"></div>
@@ -115,22 +124,7 @@ pages['index.html'] = {
   <h2>Redosled je važniji od proizvoda</h2>
   <p class="mute">Najčešća finansijska greška nije loš izbor fonda, nego pogrešan redosled: ulaganje pre rezerve, štednja pre zaštite prihoda.</p>
   <div class="route" data-route=""></div>
-  <div class="actions"><a class="btn solid" href="provera.html">Proveri gde si na putu</a></div>
-</div></section>
-
-<section class="band tint"><div class="wrap person">
-  <div class="avatar" aria-hidden="true">D</div>
-  <div>
-    <h2>Ko stoji iza ovoga</h2>
-    <p>Ja sam David. Petnaest godina pravim softver i radim kao samostalac. Na svojoj koži sam naučio da visok prihod nije isto što i sigurnost, pa sam ozbiljno učio finansije, između ostalog na kursu Radeta Rakočevića.</p>
-    <p>Danas pomažem ljudima da im finansije rade kao dobro napravljen sistem: jasno, sa rezervom i bez skrivenih troškova.</p>
-    <a href="o-meni.html">Više o meni →</a>
-  </div>
-  <div class="money">
-    <h3>Kako zarađujem</h3>
-    <p>Saradnik sam WVP-a. Kada izabereš proizvod koji WVP nudi, provizija dolazi od osiguravajuće kuće ili društva za upravljanje fondom.</p>
-    <p>Za razgovor ne plaćaš ništa. Pišem ovo ovde, a ne u sitnim slovima, jer poverenje počinje od toga.</p>
-  </div>
+  <div class="actions"><a class="btn" href="provera.html">Proveri gde si na putu</a></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -158,10 +152,13 @@ pages['index.html'] = {
   </ul>
 </div></section>
 
-<section class="band"><div class="wrap" style="text-align:center">
-  <h2>Kada poželiš, razgovaramo</h2>
-  <p class="mute" style="margin:0 auto 18px">45 minuta, uživo u Novom Sadu ili online. Na prvom razgovoru se ništa ne potpisuje.</p>
-  <a class="btn solid" href="kontakt.html">Zakaži besplatan pregled</a>
+<section class="band"><div class="wrap closing">
+  <div class="scene">${SCENE}</div>
+  <div>
+    <h2>Kada poželiš, razgovaramo uz kafu</h2>
+    <p class="mute">45 minuta, uživo u Novom Sadu ili online. Pogledamo gde si, šta je sledeći korak i šta te koliko košta. Na prvom razgovoru se ništa ne potpisuje.</p>
+    <div class="actions"><a class="btn" href="kontakt.html">Zakaži besplatan pregled</a><a class="btn ghost" href="provera.html">Prvo ću sam da proverim</a></div>
+  </div>
 </div></section>`
 };
 
@@ -183,7 +180,7 @@ pages['provera.html'] = {
       <div id="rep-list"></div>
       <div class="next" id="rep-next"></div>
     </div>
-    <div class="actions"><a class="btn solid" href="kontakt.html">Prođimo pregled zajedno</a><button class="btn ghost" type="button" id="rep-copy">Kopiraj</button><button class="btn ghost" type="button" id="rep-reset">Počni ispočetka</button></div>
+    <div class="actions"><a class="btn" href="kontakt.html">Prođimo pregled zajedno</a><button class="btn ghost" type="button" id="rep-copy">Kopiraj</button><button class="btn ghost" type="button" id="rep-reset">Počni ispočetka</button></div>
     <p class="small mute" id="rep-msg"></p>
   </aside>
 </div></section>`
@@ -203,8 +200,8 @@ pages['alati.html'] = {
     <div>
       <h2>Koliko dugo možeš bez prihoda</h2>
       <p class="mute">Za preduzetnike i paušalce: prvih 30 dana bolovanja su na tvoj teret, a doprinosi se i dalje plaćaju (<a href="${SRC.bolovanje}">Biznis.rs</a>). Od 31. dana stiže naknada od RFZO.</p>
-      <div class="grid2">${f('g-exp', 'Mesečni troškovi života', 180000, 'RSD', 'step="5000"')}${f('g-con', 'Doprinosi i obaveze dok ne radiš', 25000, 'RSD', 'step="1000"')}${f('g-res', 'Ušteđevina dostupna odmah', 400000, 'RSD', 'step="10000"')}${f('g-st', 'Naknada RFZO od 31. dana, bruto', 60000, 'RSD', 'step="5000"')}
-        <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div>${f('g-ins', 'Mesečna isplata iz pokrića prihoda', 0, 'RSD', 'step="5000"')}</div>
+      <div class="grid2">${f('g-exp', 'Mesečni troškovi života', 180000, 'RSD', 'step="5000"')}${f('g-con', 'Doprinosi dok ne radiš', 25000, 'RSD', 'step="1000"')}${f('g-res', 'Dostupna ušteđevina', 400000, 'RSD', 'step="10000"')}${f('g-st', 'RFZO naknada od 31. dana', 60000, 'RSD', 'step="5000"')}
+        <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div>${f('g-ins', 'Isplata iz pokrića prihoda', 0, 'RSD', 'step="5000"')}</div>
       <p class="note">Kod bolesti ili povrede van rada naknada je po pravilu 65% osnova, a osnov je prosek iz prethodnih 12 meseci (<a href="https://www.novosti.rs/ekonomija/vesti/1639522/plata-bolovanje-odlazak-bolovanje-znaci-automatski-zaposleni-primiti-punu-platu">Novosti</a>). Kod preduzetnika je to osnovica na koju plaća doprinose, ne stvarni prihod, a doprinosi za zdravstveno se plaćaju i iz naknade. Tačan iznos potvrdi sa knjigovođom; ovde unesi procenu.</p>
     </div>
     <div class="out darkout" aria-live="polite">
@@ -234,7 +231,7 @@ pages['alati.html'] = {
     <div>
       <h2>Koliko košta čekanje</h2>
       <p class="mute">Isti mesečni iznos, isti prinos, samo kasniji početak.</p>
-      <div class="grid2">${f('w-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('w-age', 'Tvoje godine', 32, '', 'min="18" max="64"')}${f('w-d', 'Odlažeš početak', 5, 'god.', 'max="20"')}${f('w-r', 'Realni godišnji prinos, iznad inflacije', 4, '%', 'step="0.5" max="10"')}</div>
+      <div class="grid2">${f('w-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('w-age', 'Tvoje godine', 32, '', 'min="18" max="64"')}${f('w-d', 'Odlažeš početak', 5, 'god.', 'max="20"')}${f('w-r', 'Realni prinos godišnje', 4, '%', 'step="0.5" max="10"')}</div>
       <p class="note">Ulaganje do 65. godine, iznosi u današnjem novcu. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan. Naknade i porezi nisu uračunati.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -247,7 +244,7 @@ pages['alati.html'] = {
     <div>
       <h2>Koliko te koštaju naknade</h2>
       <p class="mute">Uporedi bilo koje tri opcije po ukupnoj godišnjoj naknadi sa dokumenata proizvoda.</p>
-      <div class="grid2">${f('f-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('f-y', 'Period', 20, 'god.', 'max="40"')}${f('f-r', 'Prinos pre naknada', 7, '%', 'step="0.5" max="12"')}${f('f-a', 'Opcija A, godišnja naknada', 0.25, '%', 'step="0.05" max="6"')}${f('f-b', 'Opcija B, godišnja naknada', 1.5, '%', 'step="0.05" max="6"')}${f('f-cc', 'Opcija C, godišnja naknada', 2.5, '%', 'step="0.05" max="6"')}</div>
+      <div class="grid2">${f('f-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('f-y', 'Period', 20, 'god.', 'max="40"')}${f('f-r', 'Prinos pre naknada', 7, '%', 'step="0.5" max="12"')}${f('f-a', 'Naknada, opcija A', 0.25, '%', 'step="0.05" max="6"')}${f('f-b', 'Naknada, opcija B', 1.5, '%', 'step="0.05" max="6"')}${f('f-cc', 'Naknada, opcija C', 2.5, '%', 'step="0.05" max="6"')}</div>
       <p class="note">Iznosi su nominalni, pre poreza. Ulazne naknade i troškovi pribave kod polisa dodatno smanjuju rezultat u prvim godinama, a porezi se razlikuju po proizvodu; ovaj alat ih ne prikazuje.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -261,7 +258,7 @@ pages['alati.html'] = {
     <div>
       <h2>Koliko da odvajaš za penziju</h2>
       <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS, preko Biznis.rs</a>).</p>
-      <div class="grid2">${f('p-w', 'Željeni dodatak penziji mesečno', 500, 'EUR', 'step="50"')}${f('p-n', 'Godina do penzije', 25, '', 'min="1" max="45"')}${f('p-t', 'Koliko godina isplate', 20, '', 'min="5" max="35"')}${f('p-r', 'Realni prinos godišnje', 3, '%', 'step="0.5" max="8"')}</div>
+      <div class="grid2">${f('p-w', 'Dodatak penziji mesečno', 500, 'EUR', 'step="50"')}${f('p-n', 'Godina do penzije', 25, '', 'min="1" max="45"')}${f('p-t', 'Koliko godina isplate', 20, '', 'min="5" max="35"')}${f('p-r', 'Realni prinos godišnje', 3, '%', 'step="0.5" max="8"')}</div>
       <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam. Realni prinos unesi posle naknada: ako proizvod košta 1,5% godišnje, a očekuješ 4,5% iznad inflacije, upiši 3%.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -284,40 +281,42 @@ const SEGPAGES = {
   'za-roditelje.html': { k: 'roditelj', kicker: 'Za roditelje', h1: 'Plan za porodicu koji ne zavisi od sreće.', lead: 'Deca menjaju troškove, rizike i rokove. Redosled ostaje isti, ali zaštita porodice dolazi ranije, a svaki cilj dobija datum.',
     pri: [['Zaštita porodice', 'Ako prihod jednog roditelja nestane, šta ostaje? To pitanje dolazi odmah posle rezerve, pre ulaganja.'], ['Rezerva od 6 meseci', 'Sa decom su troškovi veći i manje fleksibilni. Šest meseci je razuman cilj.'], ['Cilj sa rokom', 'Štednja za dete ima jasan rok. Kraći rok znači manje rizika, duži ostavlja prostor za rast.']],
     hl: '4,5,7', tool: ['alati.html#cekanje', 'Koliko vredi početi ranije'], arts: ['rezerva', 'naknade', 'bolovanje'] },
-  'pred-penziju.html': { k: 'penzija', kicker: 'Za one kojima je penzija bliža', h1: 'Penzija je bliža od početka karijere. Sada je važan red.', lead: 'Kada je horizont kraći, manje je vremena da se gubitak nadoknadi. Plan se pomera sa rasta na čuvanje vrednosti i predvidljiv prihod.',
-    pri: [['Koliko ti zaista treba', 'Računaj u današnjem novcu: koliki mesečni dodatak penziji želiš i koliko godina.'], ['Inflacija ne miruje', `Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>). Novac koji samo stoji gubi kupovnu moć.`], ['Manje rizika, više reda', 'Kraći horizont znači oprezniji izbor rizika i veću rezervu, da ne prodaješ ulaganje u lošem trenutku.']],
+  'pred-penziju.html': { k: 'penzija', vi: true, kicker: 'Za one kojima je penzija bliža', h1: 'Penzija Vam je bliža od početka karijere. Sada je važan red.', lead: 'Kada je horizont kraći, manje je vremena da se gubitak nadoknadi. Plan se pomera sa rasta na čuvanje vrednosti i predvidljiv prihod, a o svemu odlučujete Vi, bez žurbe.',
+    pri: [['Koliko Vam zaista treba', 'Računajte u današnjem novcu: koliki mesečni dodatak penziji želite i koliko godina.'], ['Inflacija ne miruje', `Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>). Novac koji samo stoji gubi kupovnu moć.`], ['Manje rizika, više reda', 'Kraći horizont znači oprezniji izbor rizika i veću rezervu, da ne prodajete ulaganje u lošem trenutku.']],
     hl: '4,6', tool: ['alati.html#penzija', 'Koliko da odvajaš za penziju'], arts: ['naknade', 'rezerva', 'bolovanje'] }
 };
 for (const [file, s] of Object.entries(SEGPAGES)) {
   pages[file] = {
     title: s.kicker.replace('Za ', 'Plan za ').replace('Plan za one kojima je penzija bliža', 'Plan pred penziju'),
     search: `Stranica edukativne finansijske platforme namenjena grupi: ${s.kicker.toLowerCase()}. Tri glavna prioriteta, put od 7 finansijskih koraka sa naglašenim koracima, alat i članci, uz poziv na proveru od 2 minuta.`,
-    body: `<section class="band dark"><div class="wrap hero">
+    body: `<section class="band"><div class="wrap hero">
   <div>
     <div class="kicker">${s.kicker}</div>
     <h1>${s.h1}</h1>
-    <p class="lead" style="color:#cfe0f0">${s.lead}</p>
+    <p class="lead">${s.lead}</p>
     <div class="actions"><a class="btn" href="provera.html#${s.k}">Pokreni proveru, 2 minuta</a><a class="btn ghost" href="${s.tool[0]}">${s.tool[1]}</a></div>
   </div>
-  <div class="report">
-    <div class="rh"><b>Na šta da paziš najviše</b></div>
+  <div class="hero-art"><div class="blob"></div><div class="report">
+    <div class="rh"><b>${s.vi ? 'Na šta da pazite najviše' : 'Na šta da paziš najviše'}</b></div>
     ${s.pri.map(([t, d], i) => `<div class="chk"><div class="s ${i === 0 ? 'bad' : 'warn'}">${i + 1}</div><div><b>${t}</b><span>${d}</span></div></div>`).join('')}
-  </div>
+  </div></div>
+</div></section>
+<section class="band paper"><div class="wrap closing" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
+  <div class="scene" style="background:#e8f5fe">${ILL[s.k]}</div>
+  <div><h2>${s.vi ? 'Vaš put od 7 koraka' : 'Tvoj put od 7 koraka'}</h2><p class="mute">${s.vi ? 'Istaknuti koraci su oni na kojima ljudi u Vašoj situaciji najčešće zapnu.' : 'Istaknuti koraci su oni na kojima ljudi u tvojoj situaciji najčešće zapnu.'}</p></div>
 </div></section>
 <section class="band"><div class="wrap">
-  <h2>Tvoj put od 7 koraka</h2>
-  <p class="mute">Istaknuti koraci su oni na kojima ljudi u tvojoj situaciji najčešće zapnu.</p>
   <div class="route" data-route="${s.hl}"${s.it ? ' data-it="1"' : ''}></div>
-  <div class="actions"><a class="btn solid" href="provera.html#${s.k}">Proveri gde si</a></div>
+  <div class="actions"><a class="btn" href="provera.html#${s.k}">${s.vi ? 'Proverite gde ste' : 'Proveri gde si'}</a></div>
 </div></section>
 <section class="band tint"><div class="wrap">
   <h2>Za čitanje</h2>
   ${artCards(s.arts)}
 </div></section>
 <section class="band"><div class="wrap" style="text-align:center">
-  <h2>Hajde da to pogledamo za tvoju situaciju</h2>
+  <h2>${s.vi ? 'Pogledajmo to za Vašu situaciju' : 'Hajde da to pogledamo za tvoju situaciju'}</h2>
   <p class="mute" style="margin:0 auto 18px">45 minuta, besplatno, bez potpisivanja na prvom razgovoru.</p>
-  <a class="btn solid" href="kontakt.html">Zakaži razgovor</a>
+  <a class="btn" href="kontakt.html">${s.vi ? 'Zakažite razgovor' : 'Zakaži razgovor'}</a>
 </div></section>`
   };
 }
@@ -402,7 +401,7 @@ pages['o-meni.html'] = {
     <p>Sadržaj na ovom sajtu je edukativan i važi za svakoga. Ličnu analizu i ponudu radimo na razgovoru, uz licenciranog savetnika WVP-a, dok ne položim ispit za ovlašćenog zastupnika kod Narodne banke Srbije.</p>
   </div>
   <aside class="facts">
-    <div class="avatar" aria-hidden="true" style="margin-bottom:18px">D</div>
+    <div class="photo" style="width:160px;margin-bottom:18px">${PHOTO}<span>Mesto za fotografiju</span></div>
     <dl>
       <dt>Osnovna struka</dt><dd>Senior frontend developer, 15+ godina</dd>
       <dt>Finansijska edukacija</dt><dd>Kurs Radeta Rakočevića; WVP obuka</dd>
@@ -430,7 +429,7 @@ pages['kontakt.html'] = {
       <div class="field"><label for="c-st">Šta te najbolje opisuje</label><select id="c-st"><option>Zaposlen sam</option><option>Paušalac ili preduzetnik</option><option>Roditelj</option><option>Bliži mi se penzija</option><option>Drugo</option></select></div>
       <div class="field"><label for="c-msg">Šta te najviše brine kod novca?</label><textarea id="c-msg"></textarea></div>
       <label class="checkline"><input type="checkbox" id="c-ok" required><span>Saglasan sam da autor sajta obrađuje moje podatke i prosledi ih licenciranom savetniku WVP-a radi zakazivanja razgovora. Pristanak mogu da povučem u svakom trenutku.</span></label>
-      <div><button class="btn solid" type="submit">Pošalji zahtev</button></div>
+      <div><button class="btn" type="submit">Pošalji zahtev</button></div>
       <div class="out-msg" aria-live="polite"></div>
     </form>
   </div>
