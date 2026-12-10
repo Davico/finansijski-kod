@@ -6,7 +6,11 @@ const fmt = v => Math.round(v).toLocaleString('sr-RS');
 const rsd = v => fmt(v) + ' RSD';
 const eur = v => fmt(v) + ' EUR';
 const mesec = n => { const r = Math.round(n); return r % 10 === 1 && r % 100 !== 11 ? 'mesec' : (r % 10 >= 2 && r % 10 <= 4 && (r % 100 < 12 || r % 100 > 14)) ? 'meseca' : 'meseci'; };
-const fv = (c, r, y) => { const i = r / 100 / 12, n = Math.round(y * 12); return i === 0 ? c * n : c * ((1 + i) ** n - 1) / i; };
+// efektivna mesečna stopa iz godišnje: (1+r)^(1/12)-1, da 6% godišnje bude tačno 6%, a ne 6,17%
+const mr = r => (1 + r / 100) ** (1 / 12) - 1;
+const fv = (c, r, y) => { const i = mr(r), n = Math.round(y * 12); return i === 0 ? c * n : c * ((1 + i) ** n - 1) / i; };
+// prinos posle godišnje naknade na imovinu: (1+r)(1-f)-1, tačnije od r-f
+const net = (r, f) => ((1 + r / 100) * (1 - f / 100) - 1) * 100;
 const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const on = (ids, fn) => ids.forEach(id => has(id) && $(id).addEventListener('input', fn));
 
@@ -130,7 +134,7 @@ if (has('w-c')) {
 /* naknade */
 if (has('f-c')) {
   const run = () => { const c = num('f-c'), y = num('f-y'), r = num('f-r');
-    const o = [['Opcija A', num('f-a')], ['Opcija B', num('f-b')], ['Opcija C', num('f-cc')]].map(x => ({ l: `${x[0]} (${x[1].toLocaleString('sr-RS')}%)`, v: fv(c, r - x[1], y), f: x[1] }));
+    const o = [['Opcija A', num('f-a')], ['Opcija B', num('f-b')], ['Opcija C', num('f-cc')]].map(x => ({ l: `${x[0]} (${x[1].toLocaleString('sr-RS')}%)`, v: fv(c, net(r, x[1]), y), f: x[1] }));
     const mx = Math.max(...o.map(x => x.v), c * 12 * y, 1), hi = o.reduce((a, b) => b.f > a.f ? b : a), lo = o.reduce((a, b) => b.f < a.f ? b : a);
     $('f-loss').textContent = eur(lo.v - hi.v);
     $('f-rows').innerHTML = o.map(x => `<div class="row"><span>${x.l}</span><div class="bar"><i style="width:${x.v / mx * 100}%;background:${x === hi && hi !== lo ? 'var(--pinkd)' : 'var(--skyd)'}"></i></div><b>${eur(x.v)}</b></div>`).join('') + `<div class="row"><span>Uplaćeno</span><div class="bar"><i style="width:${c * 12 * y / mx * 100}%;background:var(--mute)"></i></div><b>${eur(c * 12 * y)}</b></div>`; };
@@ -139,7 +143,7 @@ if (has('f-c')) {
 
 /* penzija */
 if (has('p-w')) {
-  const run = () => { const w = num('p-w'), n = num('p-n'), t = num('p-t'), r = num('p-r'), i = r / 100 / 12;
+  const run = () => { const w = num('p-w'), n = num('p-n'), t = num('p-t'), r = num('p-r'), i = mr(r);
     const cap = i === 0 ? w * t * 12 : w * (1 - (1 + i) ** -(t * 12)) / i, m = cap / (fv(1, r, n) || 1);
     $('p-m').textContent = eur(m); $('p-cap').textContent = eur(cap); $('p-paid').textContent = eur(m * 12 * n);
     $('p-sum').textContent = `Da bi ${t} godina isplaćivao ${eur(w)} mesečno, treba ti oko ${eur(cap)} na dan penzije, u današnjem novcu. Uz realni prinos od ${r.toLocaleString('sr-RS')}% to je ${eur(m)} mesečno narednih ${n} godina.`; };

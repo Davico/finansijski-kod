@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 
 const SRC = {
   bolovanje: 'https://biznis.rs/vesti/srbija/kako-preduzetnik-moze-da-otvori-bolovanje/',
-  inflacija: 'https://www.021.rs/info/biznis-i-ekonomija/395897/nbs-novembarska-inflacija-03-odsto-hrana-i-pice-od-prosle-godine-poskupeli-za-46-odsto',
+  inflacija: 'https://biznis.rs/vesti/medjugodisnja-inflacija-u-srbiji-u-oktobru-povecana-na-44-odsto-mesecna-08-odsto/',
   rade: 'https://biznis.kurir.rs/novcanik/4376366/ne-radite-nista-a-novac-svakodnevno-kaplje-da-moguce-je-ovakav-nacin-zarade-praktikuje-cak-61-odsto-amerikanaca',
   fin101: 'https://finansije101.rs/blog'
 };
@@ -203,9 +203,9 @@ pages['alati.html'] = {
     <div>
       <h2>Koliko dugo možeš bez prihoda</h2>
       <p class="mute">Za preduzetnike i paušalce: prvih 30 dana bolovanja su na tvoj teret, a doprinosi se i dalje plaćaju (<a href="${SRC.bolovanje}">Biznis.rs</a>). Od 31. dana stiže naknada od RFZO.</p>
-      <div class="grid2">${f('g-exp', 'Mesečni troškovi života', 180000, 'RSD', 'step="5000"')}${f('g-con', 'Doprinosi i obaveze dok ne radiš', 25000, 'RSD', 'step="1000"')}${f('g-res', 'Ušteđevina dostupna odmah', 400000, 'RSD', 'step="10000"')}${f('g-st', 'Naknada RFZO od 31. dana, procena', 60000, 'RSD', 'step="5000"')}
+      <div class="grid2">${f('g-exp', 'Mesečni troškovi života', 180000, 'RSD', 'step="5000"')}${f('g-con', 'Doprinosi i obaveze dok ne radiš', 25000, 'RSD', 'step="1000"')}${f('g-res', 'Ušteđevina dostupna odmah', 400000, 'RSD', 'step="10000"')}${f('g-st', 'Naknada RFZO od 31. dana, bruto', 60000, 'RSD', 'step="5000"')}
         <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div>${f('g-ins', 'Mesečna isplata iz pokrića prihoda', 0, 'RSD', 'step="5000"')}</div>
-      <p class="note">Naknada od RFZO zavisi od osnovice na koju plaćaš doprinose; proveri svoj iznos sa knjigovođom.</p>
+      <p class="note">Kod bolesti ili povrede van rada naknada je po pravilu 65% osnova, a osnov je prosek iz prethodnih 12 meseci (<a href="https://www.novosti.rs/ekonomija/vesti/1639522/plata-bolovanje-odlazak-bolovanje-znaci-automatski-zaposleni-primiti-punu-platu">Novosti</a>). Kod preduzetnika je to osnovica na koju plaća doprinose, ne stvarni prihod, a doprinosi za zdravstveno se plaćaju i iz naknade. Tačan iznos potvrdi sa knjigovođom; ovde unesi procenu.</p>
     </div>
     <div class="out darkout" aria-live="polite">
       <div class="mute small">Manjak novca za izabrani period</div><div class="big" id="g-gap">0</div>
@@ -234,8 +234,8 @@ pages['alati.html'] = {
     <div>
       <h2>Koliko košta čekanje</h2>
       <p class="mute">Isti mesečni iznos, isti prinos, samo kasniji početak.</p>
-      <div class="grid2">${f('w-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('w-age', 'Tvoje godine', 32, '', 'min="18" max="64"')}${f('w-d', 'Odlažeš početak', 5, 'god.', 'max="20"')}${f('w-r', 'Pretpostavljeni godišnji prinos', 6, '%', 'step="0.5" max="12"')}</div>
-      <p class="note">Ulaganje do 65. godine. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan.</p>
+      <div class="grid2">${f('w-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('w-age', 'Tvoje godine', 32, '', 'min="18" max="64"')}${f('w-d', 'Odlažeš početak', 5, 'god.', 'max="20"')}${f('w-r', 'Realni godišnji prinos, iznad inflacije', 4, '%', 'step="0.5" max="10"')}</div>
+      <p class="note">Ulaganje do 65. godine, iznosi u današnjem novcu. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan. Naknade i porezi nisu uračunati.</p>
     </div>
     <div class="out" aria-live="polite">
       <div class="mute small">Razlika na 65. godini</div><div class="big" id="w-diff">0</div>
@@ -248,7 +248,7 @@ pages['alati.html'] = {
       <h2>Koliko te koštaju naknade</h2>
       <p class="mute">Uporedi bilo koje tri opcije po ukupnoj godišnjoj naknadi sa dokumenata proizvoda.</p>
       <div class="grid2">${f('f-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('f-y', 'Period', 20, 'god.', 'max="40"')}${f('f-r', 'Prinos pre naknada', 7, '%', 'step="0.5" max="12"')}${f('f-a', 'Opcija A, godišnja naknada', 0.25, '%', 'step="0.05" max="6"')}${f('f-b', 'Opcija B, godišnja naknada', 1.5, '%', 'step="0.05" max="6"')}${f('f-cc', 'Opcija C, godišnja naknada', 2.5, '%', 'step="0.05" max="6"')}</div>
-      <p class="note">Ulazne naknade i troškovi pribave kod polisa dodatno smanjuju rezultat u prvim godinama; ovaj alat ih ne prikazuje posebno.</p>
+      <p class="note">Iznosi su nominalni, pre poreza. Ulazne naknade i troškovi pribave kod polisa dodatno smanjuju rezultat u prvim godinama, a porezi se razlikuju po proizvodu; ovaj alat ih ne prikazuje.</p>
     </div>
     <div class="out" aria-live="polite">
       <div class="mute small">Najviša naknada te košta u odnosu na najnižu</div><div class="big" id="f-loss">0</div>
@@ -260,9 +260,9 @@ pages['alati.html'] = {
   <div class="tool" id="tool-penzija" hidden>
     <div>
       <h2>Koliko da odvajaš za penziju</h2>
-      <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u novembru 2026. bila 4,3% međugodišnje (<a href="${SRC.inflacija}">NBS, preko 021.rs</a>).</p>
+      <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS, preko Biznis.rs</a>).</p>
       <div class="grid2">${f('p-w', 'Željeni dodatak penziji mesečno', 500, 'EUR', 'step="50"')}${f('p-n', 'Godina do penzije', 25, '', 'min="1" max="45"')}${f('p-t', 'Koliko godina isplate', 20, '', 'min="5" max="35"')}${f('p-r', 'Realni prinos godišnje', 3, '%', 'step="0.5" max="8"')}</div>
-      <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam.</p>
+      <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam. Realni prinos unesi posle naknada: ako proizvod košta 1,5% godišnje, a očekuješ 4,5% iznad inflacije, upiši 3%.</p>
     </div>
     <div class="out" aria-live="polite">
       <div class="mute small">Treba da odvajaš mesečno</div><div class="big" id="p-m">0</div>
@@ -285,7 +285,7 @@ const SEGPAGES = {
     pri: [['Zaštita porodice', 'Ako prihod jednog roditelja nestane, šta ostaje? To pitanje dolazi odmah posle rezerve, pre ulaganja.'], ['Rezerva od 6 meseci', 'Sa decom su troškovi veći i manje fleksibilni. Šest meseci je razuman cilj.'], ['Cilj sa rokom', 'Štednja za dete ima jasan rok. Kraći rok znači manje rizika, duži ostavlja prostor za rast.']],
     hl: '4,5,7', tool: ['alati.html#cekanje', 'Koliko vredi početi ranije'], arts: ['rezerva', 'naknade', 'bolovanje'] },
   'pred-penziju.html': { k: 'penzija', kicker: 'Za one kojima je penzija bliža', h1: 'Penzija je bliža od početka karijere. Sada je važan red.', lead: 'Kada je horizont kraći, manje je vremena da se gubitak nadoknadi. Plan se pomera sa rasta na čuvanje vrednosti i predvidljiv prihod.',
-    pri: [['Koliko ti zaista treba', 'Računaj u današnjem novcu: koliki mesečni dodatak penziji želiš i koliko godina.'], ['Inflacija ne miruje', `Inflacija je u novembru 2026. bila 4,3% međugodišnje (<a href="${SRC.inflacija}">NBS</a>). Novac koji samo stoji gubi kupovnu moć.`], ['Manje rizika, više reda', 'Kraći horizont znači oprezniji izbor rizika i veću rezervu, da ne prodaješ ulaganje u lošem trenutku.']],
+    pri: [['Koliko ti zaista treba', 'Računaj u današnjem novcu: koliki mesečni dodatak penziji želiš i koliko godina.'], ['Inflacija ne miruje', `Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>). Novac koji samo stoji gubi kupovnu moć.`], ['Manje rizika, više reda', 'Kraći horizont znači oprezniji izbor rizika i veću rezervu, da ne prodaješ ulaganje u lošem trenutku.']],
     hl: '4,6', tool: ['alati.html#penzija', 'Koliko da odvajaš za penziju'], arts: ['naknade', 'rezerva', 'bolovanje'] }
 };
 for (const [file, s] of Object.entries(SEGPAGES)) {
@@ -383,7 +383,7 @@ pages['clanak-rezerva.html'] = article('Rezerva nije štednja. Rezerva je kiseon
   <h2>Koliko</h2>
   <p>Sa stalnom platom obično su dovoljna 3 meseca troškova. Sa neredovnim prihodom, posebno ako zavisiš od jednog klijenta, cilj je 6 do 9 meseci. Računaj troškove, ne prihode.</p>
   <h2>Gde</h2>
-  <p>Tamo gde je dostupna za nekoliko dana i gde ne može mnogo da padne: štedni račun, oročenje sa mogućnošću razročenja ili novčani fond. Inflacija je u novembru 2026. bila 4,3% (<a href="${SRC.inflacija}">NBS</a>), pa rezerva na tekućem računu bez kamate realno gubi vrednost. Zato rezerva ima granicu: sve preko nje ide u dugoročne ciljeve.</p>
+  <p>Tamo gde je dostupna za nekoliko dana i gde ne može mnogo da padne: štedni račun, oročenje sa mogućnošću razročenja ili novčani fond. Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>), pa rezerva na tekućem računu bez kamate realno gubi vrednost. Zato rezerva ima granicu: sve preko nje ide u dugoročne ciljeve.</p>
   <div class="box">Izračunaj svoj cilj u <a href="alati.html#rezerva">alatu za rezervu</a>.</div>`);
 
 /* ================= O MENI ================= */
