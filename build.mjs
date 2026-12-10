@@ -29,7 +29,7 @@ const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
 <div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
-  <nav class="main" aria-label="Glavna navigacija">${NAV.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  <nav class="main" aria-label="Glavna navigacija">${NAV.map(([h, l]) => `<a href="${h}"${h === file || (h === 'alati.html' && file.startsWith('alat-')) || (h === 'edukacija.html' && file.startsWith('clanak-')) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
   <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
 </div></header>
 <main>
@@ -109,7 +109,7 @@ pages['index.html'] = {
       <div class="field"><label for="rw-exp">Mesečni troškovi života</label><div class="unit"><input id="rw-exp" type="number" inputmode="numeric" min="0" step="5000" value="150000"><span>RSD</span></div></div>
       <div class="field"><label for="rw-sav">Ušteđevina dostupna odmah</label><div class="unit"><input id="rw-sav" type="number" inputmode="numeric" min="0" step="10000" value="350000"><span>RSD</span></div></div>
     </div>
-    <p class="note">Za paušalce postoji <a href="alati.html#bez-prihoda">napredna verzija</a> sa naknadom od RFZO i doprinosima.</p>
+    <p class="note">Za paušalce postoji <a href="alat-bez-prihoda.html">napredna verzija</a> sa naknadom od RFZO i doprinosima.</p>
   </div>
   <div class="out" style="background:var(--card)" aria-live="polite">
     <div class="mute small">Tvoja rezerva traje</div>
@@ -188,17 +188,10 @@ pages['provera.html'] = {
 
 /* ================= ALATI ================= */
 const f = (id, label, val, unit, attrs = '') => `<div class="field"><label for="${id}">${label}</label>${unit ? `<div class="unit"><input id="${id}" type="number" inputmode="decimal" min="0" value="${val}" ${attrs}><span>${unit}</span></div>` : `<input id="${id}" type="number" inputmode="numeric" min="0" value="${val}" ${attrs}>`}</div>`;
-pages['alati.html'] = {
-  title: 'Finansijski alati',
-  search: 'Pet besplatnih finansijskih kalkulatora: koliko dugo možeš bez prihoda uz RFZO naknadu, kolika ti rezerva treba, koliko košta odlaganje ulaganja, koliko naknade umanjuju ulaganje i koliko odvajati za penziju.',
-  body: `<section class="band"><div class="wrap">
-  <h1>Alati</h1>
-  <p class="mute">Svaki alat pokazuje računicu, ne preporuku proizvoda. Pretpostavke su ispisane i menjaš ih sam.</p>
-  <nav class="tabs" id="tool-tabs" aria-label="Alati"><a href="#bez-prihoda">Bez prihoda</a><a href="#rezerva">Rezerva</a><a href="#cekanje">Trošak čekanja</a><a href="#naknade">Naknade</a><a href="#penzija">Penzija</a></nav>
-
-  <div class="tool" id="tool-bez-prihoda">
+const TOOLHTML = {
+  'bez-prihoda': `<div class="tool" id="tool-bez-prihoda">
     <div>
-      <h2>Koliko dugo možeš bez prihoda</h2>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
       <p class="mute">Za preduzetnike i paušalce: prvih 30 dana bolovanja su na tvoj teret, a doprinosi se i dalje plaćaju (<a href="${SRC.bolovanje}">Biznis.rs</a>). Od 31. dana stiže naknada od RFZO.</p>
       <div class="grid2">${f('g-exp', 'Mesečni troškovi života', 180000, 'RSD', 'step="5000"')}${f('g-con', 'Doprinosi dok ne radiš', 25000, 'RSD', 'step="1000"')}${f('g-res', 'Dostupna ušteđevina', 400000, 'RSD', 'step="10000"')}${f('g-st', 'RFZO naknada od 31. dana', 60000, 'RSD', 'step="5000"')}
         <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div>${f('g-ins', 'Isplata iz pokrića prihoda', 0, 'RSD', 'step="5000"')}</div>
@@ -211,11 +204,10 @@ pages['alati.html'] = {
       <div class="key"><span><i style="background:#cfeeff"></i>RFZO i pokriće</span><span><i style="background:var(--sky)"></i>Tvoja rezerva</span><span><i style="background:var(--pink)"></i>Manjak</span></div>
       <p style="margin:14px 0 0" id="g-txt"></p>
     </div>
-  </div>
-
-  <div class="tool" id="tool-rezerva" hidden>
+  </div>`,
+  'rezerva': `<div class="tool" id="tool-rezerva">
     <div>
-      <h2>Kolika ti rezerva treba</h2>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
       <p class="mute">Računaj troškove, ne prihode. Što je prihod nestabilniji, to je cilj duži.</p>
       <div class="grid2">${f('r-exp', 'Mesečni troškovi', 150000, 'RSD', 'step="5000"')}${f('r-have', 'Imaš sada', 350000, 'RSD', 'step="10000"')}
         <div class="field"><label for="r-vol">Koliko je stabilan prihod</label><select id="r-vol"><option value="3">Stalna plata</option><option value="6" selected>Više klijenata ili porodica</option><option value="9">Jedan klijent ili sezonski posao</option></select></div>${f('r-save', 'Mesečno možeš da odvojiš', 30000, 'RSD', 'step="5000"')}</div>
@@ -225,11 +217,10 @@ pages['alati.html'] = {
       <div class="rows"><div class="row"><span>Popunjeno</span><div class="bar"><i id="r-bar"></i></div><b id="r-pct">0%</b></div></div>
       <p style="margin:14px 0 0" id="r-text"></p><div class="sum" id="r-sum"></div>
     </div>
-  </div>
-
-  <div class="tool" id="tool-cekanje" hidden>
+  </div>`,
+  'cekanje': `<div class="tool" id="tool-cekanje">
     <div>
-      <h2>Koliko košta čekanje</h2>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
       <p class="mute">Isti mesečni iznos, isti prinos, samo kasniji početak.</p>
       <div class="grid2">${f('w-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('w-age', 'Tvoje godine', 32, '', 'min="18" max="64"')}${f('w-d', 'Odlažeš početak', 5, 'god.', 'max="20"')}${f('w-r', 'Realni prinos godišnje', 4, '%', 'step="0.5" max="10"')}</div>
       <p class="note">Ulaganje do 65. godine, iznosi u današnjem novcu. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan. Naknade i porezi nisu uračunati.</p>
@@ -238,11 +229,10 @@ pages['alati.html'] = {
       <div class="mute small">Razlika na 65. godini</div><div class="big" id="w-diff">0</div>
       <div class="rows" id="w-rows"></div><div class="sum" id="w-sum"></div>
     </div>
-  </div>
-
-  <div class="tool" id="tool-naknade" hidden>
+  </div>`,
+  'naknade': `<div class="tool" id="tool-naknade">
     <div>
-      <h2>Koliko te koštaju naknade</h2>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
       <p class="mute">Uporedi bilo koje tri opcije po ukupnoj godišnjoj naknadi sa dokumenata proizvoda.</p>
       <div class="grid2">${f('f-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('f-y', 'Period', 20, 'god.', 'max="40"')}${f('f-r', 'Prinos pre naknada', 7, '%', 'step="0.5" max="12"')}${f('f-a', 'Naknada, opcija A', 0.25, '%', 'step="0.05" max="6"')}${f('f-b', 'Naknada, opcija B', 1.5, '%', 'step="0.05" max="6"')}${f('f-cc', 'Naknada, opcija C', 2.5, '%', 'step="0.05" max="6"')}</div>
       <p class="note">Iznosi su nominalni, pre poreza. Ulazne naknade i troškovi pribave kod polisa dodatno smanjuju rezultat u prvim godinama, a porezi se razlikuju po proizvodu; ovaj alat ih ne prikazuje.</p>
@@ -252,11 +242,10 @@ pages['alati.html'] = {
       <div class="rows" id="f-rows"></div>
       <div class="sum">Niska naknada nije jedini kriterijum. Polisa uključuje i osiguranje za slučaj smrti, a fond je likvidniji. Poređenje ima smisla tek kada znaš šta ti od toga zaista treba.</div>
     </div>
-  </div>
-
-  <div class="tool" id="tool-penzija" hidden>
+  </div>`,
+  'penzija': `<div class="tool" id="tool-penzija">
     <div>
-      <h2>Koliko da odvajaš za penziju</h2>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
       <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS, preko Biznis.rs</a>).</p>
       <div class="grid2">${f('p-w', 'Dodatak penziji mesečno', 500, 'EUR', 'step="50"')}${f('p-n', 'Godina do penzije', 25, '', 'min="1" max="45"')}${f('p-t', 'Koliko godina isplate', 20, '', 'min="5" max="35"')}${f('p-r', 'Realni prinos godišnje', 3, '%', 'step="0.5" max="8"')}</div>
       <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam. Realni prinos unesi posle naknada: ako proizvod košta 1,5% godišnje, a očekuješ 4,5% iznad inflacije, upiši 3%.</p>
@@ -266,24 +255,65 @@ pages['alati.html'] = {
       <div class="kpis"><div><span class="mute small">Potreban kapital</span><b id="p-cap"></b></div><div><span class="mute small">Ukupno uplatiš</span><b id="p-paid"></b></div></div>
       <div class="sum" id="p-sum"></div>
     </div>
-  </div>
+  </div>`
+};
+
+const TOOLS = [
+  { id: 'bez-prihoda', g: 'zastita', q: 'Koliko dugo mogu bez prihoda?', d: 'Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec.', who: 'Preduzetnici i paušalci', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="20" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="34" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="48" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="6" y="40" width="52" height="12" rx="3" fill="#cfeeff" opacity=".9"/></svg>' },
+  { id: 'rezerva', g: 'zastita', q: 'Kolika mi rezerva treba?', d: 'Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.', who: 'Svi', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#0a2540"/><path d="M32 14l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V19z" fill="#8fd3ff"/><path d="M25 31l5 5 9-10" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+  { id: 'cekanje', g: 'ulaganje', q: 'Koliko me košta ako odložim ulaganje?', d: 'Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.', who: 'Svi do 55 godina', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg>' },
+  { id: 'naknade', g: 'ulaganje', q: 'Koliko me koštaju naknade?', d: 'Uporedi tri opcije po godišnjoj naknadi i vidi razliku posle 10, 20 ili 30 godina.', who: 'Pre svakog ulaganja', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#0a2540"/><circle cx="23" cy="23" r="6" fill="#8fd3ff"/><circle cx="41" cy="41" r="6" fill="#8fd3ff"/><path d="M42 20L22 44" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg>' },
+  { id: 'penzija', g: 'ulaganje', q: 'Koliko da odvajam za penziju?', d: 'Koliki kapital ti treba za željeni dodatak penziji i koliko je to mesečno do penzije.', who: 'Svi, posebno 45+', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#cfeeff"/><circle cx="32" cy="34" r="24" fill="none" stroke="#0a2540" stroke-width="4"/><path d="M32 20v14l10 6" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#0a2540"/></svg>' }
+];
+const tcard = t => `<a class="tcard" href="alat-${t.id}.html"><div class="tic">${t.ic}</div><div><h3>${t.q}</h3><p>${t.d}</p><span class="tmeta">${t.who} · 1 minut</span></div></a>`;
+
+pages['alati.html'] = {
+  title: 'Finansijski alati',
+  search: 'Pregled pet zasebnih besplatnih finansijskih kalkulatora, grupisanih na zaštitu i ulaganje: koliko dugo bez prihoda, kolika rezerva, trošak odlaganja ulaganja, naknade i penzija. Svaki alat ima svoju stranu.',
+  body: `<section class="band"><div class="wrap">
+  <h1>Alati</h1>
+  <p class="lead">Pet zasebnih kalkulatora. Svaki odgovara na jedno pitanje, radi samostalno i pokazuje računicu, a ne preporuku proizvoda.</p>
+  <h2 class="tgroup">Zaštita: šta ako nešto pođe naopako</h2>
+  <div class="tcards two">${TOOLS.filter(t => t.g === 'zastita').map(tcard).join('')}</div>
+  <h2 class="tgroup">Ulaganje i penzija: kako novac raste</h2>
+  <div class="tcards">${TOOLS.filter(t => t.g === 'ulaganje').map(tcard).join('')}</div>
+  <p class="note" style="margin-top:28px">Ne znaš odakle da kreneš? <a href="provera.html">Provera u 7 koraka</a> ti kaže koji alat je sledeći.</p>
 </div></section>`
 };
+
+for (const t of TOOLS) {
+  const others = TOOLS.filter(o => o.id !== t.id && o.g === t.g).concat(TOOLS.filter(o => o.g !== t.g)).slice(0, 3);
+  pages[`alat-${t.id}.html`] = {
+    title: t.q.replace('?', ''),
+    search: `Besplatan finansijski kalkulator: ${t.q} ${t.d} Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.`,
+    body: `<section class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Putanja"><a href="alati.html">Alati</a><span aria-hidden="true">/</span><span>${t.q.replace('?', '')}</span></nav>
+  <h1>${t.q}</h1>
+  <p class="lead" style="margin-bottom:28px">${t.d}</p>
+  ${TOOLHTML[t.id]}
+</div></section>
+<section class="band paper"><div class="wrap">
+  <h2>Drugi alati</h2>
+  <div class="tcards">${others.map(tcard).join('')}</div>
+  <div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div>
+</div></section>`
+  };
+}
 
 /* ================= SEGMENTI ================= */
 const SEGPAGES = {
   'za-pausalce.html': { k: 'pausalac', it: true, kicker: 'Za paušalce, preduzetnike i IT ljude', h1: 'Ti si i firma i zaposleni. Tvoj sistem treba backup.', lead: 'Visok prihod nije isto što i sigurnost. Bez poslodavca niko ti ne plaća prvi mesec bolovanja, ne uplaćuje dodatnu penziju i ne pokriva gubitak klijenta.',
     pri: [['Runway, ne 3 meseca', 'Neredovan prihod traži rezervu od 6 do 9 meseci troškova. Jedan veliki klijent je jedna tačka pucanja.'], ['Prvih 30 dana plaćaš sam', `Bolovanje preduzetnika prvih 30 dana ide na njegov teret, a doprinosi se i dalje plaćaju (<a href="${SRC.bolovanje}">Biznis.rs</a>).`], ['Penzija prati osnovicu', 'Državna penzija zavisi od osnovice za doprinose, ne od stvarnog prihoda. Razliku gradiš sam.']],
-    hl: '4,5,6', tool: ['alati.html#bez-prihoda', 'Koliko dugo možeš bez prihoda, sa RFZO naknadom'], arts: ['bolovanje', 'rezerva', 'naknade'] },
+    hl: '4,5,6', tool: ['alat-bez-prihoda.html', 'Koliko dugo možeš bez prihoda, sa RFZO naknadom'], arts: ['bolovanje', 'rezerva', 'naknade'] },
   'za-zaposlene.html': { k: 'zaposlen', kicker: 'Za zaposlene', h1: 'Plata stiže redovno. Plan ne stiže sam.', lead: 'Stalna plata daje sigurnost, ali ne pravi rezervu, ne vraća dug i ne gradi penziju umesto tebe. Za to je dovoljan dobar redosled i malo automatizacije.',
     pri: [['Skupi dug prvo', 'Dozvoljeni minus i kartice koštaju više nego što bilo koje razumno ulaganje donosi. Vraćanje je najsigurnija „zarada“.'], ['Rezerva od 3 meseca', 'Sa stalnom platom obično su dovoljna tri meseca troškova, odvojena od tekućeg računa.'], ['Vreme je saveznik', 'Što ranije kreneš, manje mesečno treba za isti cilj. Odlaganje od pet godina ima svoju cenu u evrima.']],
-    hl: '2,3,6', tool: ['alati.html#cekanje', 'Koliko košta odlaganje ulaganja'], arts: ['rezerva', 'naknade', 'bolovanje'] },
+    hl: '2,3,6', tool: ['alat-cekanje.html', 'Koliko košta odlaganje ulaganja'], arts: ['rezerva', 'naknade', 'bolovanje'] },
   'za-roditelje.html': { k: 'roditelj', kicker: 'Za roditelje', h1: 'Plan za porodicu koji ne zavisi od sreće.', lead: 'Deca menjaju troškove, rizike i rokove. Redosled ostaje isti, ali zaštita porodice dolazi ranije, a svaki cilj dobija datum.',
     pri: [['Zaštita porodice', 'Ako prihod jednog roditelja nestane, šta ostaje? To pitanje dolazi odmah posle rezerve, pre ulaganja.'], ['Rezerva od 6 meseci', 'Sa decom su troškovi veći i manje fleksibilni. Šest meseci je razuman cilj.'], ['Cilj sa rokom', 'Štednja za dete ima jasan rok. Kraći rok znači manje rizika, duži ostavlja prostor za rast.']],
-    hl: '4,5,7', tool: ['alati.html#cekanje', 'Koliko vredi početi ranije'], arts: ['rezerva', 'naknade', 'bolovanje'] },
+    hl: '4,5,7', tool: ['alat-cekanje.html', 'Koliko vredi početi ranije'], arts: ['rezerva', 'naknade', 'bolovanje'] },
   'pred-penziju.html': { k: 'penzija', vi: true, kicker: 'Za one kojima je penzija bliža', h1: 'Penzija Vam je bliža od početka karijere. Sada je važan red.', lead: 'Kada je horizont kraći, manje je vremena da se gubitak nadoknadi. Plan se pomera sa rasta na čuvanje vrednosti i predvidljiv prihod, a o svemu odlučujete Vi, bez žurbe.',
     pri: [['Koliko Vam zaista treba', 'Računajte u današnjem novcu: koliki mesečni dodatak penziji želite i koliko godina.'], ['Inflacija ne miruje', `Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>). Novac koji samo stoji gubi kupovnu moć.`], ['Manje rizika, više reda', 'Kraći horizont znači oprezniji izbor rizika i veću rezervu, da ne prodajete ulaganje u lošem trenutku.']],
-    hl: '4,6', tool: ['alati.html#penzija', 'Koliko da odvajaš za penziju'], arts: ['naknade', 'rezerva', 'bolovanje'] }
+    hl: '4,6', tool: ['alat-penzija.html', 'Koliko da odvajaš za penziju'], arts: ['naknade', 'rezerva', 'bolovanje'] }
 };
 for (const [file, s] of Object.entries(SEGPAGES)) {
   pages[file] = {
@@ -355,7 +385,7 @@ const article = (title, tag, mins, html) => ({
 pages['clanak-bolovanje.html'] = article('Preduzetnik na bolovanju: ko plaća prvih 30 dana?', 'Zaštita prihoda', '5 min', `
   <p>Zaposleni na bolovanju prvih 30 dana dobija naknadu od poslodavca, a posle toga od RFZO. Preduzetnik je sam sebi poslodavac. Bez obzira na to da li je radnja odjavljena, prvih 30 dana bolovanja su u potpunosti njegov trošak, a doprinose mora da plaća i tokom tog perioda, najmanje na najnižu osnovicu (<a href="${SRC.bolovanje}">Biznis.rs</a>).</p>
   <p>Od 31. dana naknadu isplaćuje RFZO, u bruto iznosu, a doprinosi za zdravstveno ostaju na preduzetniku. Visina naknade zavisi od osnovice na koju plaćaš doprinose, a kod paušalca je ona često niža od stvarnog prihoda.</p>
-  <div class="box"><b>Primer:</b> troškovi 180.000 RSD, doprinosi 25.000 RSD, rezerva 400.000 RSD, naknada od 31. dana procenjena na 60.000 RSD. Rezerva se istroši u trećem mesecu, a za šest meseci bez rada nedostaje oko 530.000 RSD. <a href="alati.html#bez-prihoda">Unesi svoje brojke.</a></div>
+  <div class="box"><b>Primer:</b> troškovi 180.000 RSD, doprinosi 25.000 RSD, rezerva 400.000 RSD, naknada od 31. dana procenjena na 60.000 RSD. Rezerva se istroši u trećem mesecu, a za šest meseci bez rada nedostaje oko 530.000 RSD. <a href="alat-bez-prihoda.html">Unesi svoje brojke.</a></div>
   <h2>Tri sloja zaštite, ovim redom</h2>
   <p><b>1. Rezerva.</b> Pokriva prvi mesec i kratke prekide. Za neredovan prihod cilj je 6 meseci troškova.</p>
   <p><b>2. Pokriće za nezgodu i teže bolesti.</b> Isplaćuje iznos kada se dogodi ono što ugovor pokriva. Pre potpisa proveri šta je isključeno.</p>
@@ -365,7 +395,7 @@ pages['clanak-bolovanje.html'] = article('Preduzetnik na bolovanju: ko plaća pr
 
 pages['clanak-naknade.html'] = article('ETF, domaći fond ili polisa: kada šta ima smisla', 'Ulaganje', '7 min', `
   <p>Na srpskom internetu ovo pitanje se obično vodi kao navijanje. Jedni dokazuju da je ETF uvek jeftiniji, drugi da je polisa uvek sigurnija. Obe strane su delimično u pravu, jer porede različite stvari.</p>
-  <p>Troškovi su stvarni. Jedan domaći portal računa da na ulog od 10.000 EUR kroz 20 godina razlika između fonda sa 2% i ETF-a sa 0,22% godišnje naknade iznosi oko 10.800 EUR (<a href="${SRC.fin101}">Finansije101</a>). To je tačna računica i treba je znati. Probaj je u <a href="alati.html#naknade">alatu za naknade</a>.</p>
+  <p>Troškovi su stvarni. Jedan domaći portal računa da na ulog od 10.000 EUR kroz 20 godina razlika između fonda sa 2% i ETF-a sa 0,22% godišnje naknade iznosi oko 10.800 EUR (<a href="${SRC.fin101}">Finansije101</a>). To je tačna računica i treba je znati. Probaj je u <a href="alat-naknade.html">alatu za naknade</a>.</p>
   <div class="scroll"><table>
     <thead><tr><th>Opcija</th><th>Jača strana</th><th>Slabija strana</th><th>Kome odgovara</th></tr></thead>
     <tbody>
@@ -383,7 +413,7 @@ pages['clanak-rezerva.html'] = article('Rezerva nije štednja. Rezerva je kiseon
   <p>Sa stalnom platom obično su dovoljna 3 meseca troškova. Sa neredovnim prihodom, posebno ako zavisiš od jednog klijenta, cilj je 6 do 9 meseci. Računaj troškove, ne prihode.</p>
   <h2>Gde</h2>
   <p>Tamo gde je dostupna za nekoliko dana i gde ne može mnogo da padne: štedni račun, oročenje sa mogućnošću razročenja ili novčani fond. Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>), pa rezerva na tekućem računu bez kamate realno gubi vrednost. Zato rezerva ima granicu: sve preko nje ide u dugoročne ciljeve.</p>
-  <div class="box">Izračunaj svoj cilj u <a href="alati.html#rezerva">alatu za rezervu</a>.</div>`);
+  <div class="box">Izračunaj svoj cilj u <a href="alat-rezerva.html">alatu za rezervu</a>.</div>`);
 
 /* ================= O MENI ================= */
 pages['o-meni.html'] = {

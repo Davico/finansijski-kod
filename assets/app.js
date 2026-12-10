@@ -81,7 +81,13 @@ if (has('qs')) {
   render();
 }
 
-/* ---------- alati: tabs ---------- */
+/* ---------- stari linkovi alati.html#x vode na zasebnu stranu alata ---------- */
+if (/alati\.html$/.test(location.pathname) || has('tool-index')) {
+  const h = location.hash.slice(1);
+  if (['bez-prihoda', 'rezerva', 'cekanje', 'naknade', 'penzija'].includes(h)) location.replace('alat-' + h + '.html');
+}
+
+/* ---------- alati: tabs (stari raspored) ---------- */
 if (has('tool-tabs')) {
   const ids = ['bez-prihoda', 'rezerva', 'cekanje', 'naknade', 'penzija'];
   const show = () => { const h = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : ids[0];

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koliko dugo mogu bez prihoda</title>
+<meta name="claude:search" content="Besplatan finansijski kalkulator: Koliko dugo mogu bez prihoda? Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec. Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.">
+<meta name="description" content="Besplatan finansijski kalkulator: Koliko dugo mogu bez prihoda? Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec. Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html">Provera</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
+  <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Putanja"><a href="alati.html">Alati</a><span aria-hidden="true">/</span><span>Koliko dugo mogu bez prihoda</span></nav>
+  <h1>Koliko dugo mogu bez prihoda?</h1>
+  <p class="lead" style="margin-bottom:28px">Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec.</p>
+  <div class="tool" id="tool-bez-prihoda">
+    <div>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <p class="mute">Za preduzetnike i paušalce: prvih 30 dana bolovanja su na tvoj teret, a doprinosi se i dalje plaćaju (<a href="https://biznis.rs/vesti/srbija/kako-preduzetnik-moze-da-otvori-bolovanje/">Biznis.rs</a>). Od 31. dana stiže naknada od RFZO.</p>
+      <div class="grid2"><div class="field"><label for="g-exp">Mesečni troškovi života</label><div class="unit"><input id="g-exp" type="number" inputmode="decimal" min="0" value="180000" step="5000"><span>RSD</span></div></div><div class="field"><label for="g-con">Doprinosi dok ne radiš</label><div class="unit"><input id="g-con" type="number" inputmode="decimal" min="0" value="25000" step="1000"><span>RSD</span></div></div><div class="field"><label for="g-res">Dostupna ušteđevina</label><div class="unit"><input id="g-res" type="number" inputmode="decimal" min="0" value="400000" step="10000"><span>RSD</span></div></div><div class="field"><label for="g-st">RFZO naknada od 31. dana</label><div class="unit"><input id="g-st" type="number" inputmode="decimal" min="0" value="60000" step="5000"><span>RSD</span></div></div>
+        <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div><div class="field"><label for="g-ins">Isplata iz pokrića prihoda</label><div class="unit"><input id="g-ins" type="number" inputmode="decimal" min="0" value="0" step="5000"><span>RSD</span></div></div></div>
+      <p class="note">Kod bolesti ili povrede van rada naknada je po pravilu 65% osnova, a osnov je prosek iz prethodnih 12 meseci (<a href="https://www.novosti.rs/ekonomija/vesti/1639522/plata-bolovanje-odlazak-bolovanje-znaci-automatski-zaposleni-primiti-punu-platu">Novosti</a>). Kod preduzetnika je to osnovica na koju plaća doprinose, ne stvarni prihod, a doprinosi za zdravstveno se plaćaju i iz naknade. Tačan iznos potvrdi sa knjigovođom; ovde unesi procenu.</p>
+    </div>
+    <div class="out darkout" aria-live="polite">
+      <div class="mute small">Manjak novca za izabrani period</div><div class="big" id="g-gap">0</div>
+      <div class="kpis"><div><span class="mute small">Rezerva traje</span><b id="g-last"></b></div><div><span class="mute small">Ukupno treba</span><b id="g-need"></b></div><div><span class="mute small">Od RFZO i pokrića</span><b id="g-state"></b></div></div>
+      <div class="months" id="g-bars"></div><div class="mlab" id="g-lab"></div>
+      <div class="key"><span><i style="background:#cfeeff"></i>RFZO i pokriće</span><span><i style="background:var(--sky)"></i>Tvoja rezerva</span><span><i style="background:var(--pink)"></i>Manjak</span></div>
+      <p style="margin:14px 0 0" id="g-txt"></p>
+    </div>
+  </div>
+</div></section>
+<section class="band paper"><div class="wrap">
+  <h2>Drugi alati</h2>
+  <div class="tcards"><a class="tcard" href="alat-rezerva.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#0a2540"/><path d="M32 14l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V19z" fill="#8fd3ff"/><path d="M25 31l5 5 9-10" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Kolika mi rezerva treba?</h3><p>Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.</p><span class="tmeta">Svi · 1 minut</span></div></a><a class="tcard" href="alat-cekanje.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg></div><div><h3>Koliko me košta ako odložim ulaganje?</h3><p>Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.</p><span class="tmeta">Svi do 55 godina · 1 minut</span></div></a><a class="tcard" href="alat-naknade.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#0a2540"/><circle cx="23" cy="23" r="6" fill="#8fd3ff"/><circle cx="41" cy="41" r="6" fill="#8fd3ff"/><path d="M42 20L22 44" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg></div><div><h3>Koliko me koštaju naknade?</h3><p>Uporedi tri opcije po godišnjoj naknadi i vidi razliku posle 10, 20 ili 30 godina.</p><span class="tmeta">Pre svakog ulaganja · 1 minut</span></div></a></div>
+  <div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

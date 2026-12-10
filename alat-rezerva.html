@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolika mi rezerva treba</title>
+<meta name="claude:search" content="Besplatan finansijski kalkulator: Kolika mi rezerva treba? Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš. Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.">
+<meta name="description" content="Besplatan finansijski kalkulator: Kolika mi rezerva treba? Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš. Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html">Provera</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
+  <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <nav class="crumbs" aria-label="Putanja"><a href="alati.html">Alati</a><span aria-hidden="true">/</span><span>Kolika mi rezerva treba</span></nav>
+  <h1>Kolika mi rezerva treba?</h1>
+  <p class="lead" style="margin-bottom:28px">Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.</p>
+  <div class="tool" id="tool-rezerva">
+    <div>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <p class="mute">Računaj troškove, ne prihode. Što je prihod nestabilniji, to je cilj duži.</p>
+      <div class="grid2"><div class="field"><label for="r-exp">Mesečni troškovi</label><div class="unit"><input id="r-exp" type="number" inputmode="decimal" min="0" value="150000" step="5000"><span>RSD</span></div></div><div class="field"><label for="r-have">Imaš sada</label><div class="unit"><input id="r-have" type="number" inputmode="decimal" min="0" value="350000" step="10000"><span>RSD</span></div></div>
+        <div class="field"><label for="r-vol">Koliko je stabilan prihod</label><select id="r-vol"><option value="3">Stalna plata</option><option value="6" selected>Više klijenata ili porodica</option><option value="9">Jedan klijent ili sezonski posao</option></select></div><div class="field"><label for="r-save">Mesečno možeš da odvojiš</label><div class="unit"><input id="r-save" type="number" inputmode="decimal" min="0" value="30000" step="5000"><span>RSD</span></div></div></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Cilj rezerve</div><div class="big" id="r-target">0</div>
+      <div class="rows"><div class="row"><span>Popunjeno</span><div class="bar"><i id="r-bar"></i></div><b id="r-pct">0%</b></div></div>
+      <p style="margin:14px 0 0" id="r-text"></p><div class="sum" id="r-sum"></div>
+    </div>
+  </div>
+</div></section>
+<section class="band paper"><div class="wrap">
+  <h2>Drugi alati</h2>
+  <div class="tcards"><a class="tcard" href="alat-bez-prihoda.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="20" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="34" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="48" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="6" y="40" width="52" height="12" rx="3" fill="#cfeeff" opacity=".9"/></svg></div><div><h3>Koliko dugo mogu bez prihoda?</h3><p>Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec.</p><span class="tmeta">Preduzetnici i paušalci · 1 minut</span></div></a><a class="tcard" href="alat-cekanje.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg></div><div><h3>Koliko me košta ako odložim ulaganje?</h3><p>Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.</p><span class="tmeta">Svi do 55 godina · 1 minut</span></div></a><a class="tcard" href="alat-naknade.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#0a2540"/><circle cx="23" cy="23" r="6" fill="#8fd3ff"/><circle cx="41" cy="41" r="6" fill="#8fd3ff"/><path d="M42 20L22 44" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg></div><div><h3>Koliko me koštaju naknade?</h3><p>Uporedi tri opcije po godišnjoj naknadi i vidi razliku posle 10, 20 ili 30 godina.</p><span class="tmeta">Pre svakog ulaganja · 1 minut</span></div></a></div>
+  <div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

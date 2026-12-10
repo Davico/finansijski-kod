@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finansijski alati</title>
-<meta name="claude:search" content="Pet besplatnih finansijskih kalkulatora: koliko dugo možeš bez prihoda uz RFZO naknadu, kolika ti rezerva treba, koliko košta odlaganje ulaganja, koliko naknade umanjuju ulaganje i koliko odvajati za penziju.">
-<meta name="description" content="Pet besplatnih finansijskih kalkulatora: koliko dugo možeš bez prihoda uz RFZO naknadu, kolika ti rezerva treba, koliko košta odlaganje ulaganja, koliko naknade umanjuju ulaganje i koliko odvajati za penziju.">
+<meta name="claude:search" content="Pregled pet zasebnih besplatnih finansijskih kalkulatora, grupisanih na zaštitu i ulaganje: koliko dugo bez prihoda, kolika rezerva, trošak odlaganja ulaganja, naknade i penzija. Svaki alat ima svoju stranu.">
+<meta name="description" content="Pregled pet zasebnih besplatnih finansijskih kalkulatora, grupisanih na zaštitu i ulaganje: koliko dugo bez prihoda, kolika rezerva, trošak odlaganja ulaganja, naknade i penzija. Svaki alat ima svoju stranu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -21,80 +21,12 @@
 <main>
 <section class="band"><div class="wrap">
   <h1>Alati</h1>
-  <p class="mute">Svaki alat pokazuje računicu, ne preporuku proizvoda. Pretpostavke su ispisane i menjaš ih sam.</p>
-  <nav class="tabs" id="tool-tabs" aria-label="Alati"><a href="#bez-prihoda">Bez prihoda</a><a href="#rezerva">Rezerva</a><a href="#cekanje">Trošak čekanja</a><a href="#naknade">Naknade</a><a href="#penzija">Penzija</a></nav>
-
-  <div class="tool" id="tool-bez-prihoda">
-    <div>
-      <h2>Koliko dugo možeš bez prihoda</h2>
-      <p class="mute">Za preduzetnike i paušalce: prvih 30 dana bolovanja su na tvoj teret, a doprinosi se i dalje plaćaju (<a href="https://biznis.rs/vesti/srbija/kako-preduzetnik-moze-da-otvori-bolovanje/">Biznis.rs</a>). Od 31. dana stiže naknada od RFZO.</p>
-      <div class="grid2"><div class="field"><label for="g-exp">Mesečni troškovi života</label><div class="unit"><input id="g-exp" type="number" inputmode="decimal" min="0" value="180000" step="5000"><span>RSD</span></div></div><div class="field"><label for="g-con">Doprinosi dok ne radiš</label><div class="unit"><input id="g-con" type="number" inputmode="decimal" min="0" value="25000" step="1000"><span>RSD</span></div></div><div class="field"><label for="g-res">Dostupna ušteđevina</label><div class="unit"><input id="g-res" type="number" inputmode="decimal" min="0" value="400000" step="10000"><span>RSD</span></div></div><div class="field"><label for="g-st">RFZO naknada od 31. dana</label><div class="unit"><input id="g-st" type="number" inputmode="decimal" min="0" value="60000" step="5000"><span>RSD</span></div></div>
-        <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div><div class="field"><label for="g-ins">Isplata iz pokrića prihoda</label><div class="unit"><input id="g-ins" type="number" inputmode="decimal" min="0" value="0" step="5000"><span>RSD</span></div></div></div>
-      <p class="note">Kod bolesti ili povrede van rada naknada je po pravilu 65% osnova, a osnov je prosek iz prethodnih 12 meseci (<a href="https://www.novosti.rs/ekonomija/vesti/1639522/plata-bolovanje-odlazak-bolovanje-znaci-automatski-zaposleni-primiti-punu-platu">Novosti</a>). Kod preduzetnika je to osnovica na koju plaća doprinose, ne stvarni prihod, a doprinosi za zdravstveno se plaćaju i iz naknade. Tačan iznos potvrdi sa knjigovođom; ovde unesi procenu.</p>
-    </div>
-    <div class="out darkout" aria-live="polite">
-      <div class="mute small">Manjak novca za izabrani period</div><div class="big" id="g-gap">0</div>
-      <div class="kpis"><div><span class="mute small">Rezerva traje</span><b id="g-last"></b></div><div><span class="mute small">Ukupno treba</span><b id="g-need"></b></div><div><span class="mute small">Od RFZO i pokrića</span><b id="g-state"></b></div></div>
-      <div class="months" id="g-bars"></div><div class="mlab" id="g-lab"></div>
-      <div class="key"><span><i style="background:#cfeeff"></i>RFZO i pokriće</span><span><i style="background:var(--sky)"></i>Tvoja rezerva</span><span><i style="background:var(--pink)"></i>Manjak</span></div>
-      <p style="margin:14px 0 0" id="g-txt"></p>
-    </div>
-  </div>
-
-  <div class="tool" id="tool-rezerva" hidden>
-    <div>
-      <h2>Kolika ti rezerva treba</h2>
-      <p class="mute">Računaj troškove, ne prihode. Što je prihod nestabilniji, to je cilj duži.</p>
-      <div class="grid2"><div class="field"><label for="r-exp">Mesečni troškovi</label><div class="unit"><input id="r-exp" type="number" inputmode="decimal" min="0" value="150000" step="5000"><span>RSD</span></div></div><div class="field"><label for="r-have">Imaš sada</label><div class="unit"><input id="r-have" type="number" inputmode="decimal" min="0" value="350000" step="10000"><span>RSD</span></div></div>
-        <div class="field"><label for="r-vol">Koliko je stabilan prihod</label><select id="r-vol"><option value="3">Stalna plata</option><option value="6" selected>Više klijenata ili porodica</option><option value="9">Jedan klijent ili sezonski posao</option></select></div><div class="field"><label for="r-save">Mesečno možeš da odvojiš</label><div class="unit"><input id="r-save" type="number" inputmode="decimal" min="0" value="30000" step="5000"><span>RSD</span></div></div></div>
-    </div>
-    <div class="out" aria-live="polite">
-      <div class="mute small">Cilj rezerve</div><div class="big" id="r-target">0</div>
-      <div class="rows"><div class="row"><span>Popunjeno</span><div class="bar"><i id="r-bar"></i></div><b id="r-pct">0%</b></div></div>
-      <p style="margin:14px 0 0" id="r-text"></p><div class="sum" id="r-sum"></div>
-    </div>
-  </div>
-
-  <div class="tool" id="tool-cekanje" hidden>
-    <div>
-      <h2>Koliko košta čekanje</h2>
-      <p class="mute">Isti mesečni iznos, isti prinos, samo kasniji početak.</p>
-      <div class="grid2"><div class="field"><label for="w-c">Mesečno ulaganje</label><div class="unit"><input id="w-c" type="number" inputmode="decimal" min="0" value="150" step="10"><span>EUR</span></div></div><div class="field"><label for="w-age">Tvoje godine</label><input id="w-age" type="number" inputmode="numeric" min="0" value="32" min="18" max="64"></div><div class="field"><label for="w-d">Odlažeš početak</label><div class="unit"><input id="w-d" type="number" inputmode="decimal" min="0" value="5" max="20"><span>god.</span></div></div><div class="field"><label for="w-r">Realni prinos godišnje</label><div class="unit"><input id="w-r" type="number" inputmode="decimal" min="0" value="4" step="0.5" max="10"><span>%</span></div></div></div>
-      <p class="note">Ulaganje do 65. godine, iznosi u današnjem novcu. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan. Naknade i porezi nisu uračunati.</p>
-    </div>
-    <div class="out" aria-live="polite">
-      <div class="mute small">Razlika na 65. godini</div><div class="big" id="w-diff">0</div>
-      <div class="rows" id="w-rows"></div><div class="sum" id="w-sum"></div>
-    </div>
-  </div>
-
-  <div class="tool" id="tool-naknade" hidden>
-    <div>
-      <h2>Koliko te koštaju naknade</h2>
-      <p class="mute">Uporedi bilo koje tri opcije po ukupnoj godišnjoj naknadi sa dokumenata proizvoda.</p>
-      <div class="grid2"><div class="field"><label for="f-c">Mesečno ulaganje</label><div class="unit"><input id="f-c" type="number" inputmode="decimal" min="0" value="150" step="10"><span>EUR</span></div></div><div class="field"><label for="f-y">Period</label><div class="unit"><input id="f-y" type="number" inputmode="decimal" min="0" value="20" max="40"><span>god.</span></div></div><div class="field"><label for="f-r">Prinos pre naknada</label><div class="unit"><input id="f-r" type="number" inputmode="decimal" min="0" value="7" step="0.5" max="12"><span>%</span></div></div><div class="field"><label for="f-a">Naknada, opcija A</label><div class="unit"><input id="f-a" type="number" inputmode="decimal" min="0" value="0.25" step="0.05" max="6"><span>%</span></div></div><div class="field"><label for="f-b">Naknada, opcija B</label><div class="unit"><input id="f-b" type="number" inputmode="decimal" min="0" value="1.5" step="0.05" max="6"><span>%</span></div></div><div class="field"><label for="f-cc">Naknada, opcija C</label><div class="unit"><input id="f-cc" type="number" inputmode="decimal" min="0" value="2.5" step="0.05" max="6"><span>%</span></div></div></div>
-      <p class="note">Iznosi su nominalni, pre poreza. Ulazne naknade i troškovi pribave kod polisa dodatno smanjuju rezultat u prvim godinama, a porezi se razlikuju po proizvodu; ovaj alat ih ne prikazuje.</p>
-    </div>
-    <div class="out" aria-live="polite">
-      <div class="mute small">Najviša naknada te košta u odnosu na najnižu</div><div class="big" id="f-loss">0</div>
-      <div class="rows" id="f-rows"></div>
-      <div class="sum">Niska naknada nije jedini kriterijum. Polisa uključuje i osiguranje za slučaj smrti, a fond je likvidniji. Poređenje ima smisla tek kada znaš šta ti od toga zaista treba.</div>
-    </div>
-  </div>
-
-  <div class="tool" id="tool-penzija" hidden>
-    <div>
-      <h2>Koliko da odvajaš za penziju</h2>
-      <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u oktobru 2026. bila 4,4% međugodišnje (<a href="https://biznis.rs/vesti/medjugodisnja-inflacija-u-srbiji-u-oktobru-povecana-na-44-odsto-mesecna-08-odsto/">RZS, preko Biznis.rs</a>).</p>
-      <div class="grid2"><div class="field"><label for="p-w">Dodatak penziji mesečno</label><div class="unit"><input id="p-w" type="number" inputmode="decimal" min="0" value="500" step="50"><span>EUR</span></div></div><div class="field"><label for="p-n">Godina do penzije</label><input id="p-n" type="number" inputmode="numeric" min="0" value="25" min="1" max="45"></div><div class="field"><label for="p-t">Koliko godina isplate</label><input id="p-t" type="number" inputmode="numeric" min="0" value="20" min="5" max="35"></div><div class="field"><label for="p-r">Realni prinos godišnje</label><div class="unit"><input id="p-r" type="number" inputmode="decimal" min="0" value="3" step="0.5" max="8"><span>%</span></div></div></div>
-      <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam. Realni prinos unesi posle naknada: ako proizvod košta 1,5% godišnje, a očekuješ 4,5% iznad inflacije, upiši 3%.</p>
-    </div>
-    <div class="out" aria-live="polite">
-      <div class="mute small">Treba da odvajaš mesečno</div><div class="big" id="p-m">0</div>
-      <div class="kpis"><div><span class="mute small">Potreban kapital</span><b id="p-cap"></b></div><div><span class="mute small">Ukupno uplatiš</span><b id="p-paid"></b></div></div>
-      <div class="sum" id="p-sum"></div>
-    </div>
-  </div>
+  <p class="lead">Pet zasebnih kalkulatora. Svaki odgovara na jedno pitanje, radi samostalno i pokazuje računicu, a ne preporuku proizvoda.</p>
+  <h2 class="tgroup">Zaštita: šta ako nešto pođe naopako</h2>
+  <div class="tcards two"><a class="tcard" href="alat-bez-prihoda.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="20" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="34" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="48" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="6" y="40" width="52" height="12" rx="3" fill="#cfeeff" opacity=".9"/></svg></div><div><h3>Koliko dugo mogu bez prihoda?</h3><p>Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec.</p><span class="tmeta">Preduzetnici i paušalci · 1 minut</span></div></a><a class="tcard" href="alat-rezerva.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#0a2540"/><path d="M32 14l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V19z" fill="#8fd3ff"/><path d="M25 31l5 5 9-10" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Kolika mi rezerva treba?</h3><p>Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.</p><span class="tmeta">Svi · 1 minut</span></div></a></div>
+  <h2 class="tgroup">Ulaganje i penzija: kako novac raste</h2>
+  <div class="tcards"><a class="tcard" href="alat-cekanje.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg></div><div><h3>Koliko me košta ako odložim ulaganje?</h3><p>Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.</p><span class="tmeta">Svi do 55 godina · 1 minut</span></div></a><a class="tcard" href="alat-naknade.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#0a2540"/><circle cx="23" cy="23" r="6" fill="#8fd3ff"/><circle cx="41" cy="41" r="6" fill="#8fd3ff"/><path d="M42 20L22 44" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg></div><div><h3>Koliko me koštaju naknade?</h3><p>Uporedi tri opcije po godišnjoj naknadi i vidi razliku posle 10, 20 ili 30 godina.</p><span class="tmeta">Pre svakog ulaganja · 1 minut</span></div></a><a class="tcard" href="alat-penzija.html"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#cfeeff"/><circle cx="32" cy="34" r="24" fill="none" stroke="#0a2540" stroke-width="4"/><path d="M32 20v14l10 6" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#0a2540"/></svg></div><div><h3>Koliko da odvajam za penziju?</h3><p>Koliki kapital ti treba za željeni dodatak penziji i koliko je to mesečno do penzije.</p><span class="tmeta">Svi, posebno 45+ · 1 minut</span></div></a></div>
+  <p class="note" style="margin-top:28px">Ne znaš odakle da kreneš? <a href="provera.html">Provera u 7 koraka</a> ti kaže koji alat je sledeći.</p>
 </div></section>
 </main>
 <footer class="band"><div class="wrap">
