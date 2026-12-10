@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finansijski alati</title>
+<meta name="claude:search" content="Pet besplatnih finansijskih kalkulatora: koliko dugo možeš bez prihoda uz RFZO naknadu, kolika ti rezerva treba, koliko košta odlaganje ulaganja, koliko naknade umanjuju ulaganje i koliko odvajati za penziju.">
+<meta name="description" content="Pet besplatnih finansijskih kalkulatora: koliko dugo možeš bez prihoda uz RFZO naknadu, kolika ti rezerva treba, koliko košta odlaganje ulaganja, koliko naknade umanjuju ulaganje i koliko odvajati za penziju.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#8fd3ff"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#0a2540" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#0a2540"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html">Provera</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a><a class="cta" href="kontakt.html">Zakaži razgovor</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+  <h1>Alati</h1>
+  <p class="mute">Svaki alat pokazuje računicu, ne preporuku proizvoda. Pretpostavke su ispisane i menjaš ih sam.</p>
+  <nav class="tabs" id="tool-tabs" aria-label="Alati"><a href="#bez-prihoda">Bez prihoda</a><a href="#rezerva">Rezerva</a><a href="#cekanje">Trošak čekanja</a><a href="#naknade">Naknade</a><a href="#penzija">Penzija</a></nav>
+
+  <div class="tool" id="tool-bez-prihoda">
+    <div>
+      <h2>Koliko dugo možeš bez prihoda</h2>
+      <p class="mute">Za preduzetnike i paušalce: prvih 30 dana bolovanja su na tvoj teret, a doprinosi se i dalje plaćaju (<a href="https://biznis.rs/vesti/srbija/kako-preduzetnik-moze-da-otvori-bolovanje/">Biznis.rs</a>). Od 31. dana stiže naknada od RFZO.</p>
+      <div class="grid2"><div class="field"><label for="g-exp">Mesečni troškovi života</label><div class="unit"><input id="g-exp" type="number" inputmode="decimal" min="0" value="180000" step="5000"><span>RSD</span></div></div><div class="field"><label for="g-con">Doprinosi i obaveze dok ne radiš</label><div class="unit"><input id="g-con" type="number" inputmode="decimal" min="0" value="25000" step="1000"><span>RSD</span></div></div><div class="field"><label for="g-res">Ušteđevina dostupna odmah</label><div class="unit"><input id="g-res" type="number" inputmode="decimal" min="0" value="400000" step="10000"><span>RSD</span></div></div><div class="field"><label for="g-st">Naknada RFZO od 31. dana, procena</label><div class="unit"><input id="g-st" type="number" inputmode="decimal" min="0" value="60000" step="5000"><span>RSD</span></div></div>
+        <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div><div class="field"><label for="g-ins">Mesečna isplata iz pokrića prihoda</label><div class="unit"><input id="g-ins" type="number" inputmode="decimal" min="0" value="0" step="5000"><span>RSD</span></div></div></div>
+      <p class="note">Naknada od RFZO zavisi od osnovice na koju plaćaš doprinose; proveri svoj iznos sa knjigovođom.</p>
+    </div>
+    <div class="out darkout" aria-live="polite">
+      <div class="mute small">Manjak novca za izabrani period</div><div class="big" id="g-gap">0</div>
+      <div class="kpis"><div><span class="mute small">Rezerva traje</span><b id="g-last"></b></div><div><span class="mute small">Ukupno treba</span><b id="g-need"></b></div><div><span class="mute small">Od RFZO i pokrića</span><b id="g-state"></b></div></div>
+      <div class="months" id="g-bars"></div><div class="mlab" id="g-lab"></div>
+      <div class="key"><span><i style="background:#cfeeff"></i>RFZO i pokriće</span><span><i style="background:var(--sky)"></i>Tvoja rezerva</span><span><i style="background:var(--pink)"></i>Manjak</span></div>
+      <p style="margin:14px 0 0" id="g-txt"></p>
+    </div>
+  </div>
+
+  <div class="tool" id="tool-rezerva" hidden>
+    <div>
+      <h2>Kolika ti rezerva treba</h2>
+      <p class="mute">Računaj troškove, ne prihode. Što je prihod nestabilniji, to je cilj duži.</p>
+      <div class="grid2"><div class="field"><label for="r-exp">Mesečni troškovi</label><div class="unit"><input id="r-exp" type="number" inputmode="decimal" min="0" value="150000" step="5000"><span>RSD</span></div></div><div class="field"><label for="r-have">Imaš sada</label><div class="unit"><input id="r-have" type="number" inputmode="decimal" min="0" value="350000" step="10000"><span>RSD</span></div></div>
+        <div class="field"><label for="r-vol">Koliko je stabilan prihod</label><select id="r-vol"><option value="3">Stalna plata</option><option value="6" selected>Više klijenata ili porodica</option><option value="9">Jedan klijent ili sezonski posao</option></select></div><div class="field"><label for="r-save">Mesečno možeš da odvojiš</label><div class="unit"><input id="r-save" type="number" inputmode="decimal" min="0" value="30000" step="5000"><span>RSD</span></div></div></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Cilj rezerve</div><div class="big" id="r-target">0</div>
+      <div class="rows"><div class="row"><span>Popunjeno</span><div class="bar"><i id="r-bar"></i></div><b id="r-pct">0%</b></div></div>
+      <p style="margin:14px 0 0" id="r-text"></p><div class="sum" id="r-sum"></div>
+    </div>
+  </div>
+
+  <div class="tool" id="tool-cekanje" hidden>
+    <div>
+      <h2>Koliko košta čekanje</h2>
+      <p class="mute">Isti mesečni iznos, isti prinos, samo kasniji početak.</p>
+      <div class="grid2"><div class="field"><label for="w-c">Mesečno ulaganje</label><div class="unit"><input id="w-c" type="number" inputmode="decimal" min="0" value="150" step="10"><span>EUR</span></div></div><div class="field"><label for="w-age">Tvoje godine</label><input id="w-age" type="number" inputmode="numeric" min="0" value="32" min="18" max="64"></div><div class="field"><label for="w-d">Odlažeš početak</label><div class="unit"><input id="w-d" type="number" inputmode="decimal" min="0" value="5" max="20"><span>god.</span></div></div><div class="field"><label for="w-r">Pretpostavljeni godišnji prinos</label><div class="unit"><input id="w-r" type="number" inputmode="decimal" min="0" value="6" step="0.5" max="12"><span>%</span></div></div></div>
+      <p class="note">Ulaganje do 65. godine. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Razlika na 65. godini</div><div class="big" id="w-diff">0</div>
+      <div class="rows" id="w-rows"></div><div class="sum" id="w-sum"></div>
+    </div>
+  </div>
+
+  <div class="tool" id="tool-naknade" hidden>
+    <div>
+      <h2>Koliko te koštaju naknade</h2>
+      <p class="mute">Uporedi bilo koje tri opcije po ukupnoj godišnjoj naknadi sa dokumenata proizvoda.</p>
+      <div class="grid2"><div class="field"><label for="f-c">Mesečno ulaganje</label><div class="unit"><input id="f-c" type="number" inputmode="decimal" min="0" value="150" step="10"><span>EUR</span></div></div><div class="field"><label for="f-y">Period</label><div class="unit"><input id="f-y" type="number" inputmode="decimal" min="0" value="20" max="40"><span>god.</span></div></div><div class="field"><label for="f-r">Prinos pre naknada</label><div class="unit"><input id="f-r" type="number" inputmode="decimal" min="0" value="7" step="0.5" max="12"><span>%</span></div></div><div class="field"><label for="f-a">Opcija A, godišnja naknada</label><div class="unit"><input id="f-a" type="number" inputmode="decimal" min="0" value="0.25" step="0.05" max="6"><span>%</span></div></div><div class="field"><label for="f-b">Opcija B, godišnja naknada</label><div class="unit"><input id="f-b" type="number" inputmode="decimal" min="0" value="1.5" step="0.05" max="6"><span>%</span></div></div><div class="field"><label for="f-cc">Opcija C, godišnja naknada</label><div class="unit"><input id="f-cc" type="number" inputmode="decimal" min="0" value="2.5" step="0.05" max="6"><span>%</span></div></div></div>
+      <p class="note">Ulazne naknade i troškovi pribave kod polisa dodatno smanjuju rezultat u prvim godinama; ovaj alat ih ne prikazuje posebno.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Najviša naknada te košta u odnosu na najnižu</div><div class="big" id="f-loss">0</div>
+      <div class="rows" id="f-rows"></div>
+      <div class="sum">Niska naknada nije jedini kriterijum. Polisa uključuje i osiguranje za slučaj smrti, a fond je likvidniji. Poređenje ima smisla tek kada znaš šta ti od toga zaista treba.</div>
+    </div>
+  </div>
+
+  <div class="tool" id="tool-penzija" hidden>
+    <div>
+      <h2>Koliko da odvajaš za penziju</h2>
+      <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u novembru 2026. bila 4,3% međugodišnje (<a href="https://www.021.rs/info/biznis-i-ekonomija/395897/nbs-novembarska-inflacija-03-odsto-hrana-i-pice-od-prosle-godine-poskupeli-za-46-odsto">NBS, preko 021.rs</a>).</p>
+      <div class="grid2"><div class="field"><label for="p-w">Željeni dodatak penziji mesečno</label><div class="unit"><input id="p-w" type="number" inputmode="decimal" min="0" value="500" step="50"><span>EUR</span></div></div><div class="field"><label for="p-n">Godina do penzije</label><input id="p-n" type="number" inputmode="numeric" min="0" value="25" min="1" max="45"></div><div class="field"><label for="p-t">Koliko godina isplate</label><input id="p-t" type="number" inputmode="numeric" min="0" value="20" min="5" max="35"></div><div class="field"><label for="p-r">Realni prinos godišnje</label><div class="unit"><input id="p-r" type="number" inputmode="decimal" min="0" value="3" step="0.5" max="8"><span>%</span></div></div></div>
+      <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Treba da odvajaš mesečno</div><div class="big" id="p-m">0</div>
+      <div class="kpis"><div><span class="mute small">Potreban kapital</span><b id="p-cap"></b></div><div><span class="mute small">Ukupno uplatiš</span><b id="p-paid"></b></div></div>
+      <div class="sum" id="p-sum"></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

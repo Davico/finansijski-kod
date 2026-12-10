@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakaži razgovor</title>
+<meta name="claude:search" content="Forma za zakazivanje besplatnog finansijskog pregleda od 45 minuta, uživo u Novom Sadu ili online, sa opisom kako razgovor izgleda u četiri koraka i saglasnošću za obradu podataka.">
+<meta name="description" content="Forma za zakazivanje besplatnog finansijskog pregleda od 45 minuta, uživo u Novom Sadu ili online, sa opisom kako razgovor izgleda u četiri koraka i saglasnošću za obradu podataka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#8fd3ff"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#0a2540" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#0a2540"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html">Provera</a><a href="alati.html">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a><a class="cta" href="kontakt.html" aria-current="page">Zakaži razgovor</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap two">
+  <div>
+    <h1>Zakaži besplatan finansijski pregled</h1>
+    <p class="mute">45 minuta, uživo u Novom Sadu ili online. Nema obaveze kupovine i ništa se ne potpisuje na prvom razgovoru.</p>
+    <form class="form" data-proto="Ovo je prototip: zahtev nije poslat. U pravoj verziji stiže potvrda na mejl i predlog termina u roku od 24 sata." novalidate>
+      <div class="field"><label for="c-name">Ime</label><input id="c-name" autocomplete="name" data-req></div>
+      <div class="field"><label for="c-mail">Email</label><input id="c-mail" type="email" autocomplete="email"></div>
+      <div class="field"><label for="c-tel">Telefon, nije obavezno</label><input id="c-tel" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="c-st">Šta te najbolje opisuje</label><select id="c-st"><option>Zaposlen sam</option><option>Paušalac ili preduzetnik</option><option>Roditelj</option><option>Bliži mi se penzija</option><option>Drugo</option></select></div>
+      <div class="field"><label for="c-msg">Šta te najviše brine kod novca?</label><textarea id="c-msg"></textarea></div>
+      <label class="checkline"><input type="checkbox" id="c-ok" required><span>Saglasan sam da autor sajta obrađuje moje podatke i prosledi ih licenciranom savetniku WVP-a radi zakazivanja razgovora. Pristanak mogu da povučem u svakom trenutku.</span></label>
+      <div><button class="btn solid" type="submit">Pošalji zahtev</button></div>
+      <div class="out-msg" aria-live="polite"></div>
+    </form>
+  </div>
+  <div class="facts">
+    <h2>Kako izgleda razgovor</h2>
+    <ol class="steps">
+      <li><div><h3>Slika današnjeg stanja</h3><p class="mute">Prihodi, troškovi, rezerva, dugovi, postojeća osiguranja i štednja.</p></div></li>
+      <li><div><h3>Redosled koraka</h3><p class="mute">Gde si na putu od 7 koraka i šta je sledeće. Često je to nešto što ne košta ništa.</p></div></li>
+      <li><div><h3>Opcije sa troškovima</h3><p class="mute">Ako ti treba proizvod, vidiš opcije sa svim naknadama i šta se dešava ako prekineš.</p></div></li>
+      <li><div><h3>Vreme za odluku</h3><p class="mute">Odluku donosiš kod kuće, kada tebi odgovara.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finansijska provera</title>
+<meta name="claude:search" content="Samoprocena ličnih finansija u 7 koraka: rezerva, dugovi, zaštita prihoda, penzija i ulaganje. Biraš svoju situaciju, odgovaraš sa da, delimično ili ne i dobijaš izveštaj sa sledećim korakom.">
+<meta name="description" content="Samoprocena ličnih finansija u 7 koraka: rezerva, dugovi, zaštita prihoda, penzija i ulaganje. Biraš svoju situaciju, odgovaraš sa da, delimično ili ne i dobijaš izveštaj sa sledećim korakom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#8fd3ff"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#0a2540" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#0a2540"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html" aria-current="page">Provera</a><a href="alati.html">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a><a class="cta" href="kontakt.html">Zakaži razgovor</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap check">
+  <div>
+    <h1>Finansijska provera u 7 koraka</h1>
+    <p class="mute">Dva minuta. Odgovori ostaju samo u tvom pretraživaču. Rezultat je opšti redosled koraka, a ne preporuka konkretnog proizvoda.</p>
+    <div class="small mute" style="margin-top:14px">Šta te najbolje opisuje?</div>
+    <div class="chips" id="chips"></div>
+    <div id="qs"></div>
+  </div>
+  <aside class="sticky">
+    <div class="report" aria-live="polite">
+      <div class="rh"><b>Tvoj finansijski pregled</b><span class="tally" id="rep-tally"></span></div>
+      <div id="rep-list"></div>
+      <div class="next" id="rep-next"></div>
+    </div>
+    <div class="actions"><a class="btn solid" href="kontakt.html">Prođimo pregled zajedno</a><button class="btn ghost" type="button" id="rep-copy">Kopiraj</button><button class="btn ghost" type="button" id="rep-reset">Počni ispočetka</button></div>
+    <p class="small mute" id="rep-msg"></p>
+  </aside>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
