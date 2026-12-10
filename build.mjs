@@ -202,7 +202,7 @@ const TOOLHTML = {
       <div class="kpis"><div><span class="mute small">Rezerva traje</span><b id="g-last"></b></div><div><span class="mute small">Ukupno treba</span><b id="g-need"></b></div><div><span class="mute small">Od RFZO i pokrića</span><b id="g-state"></b></div></div>
       <div class="months" id="g-bars"></div><div class="mlab" id="g-lab"></div>
       <div class="key"><span><i style="background:#cfeeff"></i>RFZO i pokriće</span><span><i style="background:var(--sky)"></i>Tvoja rezerva</span><span><i style="background:var(--pink)"></i>Manjak</span></div>
-      <p style="margin:14px 0 0" id="g-txt"></p>
+      <div class="meaning"><span>Šta to znači</span><p id="g-txt"></p></div>
     </div>
   </div>`,
   'rezerva': `<div class="tool" id="tool-rezerva">
@@ -215,7 +215,7 @@ const TOOLHTML = {
     <div class="out" aria-live="polite">
       <div class="mute small">Cilj rezerve</div><div class="big" id="r-target">0</div>
       <div class="rows"><div class="row"><span>Popunjeno</span><div class="bar"><i id="r-bar"></i></div><b id="r-pct">0%</b></div></div>
-      <p style="margin:14px 0 0" id="r-text"></p><div class="sum" id="r-sum"></div>
+      <div class="meaning"><span>Šta to znači</span><p id="r-text"></p></div><div class="calc"><span>Računica</span><p id="r-sum"></p></div>
     </div>
   </div>`,
   'cekanje': `<div class="tool" id="tool-cekanje">
@@ -227,7 +227,7 @@ const TOOLHTML = {
     </div>
     <div class="out" aria-live="polite">
       <div class="mute small">Razlika na 65. godini</div><div class="big" id="w-diff">0</div>
-      <div class="rows" id="w-rows"></div><div class="sum" id="w-sum"></div>
+      <div class="rows" id="w-rows"></div><div class="calc"><span>Računica</span><p id="w-sum"></p></div>
     </div>
   </div>`,
   'naknade': `<div class="tool" id="tool-naknade">
@@ -240,7 +240,7 @@ const TOOLHTML = {
     <div class="out" aria-live="polite">
       <div class="mute small">Najviša naknada te košta u odnosu na najnižu</div><div class="big" id="f-loss">0</div>
       <div class="rows" id="f-rows"></div>
-      <div class="sum">Niska naknada nije jedini kriterijum. Polisa uključuje i osiguranje za slučaj smrti, a fond je likvidniji. Poređenje ima smisla tek kada znaš šta ti od toga zaista treba.</div>
+      <div class="meaning"><span>Na šta još da paziš</span><p>Niska naknada nije jedini kriterijum. Polisa uključuje i osiguranje za slučaj smrti, a fond je likvidniji. Poređenje ima smisla tek kada znaš šta ti od toga zaista treba.</p></div>
     </div>
   </div>`,
   'penzija': `<div class="tool" id="tool-penzija">
@@ -253,49 +253,54 @@ const TOOLHTML = {
     <div class="out" aria-live="polite">
       <div class="mute small">Treba da odvajaš mesečno</div><div class="big" id="p-m">0</div>
       <div class="kpis"><div><span class="mute small">Potreban kapital</span><b id="p-cap"></b></div><div><span class="mute small">Ukupno uplatiš</span><b id="p-paid"></b></div></div>
-      <div class="sum" id="p-sum"></div>
+      <div class="calc"><span>Računica</span><p id="p-sum"></p></div>
     </div>
   </div>`
 };
 
 const TOOLS = [
-  { id: 'bez-prihoda', g: 'zastita', q: 'Koliko dugo mogu bez prihoda?', d: 'Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec.', who: 'Preduzetnici i paušalci', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="20" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="34" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="48" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="6" y="40" width="52" height="12" rx="3" fill="#cfeeff" opacity=".9"/></svg>' },
-  { id: 'rezerva', g: 'zastita', q: 'Kolika mi rezerva treba?', d: 'Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.', who: 'Svi', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#0a2540"/><path d="M32 14l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V19z" fill="#8fd3ff"/><path d="M25 31l5 5 9-10" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-  { id: 'cekanje', g: 'ulaganje', q: 'Koliko me košta ako odložim ulaganje?', d: 'Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.', who: 'Svi do 55 godina', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg>' },
-  { id: 'naknade', g: 'ulaganje', q: 'Koliko me koštaju naknade?', d: 'Uporedi tri opcije po godišnjoj naknadi i vidi razliku posle 10, 20 ili 30 godina.', who: 'Pre svakog ulaganja', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#0a2540"/><circle cx="23" cy="23" r="6" fill="#8fd3ff"/><circle cx="41" cy="41" r="6" fill="#8fd3ff"/><path d="M42 20L22 44" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg>' },
-  { id: 'penzija', g: 'ulaganje', q: 'Koliko da odvajam za penziju?', d: 'Koliki kapital ti treba za željeni dodatak penziji i koliko je to mesečno do penzije.', who: 'Svi, posebno 45+', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#cfeeff"/><circle cx="32" cy="34" r="24" fill="none" stroke="#0a2540" stroke-width="4"/><path d="M32 20v14l10 6" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#0a2540"/></svg>' }
+  { id: 'bez-prihoda', name: 'Bez prihoda', col: '#d6336a', tint: '#ffe9ef', inp: 'troškove, doprinose, ušteđevinu, naknadu od RFZO', out: 'manjak u dinarima i mesec u kome rezerva nestaje', next: 'rezerva', g: 'zastita', q: 'Koliko dugo mogu bez prihoda?', d: 'Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec.', who: 'Preduzetnici i paušalci', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="20" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="34" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="48" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="6" y="40" width="52" height="12" rx="3" fill="#cfeeff" opacity=".9"/></svg>' },
+  { id: 'rezerva', name: 'Rezerva', col: '#18804f', tint: '#e4f4ea', inp: 'troškove, ušteđevinu, stabilnost prihoda', out: 'cilj rezerve i za koliko meseci ga dostižeš', next: 'cekanje', g: 'zastita', q: 'Kolika mi rezerva treba?', d: 'Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.', who: 'Svi', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#0a2540"/><path d="M32 14l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V19z" fill="#8fd3ff"/><path d="M25 31l5 5 9-10" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+  { id: 'cekanje', name: 'Cena čekanja', col: '#a86400', tint: '#fff1d9', inp: 'mesečni iznos, godine, koliko odlažeš', out: 'koliko te košta odlaganje, u današnjem novcu', next: 'naknade', g: 'ulaganje', q: 'Koliko me košta ako odložim ulaganje?', d: 'Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.', who: 'Svi do 55 godina', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg>' },
+  { id: 'naknade', name: 'Naknade', col: '#5b4bc4', tint: '#eeebff', inp: 'mesečni iznos, period, tri naknade', out: 'razliku u evrima između jeftine i skupe opcije', next: 'penzija', g: 'ulaganje', q: 'Koliko me koštaju naknade?', d: 'Uporedi tri opcije po godišnjoj naknadi i vidi razliku posle 10, 20 ili 30 godina.', who: 'Pre svakog ulaganja', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#0a2540"/><circle cx="23" cy="23" r="6" fill="#8fd3ff"/><circle cx="41" cy="41" r="6" fill="#8fd3ff"/><path d="M42 20L22 44" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg>' },
+  { id: 'penzija', name: 'Penzija', col: '#176fa8', tint: '#e8f5fe', inp: 'željeni dodatak, godine do penzije i isplate', out: 'potreban kapital i mesečni iznos', next: 'bez-prihoda', g: 'ulaganje', q: 'Koliko da odvajam za penziju?', d: 'Koliki kapital ti treba za željeni dodatak penziji i koliko je to mesečno do penzije.', who: 'Svi, posebno 45+', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#cfeeff"/><circle cx="32" cy="34" r="24" fill="none" stroke="#0a2540" stroke-width="4"/><path d="M32 20v14l10 6" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#0a2540"/></svg>' }
 ];
-const tcard = t => `<a class="tcard" href="alat-${t.id}.html"><div class="tic">${t.ic}</div><div><h3>${t.q}</h3><p>${t.d}</p><span class="tmeta">${t.who} · 1 minut</span></div></a>`;
+const tcard = t => `<a class="tcard" href="alat-${t.id}.html" style="--tc:${t.col};--tt:${t.tint}"><div class="tic">${t.ic}</div><div><span class="tname">${t.name}</span><h3>${t.q}</h3><p>${t.d}</p><span class="tmeta">${t.who} · 1 minut</span></div></a>`;
+const trow = t => `<article class="trow" style="--tc:${t.col};--tt:${t.tint}">
+  <div class="tic big-ic">${t.ic}</div>
+  <div class="tmain"><span class="tname">${t.name}</span><h3><a href="alat-${t.id}.html">${t.q}</a></h3><p>${t.d}</p></div>
+  <dl class="tio"><div><dt>Unosiš</dt><dd>${t.inp}</dd></div><div><dt>Dobijaš</dt><dd>${t.out}</dd></div></dl>
+  <a class="btn topen" href="alat-${t.id}.html">Otvori kalkulator</a>
+</article>`;
 
 pages['alati.html'] = {
   title: 'Finansijski alati',
   search: 'Pregled pet zasebnih besplatnih finansijskih kalkulatora, grupisanih na zaštitu i ulaganje: koliko dugo bez prihoda, kolika rezerva, trošak odlaganja ulaganja, naknade i penzija. Svaki alat ima svoju stranu.',
   body: `<section class="band"><div class="wrap">
   <h1>Alati</h1>
-  <p class="lead">Pet zasebnih kalkulatora. Svaki odgovara na jedno pitanje, radi samostalno i pokazuje računicu, a ne preporuku proizvoda.</p>
+  <p class="lead">Pet zasebnih kalkulatora. Svaki odgovara na jedno pitanje i otvara se na svojoj strani. Izaberi pitanje koje te trenutno muči.</p>
   <h2 class="tgroup">Zaštita: šta ako nešto pođe naopako</h2>
-  <div class="tcards two">${TOOLS.filter(t => t.g === 'zastita').map(tcard).join('')}</div>
+  <div class="trows">${TOOLS.filter(t => t.g === 'zastita').map(trow).join('')}</div>
   <h2 class="tgroup">Ulaganje i penzija: kako novac raste</h2>
-  <div class="tcards">${TOOLS.filter(t => t.g === 'ulaganje').map(tcard).join('')}</div>
+  <div class="trows">${TOOLS.filter(t => t.g === 'ulaganje').map(trow).join('')}</div>
   <p class="note" style="margin-top:28px">Ne znaš odakle da kreneš? <a href="provera.html">Provera u 7 koraka</a> ti kaže koji alat je sledeći.</p>
 </div></section>`
 };
 
 for (const t of TOOLS) {
-  const others = TOOLS.filter(o => o.id !== t.id && o.g === t.g).concat(TOOLS.filter(o => o.g !== t.g)).slice(0, 3);
   pages[`alat-${t.id}.html`] = {
     title: t.q.replace('?', ''),
     search: `Besplatan finansijski kalkulator: ${t.q} ${t.d} Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.`,
-    body: `<section class="band"><div class="wrap">
-  <nav class="crumbs" aria-label="Putanja"><a href="alati.html">Alati</a><span aria-hidden="true">/</span><span>${t.q.replace('?', '')}</span></nav>
-  <h1>${t.q}</h1>
-  <p class="lead" style="margin-bottom:28px">${t.d}</p>
+    body: `<section class="thead" style="--tc:${t.col};--tt:${t.tint}"><div class="wrap">
+  <nav class="crumbs" aria-label="Putanja"><a href="alati.html">← Svi alati</a></nav>
+  <div class="thead-in"><div class="tic big-ic">${t.ic}</div><div><span class="tname">Kalkulator · ${t.name}</span><h1>${t.q}</h1><p class="lead" style="margin:0">${t.d}</p></div></div>
+</div></section>
+<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">
   ${TOOLHTML[t.id]}
 </div></section>
-<section class="band paper"><div class="wrap">
-  <h2>Drugi alati</h2>
-  <div class="tcards">${others.map(tcard).join('')}</div>
-  <div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div>
+<section class="band paper"><div class="wrap nextstep">
+  <div><h2>Šta dalje?</h2><p class="mute">Ovaj kalkulator odgovara na jedno pitanje. Ako želiš celu sliku, provera u 7 koraka pokazuje gde si i koji je sledeći korak.</p><div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div></div>
+  <div><p class="small mute" style="margin:0 0 8px">Sledeći kalkulator koji preporučujem</p>${tcard(TOOLS.find(o => o.id === t.next))}<p style="margin:12px 0 0"><a href="alati.html">Svi kalkulatori →</a></p></div>
 </div></section>`
   };
 }

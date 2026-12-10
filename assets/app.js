@@ -123,7 +123,7 @@ if (has('r-exp')) {
     $('r-target').textContent = rsd(T); $('r-bar').style.width = (p * 100) + '%'; $('r-pct').textContent = Math.round(p * 100) + '%';
     const miss = Math.max(0, T - H), mm = S ? Math.ceil(miss / S) : null;
     $('r-text').textContent = miss === 0 ? `Rezerva je puna. Sve preko ${rsd(T)} može da ide u dugoročne ciljeve.` : mm ? `Nedostaje ${rsd(miss)}. Uz ${rsd(S)} mesečno, cilj dostižeš za ${mm} ${mesec(mm)}.` : `Nedostaje ${rsd(miss)}. Upiši mesečni iznos da vidiš rok.`;
-    $('r-sum').textContent = `Računica: ${rsd(E)} × ${V} meseci = ${rsd(T)}.`; };
+    $('r-sum').textContent = `${rsd(E)} × ${V} meseci = ${rsd(T)}.`; };
   on(['r-exp', 'r-have', 'r-vol', 'r-save'], run); run();
 }
 

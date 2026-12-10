@@ -262,3 +262,40 @@ footer a:hover{text-decoration:underline}
 .tcards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){.tcards.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.logo{font-size:17px;gap:8px}.logo svg{width:28px;height:28px}.top .cta{padding:8px 12px;font-size:15px;min-height:42px}.top .wrap{gap:10px}}
+
+/* alati v3: svaki kalkulator ima svoj identitet */
+.trows{display:grid;gap:14px;margin-top:16px}
+.trow{display:grid;grid-template-columns:88px minmax(0,1.3fr) minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:16px;padding:20px 24px}
+.trow h3{margin:2px 0 6px;font-size:21px}
+.trow h3 a{color:var(--ink);text-decoration:none}
+.trow h3 a:hover{text-decoration:underline}
+.trow p{margin:0;color:var(--mute);font-size:16px}
+.tname{display:inline-block;font-size:13.5px;font-weight:700;color:var(--tc);background:var(--tt);border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.big-ic{width:88px;height:88px;border-radius:20px}
+.big-ic svg{width:58px;height:58px}
+.tic{background:var(--tt,var(--skybg))}
+.tio{margin:0;display:grid;gap:10px;font-size:15px}
+.tio dt{font-weight:700;color:var(--ink)}
+.tio dd{margin:0;color:var(--mute)}
+.topen{white-space:nowrap}
+.tcard{border-top:5px solid var(--tc,var(--line))}
+@media(max-width:1000px){.trow{grid-template-columns:72px minmax(0,1fr);gap:16px}.trow .tio,.trow .topen{grid-column:2}.big-ic{width:72px;height:72px}.big-ic svg{width:46px;height:46px}.topen{justify-self:start}}
+@media(max-width:520px){.trow{grid-template-columns:minmax(0,1fr);padding:18px}.trow .tio,.trow .topen{grid-column:1}}
+.thead{background:var(--tt);border-bottom:1px solid var(--line);padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+:root[data-theme=dark] .thead,.thead{color:#0a2540}
+.thead .crumbs a{color:#0a2540}
+.thead .lead{color:#3f546c}
+.thead-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.thead-in .tic{background:#fff}
+.thead h1{margin:6px 0 8px}
+@media(max-width:600px){.thead-in{grid-template-columns:minmax(0,1fr)}}
+.meaning,.calc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.out.darkout .meaning,.out.darkout .calc{border-color:#24496f}
+.meaning span,.calc span{display:block;font-size:13.5px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.out.darkout .meaning span{color:#c4d7ea}
+.meaning p{margin:0;font-size:17px}
+.calc p{margin:0;font-size:15px;color:var(--mute);background:var(--card);border-radius:10px;padding:12px 14px}
+.key{margin-top:16px}
+.nextstep{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:880px){.nextstep{grid-template-columns:minmax(0,1fr)}}
+.thead .tname{background:#fff}
