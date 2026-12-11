@@ -40,7 +40,7 @@ const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
 ${body}
 </main>
 <footer class="band"><div class="wrap">
-  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a.</p><p class="small" style="margin-top:8px"><a href="zastita-podataka.html">Zaštita podataka</a></p></div>
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a.</p><p class="small" style="margin-top:8px">© 2026 David Cikoš. Sva prava zadržana. · <a href="zastita-podataka.html">Zaštita podataka</a></p></div>
   <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
   <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p></div>
 </div></footer>
