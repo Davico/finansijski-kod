@@ -120,6 +120,7 @@ if (has('qs')) {
       : ni < 0 ? '<b>Sve osnove su postavljene.</b> Vreme je za godišnji pregled: promene u prihodima, porodici i ciljevima menjaju plan.'
       : `<b>Sledeći korak: ${ni + 1}. ${STEPS[ni].t}.</b> ${STEPS[ni].why}`;
     store.set(KEY, { seg, ans });
+    if (has('pbar')) { $('pbar-t').textContent = answered < 7 ? `${answered} od 7` : 'Gotovo'; $('pbar-f').style.width = (answered / 7 * 100) + '%'; $('pbar').classList.toggle('done', answered === 7); }
   };
   $('chips').addEventListener('click', e => { const b = e.target.closest('[data-seg]'); if (!b) return; seg = b.dataset.seg; [...$('chips').children].forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
   $('qs').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; ans[+b.dataset.q] = b.dataset.a; render(); });
@@ -319,8 +320,8 @@ if (has('m-exp')) {
 /* ---------- moj plan ---------- */
 const STEPLINK = [
   { act: 'Zapiši prihode i troškove za poslednja tri meseca. Kalkulator neto vrednosti računa i mesečni višak.', tool: 'imovina' },
-  { act: 'Odvoji troškove za jedan mesec na poseban račun, odvojen od kartice.', tool: 'rezerva', art: ['clanak-rezerva.html', 'Rezerva nije štednja'] },
-  { act: 'Vraćaj prvo dug sa najvišom kamatom: dozvoljeni minus i kartice. Novi skupi dug ne uzimaj.', tool: 'imovina' },
+  { act: 'Odvoji troškove za jedan mesec na poseban račun, odvojen od kartice. To je cilj ovog koraka; puna rezerva dolazi kasnije.', tool: 'rezerva', art: ['clanak-rezerva.html', 'Rezerva nije štednja'], line: () => SH.exp ? `Cilj: jedan mesec troškova, <b>${money(fromEUR(SH.exp))}</b>` : '' },
+  { act: 'Spiši dugove sa efektivnom kamatnom stopom (EKS). Na sve plaćaj minimalnu ratu, a višak daj na najskuplji, obično minus ili karticu.', art: ['clanak-dugovi.html', 'Kojim redom vraćati dugove'] },
   { act: 'Dopuni rezervu do 3 do 9 meseci troškova, zavisno od stabilnosti prihoda.', tool: 'rezerva', art: ['clanak-inflacija.html', 'Zašto rezerva ima granicu'] },
   { act: 'Proveri koliko dugo bi izdržao bez prihoda i šta pokriva manjak.', tool: 'bez-prihoda', art: ['clanak-bolovanje.html', 'Ko plaća prvih 30 dana'] },
   { act: 'Izračunaj koliki dodatak penziji ti treba i koliko je to mesečno, pa podesi automatski nalog.', tool: 'penzija', art: ['clanak-25-puta.html', 'Pravilo 25 puta'] },
@@ -348,12 +349,13 @@ if (has('plan-root')) {
     let idx = STEPS.map((s, i) => i).filter(i => ans[i] && ans[i] !== 'da');
     if (answered < 7) idx = [...idx, ...STEPS.map((s, i) => i).filter(i => !ans[i])];
     idx = idx.slice(0, 3);
-    const stepHtml = idx.map((i, n) => { const L = STEPLINK[i], t = M[L.tool], r = rez[L.tool], st = ST[ans[i]];
+    const stepHtml = idx.map((i, n) => { const L = STEPLINK[i], t = L.tool && M[L.tool], r = t && rez[L.tool], st = ST[ans[i]];
+      const line = L.line ? L.line() : r ? `${r.main.l === t.n ? '' : r.main.l + ': '}<b>${val(r.main)}</b>` : '';
       return `<li class="nstep"><div class="nnum ${st || 'none'}">${n + 1}</div><div>
         <span class="small mute">Korak ${i + 1} od 7 · ${st === 'bad' ? 'nedostaje' : st === 'warn' ? 'delimično' : 'nije provereno'}</span>
         <h3>${STEPS[i].t}</h3><p>${L.act}</p>
-        ${r ? `<p class="nres" style="--tc:${t.c};--tt:${t.t}"><span class="tname">${t.n}</span> ${r.main.l === t.n ? '' : r.main.l + ': '}<b>${val(r.main)}</b></p>` : ''}
-        <p class="nlinks"><a href="alat-${t.id}.html">${r ? 'Promeni brojke' : 'Izračunaj: ' + t.q.toLowerCase()} →</a>${L.art ? ` <a href="${L.art[0]}">${L.art[1]} →</a>` : ''}</p>
+        ${line ? `<p class="nres"${t ? ` style="--tc:${t.c};--tt:${t.t}"` : ''}>${t ? `<span class="tname">${t.n}</span> ` : ''}${line}</p>` : ''}
+        <p class="nlinks">${t ? `<a href="alat-${t.id}.html">${r ? 'Promeni brojke' : 'Izračunaj: ' + t.q.toLowerCase()} →</a>` : ''}${L.art ? ` <a href="${L.art[0]}">${L.art[1]} →</a>` : ''}</p>
       </div></li>`; }).join('');
     $('plan-steps').innerHTML = stepHtml || `<li class="nstep"><div class="nnum ok">✓</div><div><h3>Osnove su postavljene</h3><p>Rezerva, zaštita, penzija i ulaganje su na mestu. Sada je važan godišnji pregled: promene u prihodima, porodici i ciljevima menjaju plan. Pre svakog novog proizvoda proveri profil rizika i naknade.</p><p class="nlinks"><a href="alat-profil.html">Profil rizika →</a> <a href="alat-naknade.html">Naknade →</a></p></div></li>`;
     // brojevi
@@ -398,6 +400,7 @@ moneyInputs().forEach(el => {
   if (big && 'IntersectionObserver' in window) {
     const lab = big.previousElementSibling ? big.previousElementSibling.textContent : 'Rezultat';
     const bar = document.createElement('button'); bar.type = 'button'; bar.className = 'mbar'; bar.hidden = true;
+    const th = document.querySelector('.thead'); if (th) document.body.style.setProperty('--tc', th.style.getPropertyValue('--tc'));
     bar.innerHTML = `<span>${lab}</span><b></b><i aria-hidden="true">↑</i>`; document.body.appendChild(bar);
     const sync = () => { bar.querySelector('b').textContent = big.textContent; };
     new MutationObserver(sync).observe(big, { childList: true, characterData: true, subtree: true }); sync();

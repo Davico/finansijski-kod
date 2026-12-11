@@ -62,6 +62,7 @@ const ARTS = {
   bolovanje: ['clanak-bolovanje.html', 'Zaštita prihoda', 'Preduzetnik na bolovanju: ko plaća prvih 30 dana?', 'On sam, i doprinose takođe. Šta to znači za rezervu i zašto je ovo prvo pitanje svakog plana.', '5 min'],
   naknade: ['clanak-naknade.html', 'Ulaganje', 'ETF, domaći fond ili polisa: kada šta ima smisla', 'Pošteno poređenje troškova, likvidnosti i zaštite, bez navijanja za jednu stranu.', '7 min'],
   rezerva: ['clanak-rezerva.html', 'Osnove', 'Rezerva nije štednja. Rezerva je kiseonik.', 'Koliko, gde i zašto je rezerva prvi korak koji ne košta ništa osim discipline.', '4 min'],
+  dugovi: ['clanak-dugovi.html', 'Osnove', 'Kojim redom vraćati dugove', 'Lavina ili grudva, šta je EKS i kada refinansiranje zaista pomaže.', '4 min', '11. decembar 2026'],
   inflacija: ['clanak-inflacija.html', 'Osnove', 'Inflacija: tihi trošak novca koji stoji', 'Koliko 100.000 dinara gubi za deset godina i zašto rezerva ima granicu.', '5 min', '11. decembar 2026'],
   rizici: ['clanak-rizici.html', 'Ulaganje', 'Osam rizika ulaganja i odbrana koja radi protiv većine', 'Tržište, inflacija, kamate, valuta, likvidnost. I najveći rizik od svih: tvoja reakcija na pad.', '7 min', '11. decembar 2026'],
   vrste: ['clanak-vrste-imovine.html', 'Ulaganje', 'Štednja, obveznice, nekretnine, zlato, akcije, kripto: pošteno poređenje', 'Rizik, likvidnost i trošak ulaska za svaku vrstu imovine, u jednoj tabeli.', '8 min', '11. decembar 2026'],
@@ -112,10 +113,10 @@ pages['index.html'] = {
 <section class="band"><div class="wrap">
   <h2>Šta te najbolje opisuje?</h2>
   <p class="mute">Put od 7 koraka je isti za sve. Menja se naglasak: šta je hitno, šta može da sačeka i koliki rizik ima smisla.</p>
-  <div class="segs">${SEGCARDS.map(([h, k, t, d]) => `<a class="seg-card" href="${h}"><div class="ill">${ILL[k]}</div><div class="txt"><h3>${t}</h3><p>${d}</p><span class="go">Pogledaj plan →</span></div></a>`).join('')}</div>
+  <div class="segs">${SEGCARDS.map(([h, k, t, d]) => `<a class="seg-card" href="${h}"><div class="ill">${ILL[k].replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ')}</div><div class="txt"><h3>${t}</h3><p>${d}</p><span class="go">Pogledaj plan →</span></div></a>`).join('')}</div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band paper"><div class="wrap">
   <h2>Redosled je važniji od proizvoda</h2>
   <p class="mute">Najčešća finansijska greška nije loš izbor fonda, nego pogrešan redosled: ulaganje pre rezerve, štednja pre zaštite prihoda.</p>
   <div class="route" data-route=""></div>
@@ -143,8 +144,9 @@ pages['provera.html'] = {
     <div class="small mute" style="margin-top:14px">Šta te najbolje opisuje?</div>
     <div class="chips" id="chips"></div>
     <div id="qs"></div>
+    <a class="pbar" id="pbar" href="#rep"><span id="pbar-t">0 od 7</span><i><b id="pbar-f"></b></i><em>Izveštaj ↓</em></a>
   </div>
-  <aside class="sticky">
+  <aside class="sticky" id="rep">
     <div class="report" aria-live="polite">
       <div class="rh"><b>Tvoj finansijski pregled</b><span class="tally" id="rep-tally"></span></div>
       <div id="rep-list"></div>
@@ -316,7 +318,7 @@ for (const t of TOOLS) {
   <nav class="crumbs" aria-label="Putanja"><a href="alati.html">← Svi alati</a></nav>
   <div class="thead-in"><div class="tic big-ic">${t.ic}</div><div><span class="tname">Kalkulator · ${t.name}</span><h1>${t.q}</h1><p class="lead" style="margin:0">${t.d}</p></div></div>
 </div></section>
-<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">
+<section class="band toolband" style="padding-top:clamp(24px,3vw,40px);--tc:${t.col};--tt:${t.tint}"><div class="wrap">
   ${TOOLHTML[t.id]}
 </div></section>
 <section class="band paper"><div class="wrap nextstep">
@@ -439,7 +441,7 @@ pages['edukacija.html'] = {
   <h1>Edukacija</h1>
   <p class="lead">Tekstovi sa datumom i izvorima. Pišem i o opcijama koje ne nudim, jer bez toga edukacija nije poštena.</p>
   <h2 class="tgroup">Osnove</h2>
-  ${artCards(['rezerva', 'inflacija', 'bolovanje'])}
+  ${artCards(['rezerva', 'dugovi', 'inflacija', 'bolovanje'])}
   <h2 class="tgroup">Ulaganje i penzija</h2>
   ${artCards(['rizici', 'vrste', 'porezi', 'naknade', 'dovoljno'])}
 </div></section>
@@ -536,6 +538,20 @@ pages['clanak-rezerva.html'] = article('Rezerva nije štednja. Rezerva je kiseon
 
 const D11 = '11. decembar 2026';
 const fromCourse = `<p class="small mute">Neke ideje u ovom tekstu sam usvojio na kursu investiranja kod Radeta Rakočevića (<a href="${SRC.senzal}">Senzal Capital</a>). Tekst, primeri i računice su moji.</p>`;
+
+pages['clanak-dugovi.html'] = article('Kojim redom vraćati dugove', 'Osnove', '4 min', `
+  <p>Skup dug je jedino „ulaganje“ sa garantovanim prinosom: svaki dinar koji vratiš ranije štedi tačno onoliko kamate koliko bi platio. Zato u redosledu dolazi odmah posle startne rezerve, pre pune rezerve i ulaganja.</p>
+  <h2>Prvo spisak</h2>
+  <p>Za svaki dug zapiši iznos, minimalnu ratu i <b>efektivnu kamatnu stopu (EKS)</b>. EKS uključuje i naknade, pa je pravi broj za poređenje; banka je dužna da ga navede u ugovoru i izvodu. Dozvoljeni minus i kreditne kartice obično su najskuplji.</p>
+  <h2>Dva pravila, oba rade</h2>
+  <p><b>Lavina:</b> na sve dugove plaćaš minimalnu ratu, a sav višak ide na dug sa najvišim EKS. Kada ga zatvoriš, ta rata prelazi na sledeći najskuplji. Matematički je najjeftinije.</p>
+  <p><b>Grudva:</b> isto, ali višak ide na najmanji dug. Plaćaš malo više kamate, ali brže zatvaraš prve dugove, a to mnogima daje volju da istraju.</p>
+  <div class="box"><b>Primer, izmišljeni brojevi:</b> gotovinski kredit 80.000 RSD po 14%, dozvoljeni minus 150.000 RSD po 24% i kredit za auto 600.000 RSD po 9%. Lavina kreće od minusa, jer je najskuplji. Grudva kreće od gotovinskog, jer je najmanji. Bolje je pravilo kojeg ćeš se držati.</div>
+  <h2>Tri zamke</h2>
+  <p><b>Refinansiranje bez računice.</b> Niža rata nije isto što i jeftiniji dug. Uporedi EKS i ukupan iznos koji vraćaš, uključujući troškove obrade.</p>
+  <p><b>Vraćanje bez rezerve.</b> Ako potrošiš sve na otplatu, prvi kvar te vraća u minus. Zato prvo jedan mesec troškova sa strane, pa tek onda ubrzana otplata.</p>
+  <p><b>Prevremena otplata stambenog kredita pre osnova.</b> Stambeni kredit je obično najjeftiniji dug. Pre nego što ga otplaćuješ ranije, neka budu postavljeni puna rezerva, zaštita prihoda i penzija.</p>
+  <div class="box">Koliki ti je mesečni višak za otplatu, vidi u kalkulatoru <a href="alat-imovina.html">Neto vrednost</a>.</div>`, '11. decembar 2026');
 
 pages['clanak-inflacija.html'] = article('Inflacija: tihi trošak novca koji stoji', 'Osnove', '5 min', `
   <p>Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS, preko Biznis.rs</a>). Zvuči malo. Ali ako bi takva ostala deset godina, 100.000 dinara bi tada kupovalo koliko danas kupuje oko 65.000. Pri istoj stopi, kupovna moć se prepolovi za otprilike 16 godina.</p>
