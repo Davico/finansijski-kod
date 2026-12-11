@@ -156,6 +156,115 @@ if (has('p-w')) {
   on(['p-w', 'p-n', 'p-t', 'p-r'], run); run();
 }
 
+/* neto vrednost */
+if (has('n-cash')) {
+  const IDS = ['n-cash', 'n-dep', 'n-re', 'n-mov', 'n-biz', 'n-inv', 'n-cry', 'n-debt', 'n-inc', 'n-exp'];
+  const KEY = 'fk-imovina-v1', SNAP = 'fk-imovina-preseci';
+  const saved = store.get(KEY, null);
+  if (saved) IDS.forEach(id => { if (saved[id] != null) $(id).value = saved[id]; });
+  const CATS = [
+    { l: 'Gotovina i štednja', ids: ['n-cash', 'n-dep'], lo: 5, hi: 10 },
+    { l: 'Nekretnine', ids: ['n-re'], lo: 35, hi: 50 },
+    { l: 'Vozila i stvari', ids: ['n-mov'], lo: 0, hi: 5 },
+    { l: 'Biznis', ids: ['n-biz'], lo: null },
+    { l: 'Fondovi i akcije', ids: ['n-inv'], lo: 20, hi: 40 },
+    { l: 'Kripto', ids: ['n-cry'], lo: 0, hi: 5 }
+  ];
+  const pct = v => Math.round(v).toLocaleString('sr-RS') + '%';
+  let last = null;
+  const run = () => {
+    const v = CATS.map(c => c.ids.reduce((a, id) => a + num(id), 0)), G = v.reduce((a, b) => a + b, 0);
+    const Dt = num('n-debt'), N = G - Dt, L = v[0], E = num('n-exp'), I = num('n-inc'), S = I - E, M = E ? L / E : 0;
+    const sh = v.map(x => G ? x / G * 100 : 0);
+    last = { n: N, g: G };
+    $('n-net').textContent = eur(N); $('n-net').style.color = N < 0 ? 'var(--pinkd)' : '';
+    $('n-gross').textContent = eur(G);
+    $('n-liq').textContent = (M >= 24 ? '24+' : (Math.round(M * 10) / 10).toLocaleString('sr-RS')) + ' ' + mesec(Math.floor(M));
+    $('n-sur').textContent = eur(S); $('n-sur').style.color = S <= 0 ? 'var(--pinkd)' : '';
+    $('n-rows').innerHTML = CATS.map((c, i) => (c.lo === null && !v[i]) ? '' : `<div class="row"><span>${c.l}</span><div class="bar">${c.lo === null ? '' : `<u style="left:${c.lo}%;width:${Math.max(1.5, c.hi - c.lo)}%"></u>`}<i style="width:${sh[i]}%"></i></div><b>${pct(sh[i])}</b></div>`).join('');
+    const t = [];
+    if (N < 0) t.push('Dugovi su veći od imovine. Prvi cilj je da neto vrednost pređe nulu: vraćaj najskuplji dug prvo i ne uzimaj nove.');
+    if (S <= 0) t.push('Troškovi su jednaki prihodima ili veći od njih. Pre svakog ulaganja mora da nastane mesečni višak; kreni od pregleda troškova.');
+    if (M < 3) t.push(`Likvidna rezerva pokriva ${(Math.round(M * 10) / 10).toLocaleString('sr-RS')} ${mesec(Math.floor(M))} troškova. Cilj je 3 do 9 meseci; to je sledeći korak, pre ulaganja. <a href="alat-rezerva.html">Izračunaj cilj</a>.`);
+    if (sh[1] > 70) t.push(`Nekretnine su ${pct(sh[1])} imovine. To je velika opklada na jedno mesto, a stan se ne pretvara u novac za nedelju dana.`);
+    if (sh[3] > 50) t.push(`Više od polovine imovine je u biznisu. Ako posao stane, staju i prihod i imovina; zato je važno graditi imovinu van firme.`);
+    if (sh[2] > 15) t.push(`Vozila i stvari su ${pct(sh[2])} imovine. One svake godine gube vrednost; to je potrošnja, ne ulaganje.`);
+    if (sh[5] > 5) t.push(`Kripto je ${pct(sh[5])} imovine, iznad orijentira od 5%. Pitaj se da li bi mirno podneo pad od 70%.`);
+    if (M > 12 && sh[0] > 10) t.push(`Gotovina pokriva više od godinu dana troškova. Deo iznad rezerve inflacija polako jede. <a href="clanak-inflacija.html">Zašto</a>.`);
+    if (sh[4] < 10 && M >= 3 && S > 0 && N >= 0) t.push(`Fondovi i akcije su ${pct(sh[4])} imovine. Ako je rezerva u redu, sledeće pitanje je koliki rizik ti odgovara. <a href="alat-profil.html">Proveri profil</a>.`);
+    if (!t.length) t.push('Struktura nema krajnosti. Sačuvaj presek i proveri pravac za šest meseci.');
+    $('n-tips').innerHTML = t.slice(0, 3).map(x => `<li>${x}</li>`).join('');
+    $('n-sum').textContent = `Imovina ${eur(G)} − dugovi ${eur(Dt)} = ${eur(N)}. Likvidno ${eur(L)} ÷ troškovi ${eur(E)} = ${(Math.round(M * 10) / 10).toLocaleString('sr-RS')} meseci. Višak ${eur(I)} − ${eur(E)} = ${eur(S)} mesečno, ${eur(S * 12)} godišnje.`;
+    store.set(KEY, Object.fromEntries(IDS.map(id => [id, $(id).value])));
+  };
+  const snaps = () => {
+    const list = store.get(SNAP, []);
+    if (!list.length) { $('n-snaps').innerHTML = ''; return; }
+    const rows = list.map((s, i) => ({ ...s, d0: i ? s.n - list[i - 1].n : null })).slice(-6).reverse();
+    $('n-snaps').innerHTML = `<table class="snaps"><thead><tr><th>Datum</th><th>Neto vrednost</th><th>Promena</th></tr></thead><tbody>${rows.map(s => `<tr><td>${new Date(s.d).toLocaleDateString('sr-RS')}</td><td>${eur(s.n)}</td><td>${s.d0 === null ? 'prvi presek' : (s.d0 >= 0 ? '+' : '') + eur(s.d0)}</td></tr>`).join('')}</tbody></table><button class="linkbtn" type="button" id="n-clear">Obriši preseke</button>`;
+    $('n-clear').addEventListener('click', () => { store.set(SNAP, []); snaps(); });
+  };
+  $('n-save').addEventListener('click', () => {
+    const d = new Date().toISOString().slice(0, 10), list = store.get(SNAP, []).filter(s => s.d !== d);
+    list.push({ d, n: last.n, g: last.g }); list.sort((a, b) => a.d < b.d ? -1 : 1); store.set(SNAP, list.slice(-24)); snaps();
+  });
+  on(IDS, run); run(); snaps();
+}
+
+/* profil rizika */
+if (has('q-list')) {
+  const Q = [
+    { id: 'h1', g: 'h', t: 'Kada će ti trebati veći deo ovog novca?', o: [['Za manje od 3 godine', 0], ['Za 3 do 5 godina', 3], ['Za 6 do 10 godina', 6], ['Za više od 10 godina', 10]] },
+    { id: 'h2', g: 'h', t: 'Kada počneš da ga trošiš, koliko dugo treba da traje?', o: [['Trošim odjednom ili za manje od 2 godine', 0], ['2 do 5 godina', 1], ['6 do 10 godina', 3], ['Više od 10 godina', 5]] },
+    { id: 'r1', g: 'r', t: 'Kako bi opisao svoje znanje o ulaganju?', o: [['Skoro nikakvo', 0], ['Početnik sam', 1], ['Solidno', 2], ['Napredno', 3]] },
+    { id: 'r2', g: 'r', t: 'Šta je najrizičnije što sada imaš?', o: [['Štednja u banci', 0], ['Stan, obveznice ili polisa', 1], ['Investicioni fond ili ETF', 2], ['Pojedinačne akcije ili kripto', 3]] },
+    { id: 'r3', g: 'r', t: 'Ulaganje je za tri meseca palo 25%. Šta radiš?', o: [['Prodajem sve', 0], ['Prodajem deo', 2], ['Ne diram ništa', 4], ['Dokupljujem', 5]] },
+    { id: 'r4', g: 'r', t: 'Koliki pad u lošoj godini bi izdržao bez prodaje?', o: [['Do 5%', 0], ['Do 10%', 2], ['Do 20%', 4], ['Do 30%', 6], ['40% i više', 8]] }
+  ];
+  const P = [
+    { n: 'Kratak rok', eq: 0, eqt: '0%', dd: 'bez pada', hz: 'ispod 3 god.', d: 'Novac koji ti treba za manje od tri godine ne pripada akcijama, bez obzira na hrabrost. Mesto mu je u štednji, oročenju, novčanom fondu ili kratkim državnim obveznicama.' },
+    { n: 'Konzervativan', eq: 20, eqt: 'oko 20%', dd: 'do oko 10%', hz: '3+ god.', d: 'Cilj je da novac sačuva vrednost uz mali rast. Većina je u obveznicama i novčanim fondovima, a akcije su manjinski deo, najbolje kroz široke fondove.' },
+    { n: 'Umereno konzervativan', eq: 40, eqt: 'oko 40%', dd: 'do oko 15%', hz: '5+ god.', d: 'Blagi rast uz naglasak na stabilnosti. Akcije donose rast, a veći stabilni deo drži padove podnošljivim.' },
+    { n: 'Umeren', eq: 60, eqt: 'oko 60%', dd: 'do oko 25%', hz: '7+ god.', d: 'Uravnotežen rast. Padovi su osetni, ali manji nego kod čistog akcijskog portfelja. Za mnoge ljude ovo je razumna sredina.' },
+    { n: 'Umereno agresivan', eq: 80, eqt: 'oko 80%', dd: 'do oko 30%', hz: '10+ god.', d: 'Rast je glavni cilj. Mali stabilni deo služi kao amortizer i kao novac za dokupljivanje kada tržište padne.' },
+    { n: 'Agresivan', eq: 100, eqt: '90 do 100%', dd: '40% i više', hz: '15+ god.', d: 'Najveći dugoročni potencijal i najdublji padovi. Ima smisla samo uz punu rezervu, dug rok i iskustvo da si već prošao kroz pad bez prodaje.' }
+  ];
+  const KEY = 'fk-profil-v1', ans = store.get(KEY, {});
+  $('q-list').innerHTML = Q.map((q, i) => `<fieldset class="q"><legend><span class="qn">${i + 1}</span>${q.t}</legend><div class="opts">${q.o.map((o, j) => `<label class="opt"><input type="radio" name="q-${q.id}" value="${j}"${ans[q.id] === j ? ' checked' : ''}><span>${o[0]}</span></label>`).join('')}</div></fieldset>`).join('');
+  $('q-scale').innerHTML = P.slice(1).map((p, i) => `<span data-i="${i + 1}">${p.n}</span>`).join('');
+  const run = () => {
+    Q.forEach(q => { const c = document.querySelector(`input[name="q-${q.id}"]:checked`); if (c) ans[q.id] = +c.value; });
+    store.set(KEY, ans);
+    const left = Q.filter(q => ans[q.id] == null).length;
+    if (left) {
+      $('q-name').textContent = `Još ${left} ${left === 1 ? 'pitanje' : 'pitanja'}`;
+      ['q-eqp', 'q-dd', 'q-hz'].forEach(id => $(id).textContent = '–'); $('q-eq').style.width = '0%';
+      $('q-txt').textContent = 'Kada odgovoriš na sva pitanja, ovde vidiš profil, okvirni udeo akcija i koliki pad treba da očekuješ u lošoj godini.';
+      $('q-sum').textContent = ''; document.querySelectorAll('#q-scale span').forEach(s => s.removeAttribute('aria-current')); return;
+    }
+    const pts = q => q.o[ans[q.id]][1];
+    const H = Q.filter(q => q.g === 'h').reduce((a, q) => a + pts(q), 0), R = Q.filter(q => q.g === 'r').reduce((a, q) => a + pts(q), 0);
+    const rl = R <= 4 ? 1 : R <= 8 ? 2 : R <= 12 ? 3 : R <= 15 ? 4 : 5;
+    const hc = ans.h1 === 0 ? 0 : H <= 5 ? 2 : H <= 8 ? 3 : H <= 12 ? 4 : 5;
+    const k = Math.min(rl, hc), p = P[k];
+    $('q-name').textContent = p.n; $('q-eq').style.width = p.eq + '%';
+    $('q-eqp').textContent = p.eqt; $('q-dd').textContent = p.dd; $('q-hz').textContent = p.hz;
+    document.querySelectorAll('#q-scale span').forEach(s => s.toggleAttribute('aria-current', +s.dataset.i === k));
+    const why = k === 0 ? 'Odlučio je rok.' : rl < hc ? 'Ograničava te tolerancija na rizik: rok bi dozvolio više akcija, ali plan koji napustiš u padu gori je od opreznijeg plana koji izdržiš.' : hc < rl ? 'Ograničava te rok: spreman si na više rizika, ali novac ti treba pre nego što bi tržište stiglo da se oporavi od lošeg perioda.' : 'Rok i tolerancija na rizik se slažu.';
+    $('q-txt').textContent = `${p.d} ${why}`;
+    $('q-sum').textContent = k === 0 ? `Novac ti treba za manje od 3 godine, pa rok odlučuje bez obzira na ostale odgovore (tolerancija na rizik: ${R} od 19).` : `Rok: ${H} od 15 bodova, dozvoljava najviše „${P[hc].n}“. Tolerancija na rizik: ${R} od 19, odgovara profilu „${P[rl].n}“. Važi niži od ta dva.`;
+  };
+  $('q-list').addEventListener('change', run); run();
+}
+
+/* pravilo 25 puta (članak) */
+if (has('m-exp')) {
+  const run = () => { const g = Math.max(0, num('m-exp') - num('m-pen'));
+    $('m-25').textContent = eur(g * 12 * 25); $('m-30').textContent = eur(g * 12 * 30);
+    $('m-sum').textContent = g ? `Razlika ${eur(g)} mesečno, odnosno ${eur(g * 12)} godišnje, pomnožena sa 25 i sa 30. Iznosi su u današnjem novcu.` : 'Sigurni prihodi pokrivaju troškove, pa dodatni kapital nije potreban za osnovne troškove.'; };
+  on(['m-exp', 'm-pen'], run); run();
+}
+
 /* ---------- forme (prototip) ---------- */
 document.querySelectorAll('form[data-proto]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); const out = f.querySelector('.out-msg'), mail = f.querySelector('input[type=email]'), ok = f.querySelector('input[type=checkbox][required]'), name = f.querySelector('[data-req]');

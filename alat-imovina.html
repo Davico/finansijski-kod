@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koliko zaista imam</title>
+<meta name="claude:search" content="Besplatan finansijski kalkulator: Koliko zaista imam? Imovina minus dugovi, od čega se sastoji i koliko je likvidno. Sačuvaj presek i uporedi za šest meseci. Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.">
+<meta name="description" content="Besplatan finansijski kalkulator: Koliko zaista imam? Imovina minus dugovi, od čega se sastoji i koliko je likvidno. Sačuvaj presek i uporedi za šest meseci. Unosiš svoje brojke i rezultat se odmah menja, uz ispisane pretpostavke.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html">Provera</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
+  <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
+</div></header>
+<main>
+<section class="thead" style="--tc:#0c6b71;--tt:#e0f4f4"><div class="wrap">
+  <nav class="crumbs" aria-label="Putanja"><a href="alati.html">← Svi alati</a></nav>
+  <div class="thead-in"><div class="tic big-ic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#cfeeff"/><path d="M32 32V6a26 26 0 0 1 24.7 18z" fill="#0a2540"/><path d="M32 32l24.7-8A26 26 0 0 1 44 55z" fill="#8fd3ff"/><circle cx="32" cy="32" r="26" fill="none" stroke="#0a2540" stroke-width="4"/></svg></div><div><span class="tname">Kalkulator · Neto vrednost</span><h1>Koliko zaista imam?</h1><p class="lead" style="margin:0">Imovina minus dugovi, od čega se sastoji i koliko je likvidno. Sačuvaj presek i uporedi za šest meseci.</p></div></div>
+</div></section>
+<section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">
+  <div class="tool" id="tool-imovina">
+    <div>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <p class="mute">Sve u evrima, okvirno. Upiši koliko bi danas dobio da prodaš, ne koliko si platio: auto, nameštaj i elektronika vremenom gube vrednost.</p>
+      <h3 class="fgroup">Imovina</h3>
+      <div class="grid2"><div class="field"><label for="n-cash">Gotovina i računi</label><div class="unit"><input id="n-cash" type="number" inputmode="decimal" min="0" value="4000" step="500"><span>EUR</span></div></div><div class="field"><label for="n-dep">Oročena štednja, novčani fondovi</label><div class="unit"><input id="n-dep" type="number" inputmode="decimal" min="0" value="6000" step="500"><span>EUR</span></div></div><div class="field"><label for="n-re">Nekretnine</label><div class="unit"><input id="n-re" type="number" inputmode="decimal" min="0" value="120000" step="5000"><span>EUR</span></div></div><div class="field"><label for="n-mov">Vozila i druga pokretna imovina</label><div class="unit"><input id="n-mov" type="number" inputmode="decimal" min="0" value="9000" step="1000"><span>EUR</span></div></div><div class="field"><label for="n-biz">Biznis ili udeli u firmi</label><div class="unit"><input id="n-biz" type="number" inputmode="decimal" min="0" value="0" step="1000"><span>EUR</span></div></div><div class="field"><label for="n-inv">Fondovi, ETF, akcije, polise sa štednjom</label><div class="unit"><input id="n-inv" type="number" inputmode="decimal" min="0" value="5000" step="500"><span>EUR</span></div></div><div class="field"><label for="n-cry">Kriptovalute</label><div class="unit"><input id="n-cry" type="number" inputmode="decimal" min="0" value="500" step="100"><span>EUR</span></div></div></div>
+      <h3 class="fgroup">Dugovi</h3>
+      <div class="grid2"><div class="field"><label for="n-debt">Krediti, minus, kartice, ostali dugovi</label><div class="unit"><input id="n-debt" type="number" inputmode="decimal" min="0" value="45000" step="1000"><span>EUR</span></div></div></div>
+      <h3 class="fgroup">Mesečno</h3>
+      <div class="grid2"><div class="field"><label for="n-inc">Prihodi domaćinstva</label><div class="unit"><input id="n-inc" type="number" inputmode="decimal" min="0" value="2200" step="100"><span>EUR</span></div></div><div class="field"><label for="n-exp">Troškovi, sa ratama kredita</label><div class="unit"><input id="n-exp" type="number" inputmode="decimal" min="0" value="1700" step="100"><span>EUR</span></div></div></div>
+      <p class="note">Podaci ostaju u tvom pretraživaču. Nekretnina u kojoj živiš ulazi u imovinu, ali ne donosi prihod i ne prodaje se za nedelju dana. Zato je odvojeno prikazano koliko je imovine likvidno.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Neto vrednost: imovina minus dugovi</div><div class="big" id="n-net">0</div>
+      <div class="kpis"><div><span class="mute small">Imovina ukupno</span><b id="n-gross"></b></div><div><span class="mute small">Likvidna rezerva</span><b id="n-liq"></b></div><div><span class="mute small">Mesečni višak</span><b id="n-sur"></b></div></div>
+      <div class="mute small" style="margin-top:6px">Od čega se sastoji imovina</div>
+      <div class="rows mix" id="n-rows"></div>
+      <div class="key"><span><i class="band-key"></i>Okvirni raspon za uravnoteženu imovinu</span></div>
+      <div class="meaning"><span>Šta to znači</span><ul class="tips" id="n-tips"></ul></div>
+      <div class="calc"><span>Računica</span><p id="n-sum"></p></div>
+      <div class="snap">
+        <div class="snap-h"><b>Prati napredak</b><button class="btn ghost sm" type="button" id="n-save">Sačuvaj današnji presek</button></div>
+        <p class="small mute" style="margin:6px 0 0">Ponovi za šest meseci. Važan je pravac, ne savršena preciznost.</p>
+        <div id="n-snaps"></div>
+      </div>
+    </div>
+  </div>
+  <p class="small mute" style="margin-top:18px">Okvirne raspone sam preuzeo kao orijentir sa kursa Radeta Rakočevića. Nisu pravilo: mladi bez stana normalno nemaju nekretnine, a preduzetniku je najveći deo imovine u firmi. Služe da uočiš krajnosti, ne da juriš procenat.</p>
+</div></section>
+<section class="band paper"><div class="wrap nextstep">
+  <div><h2>Šta dalje?</h2><p class="mute">Ovaj kalkulator odgovara na jedno pitanje. Ako želiš celu sliku, provera u 7 koraka pokazuje gde si i koji je sledeći korak.</p><div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div></div>
+  <div><p class="small mute" style="margin:0 0 8px">Sledeći kalkulator koji preporučujem</p><a class="tcard" href="alat-rezerva.html" style="--tc:#18804f;--tt:#e4f4ea"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#0a2540"/><path d="M32 14l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V19z" fill="#8fd3ff"/><path d="M25 31l5 5 9-10" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><span class="tname">Rezerva</span><h3>Kolika mi rezerva treba?</h3><p>Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.</p><span class="tmeta">Svi · 1 minut</span></div></a><p style="margin:12px 0 0"><a href="alati.html">Svi kalkulatori →</a></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

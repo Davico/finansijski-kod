@@ -6,7 +6,11 @@ const SRC = {
   bolovanje: 'https://biznis.rs/vesti/srbija/kako-preduzetnik-moze-da-otvori-bolovanje/',
   inflacija: 'https://biznis.rs/vesti/medjugodisnja-inflacija-u-srbiji-u-oktobru-povecana-na-44-odsto-mesecna-08-odsto/',
   rade: 'https://biznis.kurir.rs/novcanik/4376366/ne-radite-nista-a-novac-svakodnevno-kaplje-da-moguce-je-ovakav-nacin-zarade-praktikuje-cak-61-odsto-amerikanaca',
-  fin101: 'https://finansije101.rs/blog'
+  fin101: 'https://finansije101.rs/blog',
+  porezNovosti: 'https://www.novosti.rs/ekonomija/vesti/1568381/porez-prihode-inostranstva-evo-sta-gradjani-treba-znaju',
+  porezBiznis: 'https://biznis.rs/vesti/srbija/investicije-do-200-000-evra-bez-poreza-u-hrvatskoj-dok-se-u-srbiji-porez-placa-10-godina/',
+  kpmgPolugodiste: 'https://kpmg.com/rs/sr/analize-i-istrazivanja/poreske-vesti/2016/01/izmene-i-dopune-zakona-o-porezu-na-dohodak-gradjana.html',
+  senzal: 'https://www.senzalcapital.com'
 };
 
 const NAV = [['index.html', 'Početna'], ['provera.html', 'Provera'], ['alati.html', 'Alati'], ['edukacija.html', 'Edukacija'], ['o-meni.html', 'O meni']];
@@ -57,9 +61,14 @@ const SEGCARDS = [
 const ARTS = {
   bolovanje: ['clanak-bolovanje.html', 'Zaštita prihoda', 'Preduzetnik na bolovanju: ko plaća prvih 30 dana?', 'On sam, i doprinose takođe. Šta to znači za rezervu i zašto je ovo prvo pitanje svakog plana.', '5 min'],
   naknade: ['clanak-naknade.html', 'Ulaganje', 'ETF, domaći fond ili polisa: kada šta ima smisla', 'Pošteno poređenje troškova, likvidnosti i zaštite, bez navijanja za jednu stranu.', '7 min'],
-  rezerva: ['clanak-rezerva.html', 'Osnove', 'Rezerva nije štednja. Rezerva je kiseonik.', 'Koliko, gde i zašto je rezerva prvi korak koji ne košta ništa osim discipline.', '4 min']
+  rezerva: ['clanak-rezerva.html', 'Osnove', 'Rezerva nije štednja. Rezerva je kiseonik.', 'Koliko, gde i zašto je rezerva prvi korak koji ne košta ništa osim discipline.', '4 min'],
+  inflacija: ['clanak-inflacija.html', 'Osnove', 'Inflacija: tihi trošak novca koji stoji', 'Koliko 100.000 dinara gubi za deset godina i zašto rezerva ima granicu.', '5 min', '11. decembar 2026'],
+  rizici: ['clanak-rizici.html', 'Ulaganje', 'Osam rizika ulaganja i odbrana koja radi protiv većine', 'Tržište, inflacija, kamate, valuta, likvidnost. I najveći rizik od svih: tvoja reakcija na pad.', '7 min', '11. decembar 2026'],
+  vrste: ['clanak-vrste-imovine.html', 'Ulaganje', 'Štednja, obveznice, nekretnine, zlato, akcije, kripto: pošteno poređenje', 'Rizik, likvidnost i trošak ulaska za svaku vrstu imovine, u jednoj tabeli.', '8 min', '11. decembar 2026'],
+  porezi: ['clanak-etf-porezi.html', 'Ulaganje', 'ETF i porezi u Srbiji: šta da znaš pre prvog naloga', 'Akumulirajući ili distribuirajući, irski domicil, 15% na dobit i oslobođenje posle 10 godina.', '8 min', '11. decembar 2026'],
+  dovoljno: ['clanak-25-puta.html', 'Penzija', 'Pravilo 25 puta: koliko je dovoljno za finansijsku slobodu', 'Odakle dolazi, gde ne važi za Srbiju i kako da ga računaš za sebe.', '5 min', '11. decembar 2026']
 };
-const artCards = keys => `<div class="arts">${keys.map(k => { const a = ARTS[k]; return `<a class="art" href="${a[0]}"><span class="tag">${a[1]}</span><h3>${a[2]}</h3><p>${a[3]}</p><span class="meta">10. decembar 2026 · ${a[4]}</span></a>`; }).join('')}</div>`;
+const artCards = keys => `<div class="arts">${keys.map(k => { const a = ARTS[k]; return `<a class="art" href="${a[0]}"><span class="tag">${a[1]}</span><h3>${a[2]}</h3><p>${a[3]}</p><span class="meta">${a[5] || '10. decembar 2026'} · ${a[4]}</span></a>`; }).join('')}</div>`;
 
 const sampleReport = `<div class="report" aria-label="Primer finansijskog pregleda">
   <div class="rh"><b>Finansijski pregled</b><span class="tally">4 prolaze · 2 upozorenja · 1 za rešavanje</span></div>
@@ -129,7 +138,7 @@ pages['index.html'] = {
 
 <section class="band"><div class="wrap">
   <h2>Za čitanje uz kafu</h2>
-  ${artCards(['bolovanje', 'naknade', 'rezerva'])}
+  ${artCards(['inflacija', 'rezerva', 'porezi'])}
   <p style="margin-top:18px"><a href="edukacija.html">Sva edukacija →</a></p>
 </div></section>
 
@@ -255,15 +264,62 @@ const TOOLHTML = {
       <div class="kpis"><div><span class="mute small">Potreban kapital</span><b id="p-cap"></b></div><div><span class="mute small">Ukupno uplatiš</span><b id="p-paid"></b></div></div>
       <div class="calc"><span>Računica</span><p id="p-sum"></p></div>
     </div>
+  </div>`,
+  'imovina': `<div class="tool" id="tool-imovina">
+    <div>
+      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <p class="mute">Sve u evrima, okvirno. Upiši koliko bi danas dobio da prodaš, ne koliko si platio: auto, nameštaj i elektronika vremenom gube vrednost.</p>
+      <h3 class="fgroup">Imovina</h3>
+      <div class="grid2">${f('n-cash', 'Gotovina i računi', 4000, 'EUR', 'step="500"')}${f('n-dep', 'Oročena štednja, novčani fondovi', 6000, 'EUR', 'step="500"')}${f('n-re', 'Nekretnine', 120000, 'EUR', 'step="5000"')}${f('n-mov', 'Vozila i druga pokretna imovina', 9000, 'EUR', 'step="1000"')}${f('n-biz', 'Biznis ili udeli u firmi', 0, 'EUR', 'step="1000"')}${f('n-inv', 'Fondovi, ETF, akcije, polise sa štednjom', 5000, 'EUR', 'step="500"')}${f('n-cry', 'Kriptovalute', 500, 'EUR', 'step="100"')}</div>
+      <h3 class="fgroup">Dugovi</h3>
+      <div class="grid2">${f('n-debt', 'Krediti, minus, kartice, ostali dugovi', 45000, 'EUR', 'step="1000"')}</div>
+      <h3 class="fgroup">Mesečno</h3>
+      <div class="grid2">${f('n-inc', 'Prihodi domaćinstva', 2200, 'EUR', 'step="100"')}${f('n-exp', 'Troškovi, sa ratama kredita', 1700, 'EUR', 'step="100"')}</div>
+      <p class="note">Podaci ostaju u tvom pretraživaču. Nekretnina u kojoj živiš ulazi u imovinu, ali ne donosi prihod i ne prodaje se za nedelju dana. Zato je odvojeno prikazano koliko je imovine likvidno.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Neto vrednost: imovina minus dugovi</div><div class="big" id="n-net">0</div>
+      <div class="kpis"><div><span class="mute small">Imovina ukupno</span><b id="n-gross"></b></div><div><span class="mute small">Likvidna rezerva</span><b id="n-liq"></b></div><div><span class="mute small">Mesečni višak</span><b id="n-sur"></b></div></div>
+      <div class="mute small" style="margin-top:6px">Od čega se sastoji imovina</div>
+      <div class="rows mix" id="n-rows"></div>
+      <div class="key"><span><i class="band-key"></i>Okvirni raspon za uravnoteženu imovinu</span></div>
+      <div class="meaning"><span>Šta to znači</span><ul class="tips" id="n-tips"></ul></div>
+      <div class="calc"><span>Računica</span><p id="n-sum"></p></div>
+      <div class="snap">
+        <div class="snap-h"><b>Prati napredak</b><button class="btn ghost sm" type="button" id="n-save">Sačuvaj današnji presek</button></div>
+        <p class="small mute" style="margin:6px 0 0">Ponovi za šest meseci. Važan je pravac, ne savršena preciznost.</p>
+        <div id="n-snaps"></div>
+      </div>
+    </div>
+  </div>
+  <p class="small mute" style="margin-top:18px">Okvirne raspone sam preuzeo kao orijentir sa kursa Radeta Rakočevića. Nisu pravilo: mladi bez stana normalno nemaju nekretnine, a preduzetniku je najveći deo imovine u firmi. Služe da uočiš krajnosti, ne da juriš procenat.</p>`,
+  'profil': `<div class="tool" id="tool-profil">
+    <div>
+      <h2 style="font-size:21px">Šest pitanja</h2>
+      <p class="mute">Odgovaraj iskreno, za novac koji bi uložio na duže. Nema tačnih odgovora; postoji samo profil kome ćeš ostati veran kada tržište padne.</p>
+      <div id="q-list"></div>
+      <p class="note">Ovo je edukativna samoprocena, ne zakonska procena primerenosti. Pre svakog ulaganja licencirani savetnik ili banka moraju da urade svoj upitnik. Rasponi su okvirni, prema istorijskim padovima kao 2008. godine, i ne predviđaju budućnost.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="mute small">Tvoj profil</div><div class="big prof" id="q-name">…</div>
+      <div class="scale" id="q-scale"></div>
+      <div class="split" aria-hidden="true"><i id="q-eq"></i></div>
+      <div class="key"><span><i style="background:var(--ink)"></i>Akcije i akcijski fondovi</span><span><i style="background:var(--sky)"></i>Obveznice, novčani fondovi, štednja</span></div>
+      <div class="kpis"><div><span class="mute small">Akcije, okvirno</span><b id="q-eqp"></b></div><div><span class="mute small">Pad u lošoj godini</span><b id="q-dd"></b></div><div><span class="mute small">Horizont najmanje</span><b id="q-hz"></b></div></div>
+      <div class="meaning"><span>Šta to znači</span><p id="q-txt"></p></div>
+      <div class="calc"><span>Računica</span><p id="q-sum"></p></div>
+    </div>
   </div>`
 };
 
 const TOOLS = [
   { id: 'bez-prihoda', name: 'Bez prihoda', col: '#d6336a', tint: '#ffe9ef', inp: 'troškove, doprinose, ušteđevinu, naknadu od RFZO', out: 'manjak u dinarima i mesec u kome rezerva nestaje', next: 'rezerva', g: 'zastita', q: 'Koliko dugo mogu bez prihoda?', d: 'Za preduzetnike i paušalce: rezerva, naknada od RFZO od 31. dana i doprinosi, mesec po mesec.', who: 'Preduzetnici i paušalci', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="20" y="22" width="10" height="30" rx="3" fill="#8fd3ff"/><rect x="34" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="48" y="22" width="10" height="30" rx="3" fill="#ff5c8a"/><rect x="6" y="40" width="52" height="12" rx="3" fill="#cfeeff" opacity=".9"/></svg>' },
   { id: 'rezerva', name: 'Rezerva', col: '#18804f', tint: '#e4f4ea', inp: 'troškove, ušteđevinu, stabilnost prihoda', out: 'cilj rezerve i za koliko meseci ga dostižeš', next: 'cekanje', g: 'zastita', q: 'Kolika mi rezerva treba?', d: 'Cilj rezerve prema stabilnosti prihoda, koliko ti nedostaje i za koliko meseci ga dostižeš.', who: 'Svi', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l22 8v16c0 14-9 24-22 28C19 54 10 44 10 30V14z" fill="#0a2540"/><path d="M32 14l14 5v11c0 9-6 16-14 19-8-3-14-10-14-19V19z" fill="#8fd3ff"/><path d="M25 31l5 5 9-10" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-  { id: 'cekanje', name: 'Cena čekanja', col: '#a86400', tint: '#fff1d9', inp: 'mesečni iznos, godine, koliko odlažeš', out: 'koliko te košta odlaganje, u današnjem novcu', next: 'naknade', g: 'ulaganje', q: 'Koliko me košta ako odložim ulaganje?', d: 'Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.', who: 'Svi do 55 godina', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg>' },
+  { id: 'cekanje', name: 'Cena čekanja', col: '#a86400', tint: '#fff1d9', inp: 'mesečni iznos, godine, koliko odlažeš', out: 'koliko te košta odlaganje, u današnjem novcu', next: 'profil', g: 'ulaganje', q: 'Koliko me košta ako odložim ulaganje?', d: 'Isti mesečni iznos, kasniji početak: razlika na 65. godini u današnjem novcu.', who: 'Svi do 55 godina', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 6h32M16 58h32" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><path d="M20 8c0 14 24 14 24 24S20 42 20 56h24c0-14-24-14-24-24s24-10 24-24z" fill="#cfeeff" stroke="#0a2540" stroke-width="3"/><path d="M24 52c4-6 12-6 16 0z" fill="#ff5c8a"/></svg>' },
   { id: 'naknade', name: 'Naknade', col: '#5b4bc4', tint: '#eeebff', inp: 'mesečni iznos, period, tri naknade', out: 'razliku u evrima između jeftine i skupe opcije', next: 'penzija', g: 'ulaganje', q: 'Koliko me koštaju naknade?', d: 'Uporedi tri opcije po godišnjoj naknadi i vidi razliku posle 10, 20 ili 30 godina.', who: 'Pre svakog ulaganja', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#0a2540"/><circle cx="23" cy="23" r="6" fill="#8fd3ff"/><circle cx="41" cy="41" r="6" fill="#8fd3ff"/><path d="M42 20L22 44" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg>' },
-  { id: 'penzija', name: 'Penzija', col: '#176fa8', tint: '#e8f5fe', inp: 'željeni dodatak, godine do penzije i isplate', out: 'potreban kapital i mesečni iznos', next: 'bez-prihoda', g: 'ulaganje', q: 'Koliko da odvajam za penziju?', d: 'Koliki kapital ti treba za željeni dodatak penziji i koliko je to mesečno do penzije.', who: 'Svi, posebno 45+', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#cfeeff"/><circle cx="32" cy="34" r="24" fill="none" stroke="#0a2540" stroke-width="4"/><path d="M32 20v14l10 6" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#0a2540"/></svg>' }
+  { id: 'penzija', name: 'Penzija', col: '#176fa8', tint: '#e8f5fe', inp: 'željeni dodatak, godine do penzije i isplate', out: 'potreban kapital i mesečni iznos', next: 'imovina', g: 'ulaganje', q: 'Koliko da odvajam za penziju?', d: 'Koliki kapital ti treba za željeni dodatak penziji i koliko je to mesečno do penzije.', who: 'Svi, posebno 45+', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="24" fill="#cfeeff"/><circle cx="32" cy="34" r="24" fill="none" stroke="#0a2540" stroke-width="4"/><path d="M32 20v14l10 6" stroke="#0a2540" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="26" y="4" width="12" height="6" rx="2" fill="#0a2540"/></svg>' },
+  { id: 'imovina', name: 'Neto vrednost', col: '#0c6b71', tint: '#e0f4f4', inp: 'imovinu po vrstama, dugove, mesečne prihode i troškove', out: 'neto vrednost, strukturu imovine i preseke kroz vreme', next: 'rezerva', g: 'pregled', q: 'Koliko zaista imam?', d: 'Imovina minus dugovi, od čega se sastoji i koliko je likvidno. Sačuvaj presek i uporedi za šest meseci.', who: 'Svi, jednom u šest meseci', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#cfeeff"/><path d="M32 32V6a26 26 0 0 1 24.7 18z" fill="#0a2540"/><path d="M32 32l24.7-8A26 26 0 0 1 44 55z" fill="#8fd3ff"/><circle cx="32" cy="32" r="26" fill="none" stroke="#0a2540" stroke-width="4"/></svg>' },
+  { id: 'profil', name: 'Profil rizika', col: '#a8431b', tint: '#fde9e0', inp: 'šest odgovora o roku, iskustvu i reakciji na pad', out: 'jedan od pet profila, okvirni udeo akcija i mogući pad', next: 'naknade', g: 'ulaganje', q: 'Koliki rizik mi odgovara?', d: 'Horizont i tolerancija na rizik u šest pitanja. Profil biraš pre proizvoda, ne posle.', who: 'Pre prvog ulaganja', ic: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44a24 24 0 0 1 48 0" fill="none" stroke="#cfeeff" stroke-width="10"/><path d="M8 44a24 24 0 0 1 24-24" fill="none" stroke="#8fd3ff" stroke-width="10"/><path d="M32 44L46 26" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="44" r="5" fill="#0a2540"/><path d="M6 56h52" stroke="#0a2540" stroke-width="4" stroke-linecap="round"/></svg>' },
 ];
 const tcard = t => `<a class="tcard" href="alat-${t.id}.html" style="--tc:${t.col};--tt:${t.tint}"><div class="tic">${t.ic}</div><div><span class="tname">${t.name}</span><h3>${t.q}</h3><p>${t.d}</p><span class="tmeta">${t.who} · 1 minut</span></div></a>`;
 const trow = t => `<article class="trow" style="--tc:${t.col};--tt:${t.tint}">
@@ -275,14 +331,16 @@ const trow = t => `<article class="trow" style="--tc:${t.col};--tt:${t.tint}">
 
 pages['alati.html'] = {
   title: 'Finansijski alati',
-  search: 'Pregled pet zasebnih besplatnih finansijskih kalkulatora, grupisanih na zaštitu i ulaganje: koliko dugo bez prihoda, kolika rezerva, trošak odlaganja ulaganja, naknade i penzija. Svaki alat ima svoju stranu.',
+  search: 'Pregled sedam zasebnih besplatnih finansijskih kalkulatora, grupisanih na polaznu tačku, zaštitu i ulaganje: neto vrednost, koliko dugo bez prihoda, kolika rezerva, profil rizika, trošak odlaganja ulaganja, naknade i penzija. Svaki alat ima svoju stranu.',
   body: `<section class="band"><div class="wrap">
   <h1>Alati</h1>
-  <p class="lead">Pet zasebnih kalkulatora. Svaki odgovara na jedno pitanje i otvara se na svojoj strani. Izaberi pitanje koje te trenutno muči.</p>
+  <p class="lead">Sedam zasebnih kalkulatora. Svaki odgovara na jedno pitanje i otvara se na svojoj strani. Izaberi pitanje koje te trenutno muči.</p>
+  <h2 class="tgroup">Polazna tačka: gde sam danas</h2>
+  <div class="trows">${TOOLS.filter(t => t.g === 'pregled').map(trow).join('')}</div>
   <h2 class="tgroup">Zaštita: šta ako nešto pođe naopako</h2>
   <div class="trows">${TOOLS.filter(t => t.g === 'zastita').map(trow).join('')}</div>
   <h2 class="tgroup">Ulaganje i penzija: kako novac raste</h2>
-  <div class="trows">${TOOLS.filter(t => t.g === 'ulaganje').map(trow).join('')}</div>
+  <div class="trows">${TOOLS.filter(t => t.g === 'ulaganje').sort((a, b) => (b.id === 'profil') - (a.id === 'profil')).map(trow).join('')}</div>
   <p class="note" style="margin-top:28px">Ne znaš odakle da kreneš? <a href="provera.html">Provera u 7 koraka</a> ti kaže koji alat je sledeći.</p>
 </div></section>`
 };
@@ -309,16 +367,16 @@ for (const t of TOOLS) {
 const SEGPAGES = {
   'za-pausalce.html': { k: 'pausalac', it: true, kicker: 'Za paušalce, preduzetnike i IT ljude', h1: 'Ti si i firma i zaposleni. Tvoj sistem treba backup.', lead: 'Visok prihod nije isto što i sigurnost. Bez poslodavca niko ti ne plaća prvi mesec bolovanja, ne uplaćuje dodatnu penziju i ne pokriva gubitak klijenta.',
     pri: [['Runway, ne 3 meseca', 'Neredovan prihod traži rezervu od 6 do 9 meseci troškova. Jedan veliki klijent je jedna tačka pucanja.'], ['Prvih 30 dana plaćaš sam', `Bolovanje preduzetnika prvih 30 dana ide na njegov teret, a doprinosi se i dalje plaćaju (<a href="${SRC.bolovanje}">Biznis.rs</a>).`], ['Penzija prati osnovicu', 'Državna penzija zavisi od osnovice za doprinose, ne od stvarnog prihoda. Razliku gradiš sam.']],
-    hl: '4,5,6', tool: ['alat-bez-prihoda.html', 'Koliko dugo možeš bez prihoda, sa RFZO naknadom'], arts: ['bolovanje', 'rezerva', 'naknade'] },
+    hl: '4,5,6', tool: ['alat-bez-prihoda.html', 'Koliko dugo možeš bez prihoda, sa RFZO naknadom'], arts: ['bolovanje', 'rezerva', 'porezi'] },
   'za-zaposlene.html': { k: 'zaposlen', kicker: 'Za zaposlene', h1: 'Plata stiže redovno. Plan ne stiže sam.', lead: 'Stalna plata daje sigurnost, ali ne pravi rezervu, ne vraća dug i ne gradi penziju umesto tebe. Za to je dovoljan dobar redosled i malo automatizacije.',
     pri: [['Skupi dug prvo', 'Dozvoljeni minus i kartice koštaju više nego što bilo koje razumno ulaganje donosi. Vraćanje je najsigurnija „zarada“.'], ['Rezerva od 3 meseca', 'Sa stalnom platom obično su dovoljna tri meseca troškova, odvojena od tekućeg računa.'], ['Vreme je saveznik', 'Što ranije kreneš, manje mesečno treba za isti cilj. Odlaganje od pet godina ima svoju cenu u evrima.']],
-    hl: '2,3,6', tool: ['alat-cekanje.html', 'Koliko košta odlaganje ulaganja'], arts: ['rezerva', 'naknade', 'bolovanje'] },
+    hl: '2,3,6', tool: ['alat-cekanje.html', 'Koliko košta odlaganje ulaganja'], arts: ['rezerva', 'inflacija', 'naknade'] },
   'za-roditelje.html': { k: 'roditelj', kicker: 'Za roditelje', h1: 'Plan za porodicu koji ne zavisi od sreće.', lead: 'Deca menjaju troškove, rizike i rokove. Redosled ostaje isti, ali zaštita porodice dolazi ranije, a svaki cilj dobija datum.',
     pri: [['Zaštita porodice', 'Ako prihod jednog roditelja nestane, šta ostaje? To pitanje dolazi odmah posle rezerve, pre ulaganja.'], ['Rezerva od 6 meseci', 'Sa decom su troškovi veći i manje fleksibilni. Šest meseci je razuman cilj.'], ['Cilj sa rokom', 'Štednja za dete ima jasan rok. Kraći rok znači manje rizika, duži ostavlja prostor za rast.']],
-    hl: '4,5,7', tool: ['alat-cekanje.html', 'Koliko vredi početi ranije'], arts: ['rezerva', 'naknade', 'bolovanje'] },
+    hl: '4,5,7', tool: ['alat-cekanje.html', 'Koliko vredi početi ranije'], arts: ['rezerva', 'rizici', 'naknade'] },
   'pred-penziju.html': { k: 'penzija', vi: true, kicker: 'Za one kojima je penzija bliža', h1: 'Penzija Vam je bliža od početka karijere. Sada je važan red.', lead: 'Kada je horizont kraći, manje je vremena da se gubitak nadoknadi. Plan se pomera sa rasta na čuvanje vrednosti i predvidljiv prihod, a o svemu odlučujete Vi, bez žurbe.',
     pri: [['Koliko Vam zaista treba', 'Računajte u današnjem novcu: koliki mesečni dodatak penziji želite i koliko godina.'], ['Inflacija ne miruje', `Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>). Novac koji samo stoji gubi kupovnu moć.`], ['Manje rizika, više reda', 'Kraći horizont znači oprezniji izbor rizika i veću rezervu, da ne prodajete ulaganje u lošem trenutku.']],
-    hl: '4,6', tool: ['alat-penzija.html', 'Koliko da odvajaš za penziju'], arts: ['naknade', 'rezerva', 'bolovanje'] }
+    hl: '4,6', tool: ['alat-penzija.html', 'Koliko da odvajaš za penziju'], arts: ['dovoljno', 'rizici', 'inflacija'] }
 };
 for (const [file, s] of Object.entries(SEGPAGES)) {
   pages[file] = {
@@ -359,28 +417,67 @@ for (const [file, s] of Object.entries(SEGPAGES)) {
 /* ================= EDUKACIJA ================= */
 pages['edukacija.html'] = {
   title: 'Finansijska edukacija',
-  search: 'Spisak edukativnih članaka o ličnim finansijama: bolovanje preduzetnika, poređenje ETF-a, domaćih fondova i polisa, rezerva. Uz preporučene izvore: Rade Rakočević, NBS, Komisija za hartije od vrednosti i RFZO.',
+  search: 'Edukativni članci o ličnim finansijama u Srbiji: rezerva, inflacija, bolovanje preduzetnika, rizici ulaganja, vrste imovine, ETF i porezi, pravilo 25 puta. Šest lekcija sa kursa investiranja Radeta Rakočevića prepričanih sopstvenim rečima, literatura po nivoima i proverljivi izvori.',
   body: `<section class="band"><div class="wrap">
   <h1>Edukacija</h1>
-  <p class="mute">Tekstovi sa datumom i izvorima. Pišem i o opcijama koje ne nudim, jer bez toga edukacija nije poštena.</p>
-  ${artCards(['bolovanje', 'naknade', 'rezerva'])}
-  <h2 style="margin-top:48px">Izvori koje preporučujem</h2>
-  <p class="mute">Učim od ljudi i institucija koje se ovim bave decenijama.</p>
+  <p class="lead">Tekstovi sa datumom i izvorima. Pišem i o opcijama koje ne nudim, jer bez toga edukacija nije poštena.</p>
+  <h2 class="tgroup">Osnove</h2>
+  ${artCards(['rezerva', 'inflacija', 'bolovanje'])}
+  <h2 class="tgroup">Ulaganje i penzija</h2>
+  ${artCards(['rizici', 'vrste', 'porezi', 'naknade', 'dovoljno'])}
+</div></section>
+
+<section class="band paper"><div class="wrap">
+  <div class="kicker">Šta sam poneo sa kursa</div>
+  <h2>Šest lekcija sa kursa Radeta Rakočevića koje primenjujem</h2>
+  <p class="mute">Ovo je moj sažetak, ne materijal kursa. Svaka lekcija vodi na alat ili tekst u kome je pretvorena u nešto što možeš da uradiš danas.</p>
+  <ol class="lessons">
+    ${[
+      ['Novac koji stoji gubi vrednost.', 'Rezerva da, ali sve preko nje treba da ima posao.', 'clanak-inflacija.html', 'Inflacija: tihi trošak'],
+      ['Prvo presek, pa plan.', 'Zapiši šta imaš, šta duguješ i koliki je udeo svake vrste imovine. Ponovi za šest meseci.', 'alat-imovina.html', 'Kalkulator Neto vrednost'],
+      ['Profil pre proizvoda.', 'Rok i tolerancija na rizik određuju koliko akcija ima smisla, a slabija od te dve stvari odlučuje.', 'alat-profil.html', 'Kalkulator Profil rizika'],
+      ['Različitost je glavna odbrana.', 'Većina rizika se smanjuje imovinom koja se ne kreće zajedno.', 'clanak-rizici.html', 'Osam rizika ulaganja'],
+      ['Vreme na tržištu je važnije od trenutka ulaska.', 'Počni ranije, dodaj postepeno i ne povlači novac bez potrebe.', 'alat-cekanje.html', 'Kalkulator Cena čekanja'],
+      ['Troškovi i porezi su deo prinosa.', 'Naknada fonda, domicil i pravilo od 10 godina menjaju rezultat više nego što deluje.', 'clanak-etf-porezi.html', 'ETF i porezi u Srbiji']
+    ].map(([t, d, h, l]) => `<li><div><b>${t}</b><p>${d}</p><a href="${h}">${l} →</a></div></li>`).join('')}
+  </ol>
+  <p class="small mute">Ceo kurs, sa tehnikama analize akcija i primerima, drži Rade Rakočević: <a href="${SRC.senzal}">senzalcapital.com</a>.</p>
+</div></section>
+
+<section class="band" id="literatura"><div class="wrap">
+  <h2>Šta da čitaš, po nivoima</h2>
+  <p class="mute">Knjige koje su preporučene na kursu, sa mojom rečenicom o tome zašto vrede.</p>
+  <div class="books">
+    <div><span class="tname">Početak</span>
+      <p><b>John C. Bogle, The Little Book of Common Sense Investing</b>Zašto jeftin indeksni fond dugoročno pobeđuje većinu aktivnih upravljača.</p>
+      <p><b>Peter Lynch, One Up on Wall Street</b>Kako običan čovek može da prepozna dobru firmu pre analitičara.</p>
+      <p><b>Joel Greenblatt, The Little Book That Beats the Market</b>Kratko i jasno o kupovini dobrih firmi po razumnoj ceni.</p></div>
+    <div><span class="tname">Psihologija</span>
+      <p><b>Daniel Kahneman, Misliti, brzo i sporo</b>Zašto donosimo loše finansijske odluke i kako da ih uhvatimo na vreme.</p>
+      <p><b>Howard Marks, The Most Important Thing</b>Rizik, ciklusi i strpljenje, iz ugla investitora sa decenijama iskustva.</p></div>
+    <div><span class="tname">Napredno</span>
+      <p><b>Benjamin Graham, Inteligentni investitor</b>Osnova vrednosnog ulaganja i razlika između investitora i špekulanta.</p>
+      <p><b>Philip Fisher, Common Stocks and Uncommon Profits</b>Kako se procenjuje kvalitet firme, ne samo njena cena.</p>
+      <p><b>Jack D. Schwager, Market Wizards</b>Razgovori sa vrhunskim trgovcima; korisno za razumevanje, ne za kopiranje.</p></div>
+  </div>
+  <h2 style="margin-top:40px">Izvori koje preporučujem</h2>
   <div class="pri" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-    <div><b>Rade Rakočević, podkast „Kako investirati na berzama“</b><p>Tridesetak godina na tržištu kapitala. Njegova poenta koju pamtim: novac vremenom gubi vrednost, a u Srbiji na berzi ulaže tek oko 0,1% ljudi, naspram 61% u SAD (<a href="${SRC.rade}">Kurir</a>). Kod njega sam završio kurs.</p></div>
+    <div><b>Rade Rakočević, kurs i podkast „Kako investirati na berzama“</b><p>Tridesetak godina na tržištu kapitala. Njegova poenta koju pamtim: novac vremenom gubi vrednost, a u Srbiji na berzi ulaže tek oko 0,1% ljudi, naspram 61% u SAD (<a href="${SRC.rade}">Kurir</a>). Kod njega sam završio kurs.</p></div>
     <div><b>Narodna banka Srbije</b><p>Zvanični podaci o inflaciji i registri ovlašćenih institucija. Pre svakog ulaganja proveri da li firma ima dozvolu. <a href="https://nbs.rs">nbs.rs</a></p></div>
     <div><b>Komisija za hartije od vrednosti</b><p>Registar investicionih fondova i upozorenja o prevarama na društvenim mrežama. <a href="https://www.sec.gov.rs">sec.gov.rs</a></p></div>
     <div><b>Republički fond za zdravstveno osiguranje</b><p>Pravila o bolovanju i naknadama, važna svakom preduzetniku. <a href="https://rfzo.rs">rfzo.rs</a></p></div>
+    <div><b>justETF</b><p>Pretraga evropskih ETF-ova po domicilu, naknadi i tome da li isplaćuju dividende. <a href="https://www.justetf.com">justetf.com</a></p></div>
+    <div><b>Kalkulator složene kamate, SEC (SAD)</b><p>Jednostavna provera bilo koje računice sa redovnim ulaganjem. <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator">investor.gov</a></p></div>
   </div>
 </div></section>`
 };
 
-const article = (title, tag, mins, html) => ({
-  title, search: `Edukativni članak: ${title}. Objavljeno 10. decembra 2026, sa izvorima i napomenom da je sadržaj opšti.`,
+const article = (title, tag, mins, html, date = '10. decembar 2026') => ({
+  title, search: `Edukativni članak: ${title}. Objavljeno ${date}, sa izvorima i napomenom da je sadržaj opšti.`,
   body: `<section class="band"><article class="article">
   <a class="back" href="edukacija.html">← Sva edukacija</a>
   <h1>${title}</h1>
-  <div class="meta">10. decembar 2026 · ${tag} · ${mins}</div>
+  <div class="meta">${date} · ${tag} · ${mins}</div>
   ${html}
   <p class="small mute" style="margin-top:28px">Tekst je edukativan i opšti; ne zamenjuje savet za tvoju situaciju. Autor je saradnik WVP-a.</p>
   <div class="box"><b>Hoćeš da vidiš gde si?</b> <a href="provera.html">Pokreni proveru od 2 minuta</a> ili <a href="kontakt.html">zakaži razgovor</a>.</div>
@@ -420,6 +517,106 @@ pages['clanak-rezerva.html'] = article('Rezerva nije štednja. Rezerva je kiseon
   <p>Tamo gde je dostupna za nekoliko dana i gde ne može mnogo da padne: štedni račun, oročenje sa mogućnošću razročenja ili novčani fond. Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS</a>), pa rezerva na tekućem računu bez kamate realno gubi vrednost. Zato rezerva ima granicu: sve preko nje ide u dugoročne ciljeve.</p>
   <div class="box">Izračunaj svoj cilj u <a href="alat-rezerva.html">alatu za rezervu</a>.</div>`);
 
+const D11 = '11. decembar 2026';
+const fromCourse = `<p class="small mute">Neke ideje u ovom tekstu sam usvojio na kursu investiranja kod Radeta Rakočevića (<a href="${SRC.senzal}">Senzal Capital</a>). Tekst, primeri i računice su moji.</p>`;
+
+pages['clanak-inflacija.html'] = article('Inflacija: tihi trošak novca koji stoji', 'Osnove', '5 min', `
+  <p>Inflacija je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS, preko Biznis.rs</a>). Zvuči malo. Ali ako bi takva ostala deset godina, 100.000 dinara bi tada kupovalo koliko danas kupuje oko 65.000. Pri istoj stopi, kupovna moć se prepolovi za otprilike 16 godina.</p>
+  <div class="box"><b>Računica:</b> 100.000 ÷ 1,044<sup>10</sup> ≈ 65.000 dinara današnje kupovne moći. Novac nije nestao sa računa; nestalo je ono što možeš da kupiš za njega.</div>
+  <h2>Nominalno i realno</h2>
+  <p>Banka ti prikazuje nominalnu kamatu. Za tebe je važan realni prinos: ono što ostane posle inflacije, naknada i poreza. Štednja sa kamatom od 3% pri inflaciji od 4,4% realno gubi oko 1,3% godišnje. Zato svi kalkulatori na ovom sajtu koji gledaju daleko u budućnost računaju u današnjem novcu.</p>
+  <h2>Šta rade ljudi koji ne gube trku sa inflacijom</h2>
+  <p>Na kursu Radeta Rakočevića videli smo američke podatke o tome kako ljudi drže imovinu: što je neko imućniji, to manji deo drži u gotovini, a veći u imovini koja radi, pre svega u akcijama i fondovima. U Srbiji se imovina i dalje najčešće drži u stanovima i sopstvenom biznisu. Ni jedno ni drugo nije greška samo po sebi, ali sve na jednom mestu jeste rizik.</p>
+  <h2>Pravilo koje primenjujem</h2>
+  <p><b>Rezerva ostaje sigurna, i to je svesna cena.</b> Rezerva od 3 do 9 meseci troškova treba da bude dostupna, pa joj je prinos nizak. To je u redu, jer plaćaš mir.</p>
+  <p><b>Sve preko rezerve ima posao.</b> Novac koji ti ne treba narednih pet i više godina pripada imovini koja dugoročno raste brže od inflacije. Ta imovina usput i pada, pa redosled ostaje isti: prvo rezerva, pa ulaganje.</p>
+  <div class="box">Pogledaj koliki deo tvoje imovine stoji u gotovini u kalkulatoru <a href="alat-imovina.html">Neto vrednost</a>.</div>
+  ${fromCourse}`, D11);
+
+pages['clanak-rizici.html'] = article('Osam rizika ulaganja i odbrana koja radi protiv većine', 'Ulaganje', '7 min', `
+  <p>Svako ulaganje nosi rizik. Pošten razgovor ne počinje pitanjem koliko možeš da zaradiš, već pitanjem šta može da pođe naopako i koliko si spreman da izdržiš.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Rizik</th><th>Šta znači</th><th>Kako se smanjuje</th></tr></thead>
+    <tbody>
+      <tr><td>Tržišni</td><td>Pada gotovo sve odjednom, kao 2008. ili u martu 2020.</td><td>Ne može da se izbegne. Smanjuje se mešavinom sa stabilnijom imovinom, rezervom i dužim horizontom.</td></tr>
+      <tr><td>Pojedinačni</td><td>Problem jedne firme ili jednog sektora.</td><td>Širok fond umesto nekoliko akcija. Pravilo palca: ne više od petine u jednom sektoru.</td></tr>
+      <tr><td>Inflacija</td><td>Novac i fiksni prinos gube kupovnu moć.</td><td>Deo imovine u akcijama i realnoj imovini.</td></tr>
+      <tr><td>Kamatni</td><td>Kada kamate rastu, cene postojećih obveznica padaju.</td><td>Kraći rokovi dospeća i obveznice raspoređene po rokovima.</td></tr>
+      <tr><td>Kreditni</td><td>Izdavalac obveznice ili druga strana ne vrati novac.</td><td>Kvalitetni izdavaoci i nikad sve kod jednog.</td></tr>
+      <tr><td>Likvidnost</td><td>Ne možeš da prodaš kada ti treba, bar ne po fer ceni.</td><td>Rezerva i dovoljan deo imovine koja se prodaje za par dana.</td></tr>
+      <tr><td>Valutni</td><td>Troškovi su ti u dinarima, a ulaganje u dolarima ili evrima.</td><td>Svesno biraj valute i ne meri uspeh u jednoj godini.</td></tr>
+      <tr><td>Politički i regulatorni</td><td>Rat, sankcije, nova pravila ili porezi.</td><td>Raspored po državama i valutama.</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Odbrana koja radi protiv većine: različitost</h2>
+  <p>Većinu rizika iz tabele smanjuje ista stvar: imovina raspoređena na delove koji se ne kreću zajedno. Kada jedan deo pada, drugi stoji ili raste. Ali ni to nije garancija. U 2022. su, uz nagli rast inflacije i kamata, i akcije i obveznice imale lošu godinu istovremeno. Različitost smanjuje rizik, ne briše ga.</p>
+  <h2>Najveći rizik nije na listi</h2>
+  <p>Najviše novca ljudi izgube ponašanjem: prodaju u panici na dnu, pa kupe ponovo kada je sve već poraslo. Zato profil rizika postoji pre izbora proizvoda. Ako ćeš na pad od 25% reagovati prodajom, to nije slabost; to je podatak, i plan mora da ga uzme u obzir.</p>
+  <p>Ako ulažeš redovno, pad ima i dobru stranu: isti mesečni iznos tada kupuje više udela, pa se prosečna cena po kojoj si kupovao spušta. To radi samo ako imaš rezervu i ne moraš da prodaješ.</p>
+  <div class="box">Proveri svoj profil u kalkulatoru <a href="alat-profil.html">Profil rizika</a>.</div>
+  ${fromCourse}`, D11);
+
+pages['clanak-vrste-imovine.html'] = article('Štednja, obveznice, nekretnine, zlato, akcije, kripto: pošteno poređenje', 'Ulaganje', '8 min', `
+  <p>Ne postoji najbolja imovina. Svaka vrsta ima posao za koji je dobra i posao za koji nije. Ova tabela je moja procena za ulagača iz Srbije, a ne rang lista.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Vrsta</th><th>Rizik</th><th>Do novca</th><th>Ulaz i troškovi</th><th>Za šta služi</th></tr></thead>
+    <tbody>
+      <tr><td>Štednja i oročenje</td><td>Nizak</td><td>Odmah do par meseci</td><td>Jednostavno, bez naknada</td><td>Rezerva i kratki ciljevi</td></tr>
+      <tr><td>Novčani fondovi</td><td>Nizak</td><td>Par dana</td><td>Niske naknade</td><td>Rezerva koja donosi kamatu</td></tr>
+      <tr><td>Državne obveznice</td><td>Nizak do srednji</td><td>Dani do nedelje</td><td>Preko banke ili brokera</td><td>Stabilan prihod, balans</td></tr>
+      <tr><td>Nekretnine</td><td>Srednji, sve na jednom mestu</td><td>Meseci</td><td>Velik ulog, notar, porezi, održavanje</td><td>Stanovanje, renta, dug rok</td></tr>
+      <tr><td>Zlato</td><td>Srednji</td><td>Dani</td><td>Razlika kupovne i prodajne cene, čuvanje</td><td>Osigurač u krizi, bez prihoda</td></tr>
+      <tr><td>Fondovi i ETF</td><td>Zavisi od sastava</td><td>Dani</td><td>Od vrlo niskih do visokih naknada</td><td>Jezgro dugoročnog ulaganja</td></tr>
+      <tr><td>Pojedinačne akcije</td><td>Visok</td><td>Dani</td><td>Provizija brokera, mnogo vremena</td><td>Manji deo, uz znanje</td></tr>
+      <tr><td>Kriptovalute</td><td>Vrlo visok</td><td>Dani, uz rizik platforme</td><td>Naknade menjačnica, nejasna pravila</td><td>Spekulativni deo</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Nekretnine: najomiljenije, retko poređene</h2>
+  <p>Stan je opipljiv i dugoročno prati inflaciju, zato ga ljudi u Srbiji vole. Ali traži velik ulog, prodaja traje mesecima, a renta se smanjuje za poreze, održavanje i prazne mesece. Kada je stan 80% nečije imovine, to je jedna velika opklada na jedan grad i jednu zgradu.</p>
+  <h2>Obveznice ukratko</h2>
+  <p>Obveznica je pozajmica državi ili firmi. Primer: obveznica od 1.000 EUR sa kuponom od 5% donosi 50 EUR godišnje, a na dan dospeća vraća 1.000 EUR. Ako kamate na tržištu porastu na 6%, nove obveznice donose 60 EUR, pa cena tvoje stare pada dok njen prinos ne postane jednako privlačan. Zato obveznice nisu bez rizika iako su mirnije od akcija.</p>
+  <h2>Kripto: iskreno</h2>
+  <p>Može mnogo da donese i mnogo da odnese, a pravila i platforme su mlađi od svega ostalog u tabeli. Ako ga držiš, neka to bude iznos koji možeš mirno da izgubiš. Na kursu je kao gornja granica pomenuto do 5% imovine, i to mi zvuči razumno kao plafon, ne kao preporuka.</p>
+  <h2>Pojedinačne akcije</h2>
+  <p>Biranje akcija je posao: bilansi, dug firme, konkurentska prednost i stalno praćenje. Za većinu ljudi jezgro je širok, jeftin fond, a pojedinačne akcije su manji deo za one koje to zanima. Ako te zanima, literatura je na strani <a href="edukacija.html#literatura">Edukacija</a>.</p>
+  <p class="small mute">Depoziti fizičkih lica u bankama u Srbiji osigurani su do 50.000 EUR po banci, preko Agencije za osiguranje depozita.</p>
+  ${fromCourse}`, D11);
+
+pages['clanak-etf-porezi.html'] = article('ETF i porezi u Srbiji: šta da znaš pre prvog naloga', 'Ulaganje', '8 min', `
+  <p>ETF je fond kojim se trguje na berzi kao akcijom. Jednim nalogom kupuješ mali deo stotina ili hiljada firmi. Većina prati indeks, na primer 500 najvećih američkih firmi ili svetsko tržište, pa su naknade niske. Pre prvog naloga vredi znati pet stvari.</p>
+  <h2>1. Akumulirajući ili distribuirajući</h2>
+  <p>Akumulirajući fond dividende sam ponovo ulaže; distribuirajući ih isplaćuje tebi. Za dugoročno ulaganje akumulirajući je obično jednostavniji: nema isplata koje treba prijaviti, a složena kamata radi bez tvog učešća.</p>
+  <h2>2. Godišnja naknada (TER)</h2>
+  <p>Procenat koji fond uzima svake godine, nevidljivo, iz vrednosti. Razlika između 0,2% i 2% na 20 godina je velika; proveri je u <a href="alat-naknade.html">kalkulatoru naknada</a>.</p>
+  <h2>3. Domicil: zašto Irska</h2>
+  <p>Investitor iz Srbije koji drži fond registrovan u SAD plaća 30% američkog poreza na dividende, jer SAD i Srbija nemaju ugovor o izbegavanju dvostrukog oporezivanja. Fond registrovan u Irskoj na američke dividende plaća 15%. Uz to, američka imovina stranaca iznad 60.000 dolara može da podlegne američkom porezu na nasleđe. Zato ulagači iz Evrope uglavnom biraju fondove sa irskim domicilom. Prepoznaješ ih po oznaci <b>IE</b> na početku ISIN koda.</p>
+  <h2>4. Tržišni i limitirani nalog</h2>
+  <p>Na berzi uvek postoje dve cene: najviša po kojoj neko kupuje i najniža po kojoj neko prodaje. Ako je prodajna 100,10, a kupovna 99,80, tržišni nalog za kupovinu odmah plaća 100,10. Ako po toj ceni nema dovoljno komada, ostatak se kupuje po sledećoj, višoj ceni. Limitirani nalog na 100,00 čeka da neko pristane na tvoju cenu, a možda se i ne izvrši. Za fondove sa malim prometom limitirani nalog je sigurniji izbor.</p>
+  <h2>5. Porezi u Srbiji</h2>
+  <p><b>Kapitalna dobit:</b> 15% na razliku između prodajne i kupovne cene. Prijava se podnosi na obrascu PPDG-3R, u roku od 30 dana od isteka polugodišta u kome si prodao (<a href="${SRC.kpmgPolugodiste}">KPMG</a>, <a href="${SRC.porezNovosti}">Novosti</a>).</p>
+  <p><b>Posle 10 godina:</b> ako hartiju držiš neprekidno najmanje deset godina, kapitalna dobit se ne oporezuje (<a href="${SRC.porezBiznis}">Biznis.rs</a>). To je dodatni razlog da dugoročno ulaganje zaista bude dugoročno.</p>
+  <p><b>Dividende iz inostranstva:</b> stopa u Srbiji je 15%. Ako je u inostranstvu već plaćeno 15% ili više i imaš potvrdu, Srbija priznaje poreski kredit i dodatni porez se ne plaća (<a href="${SRC.porezNovosti}">Novosti</a>). Prijavu i rokove proveri sa knjigovođom; greške ovde koštaju kazne.</p>
+  <div class="box"><b>Iskreno o mom interesu:</b> kupovinu ETF-a preko stranog brokera ne nudim i od nje ne zarađujem. Pišem o njoj jer je za mnoge ljude to dobar izbor, a za druge je bolji domaći fond ili polisa. Poređenje je u tekstu <a href="clanak-naknade.html">ETF, domaći fond ili polisa</a>.</div>
+  ${fromCourse}`, D11);
+
+pages['clanak-25-puta.html'] = article('Pravilo 25 puta: koliko je dovoljno za finansijsku slobodu', 'Penzija', '5 min', `
+  <p>Finansijska sloboda ima jednostavnu definiciju: imovina od koje možeš da živiš bez obaveznog rada. Najpoznatija gruba računica kaže da ti treba <b>25 puta više od godišnjih troškova</b>.</p>
+  <h2>Odakle dolazi</h2>
+  <p>Pravilo potiče iz američkih istraživanja iz devedesetih, najpoznatije je ono Vilijama Bengena iz 1994. Na istorijskim podacima za mešavinu američkih akcija i obveznica, povlačenje 4% početne vrednosti godišnje, uvećano za inflaciju, izdržalo je 30 godina u skoro svim periodima. Kada je 4% dovoljno, kapital je 25 puta godišnji trošak.</p>
+  <h2>Gde ne važi bez korekcije</h2>
+  <p><b>Naknade i porezi.</b> Istraživanja ne računaju naknade fondova i savetnika. Ako tvoje ulaganje košta 1 do 2% godišnje, za isti mir ti treba više.</p>
+  <p><b>Duži period.</b> Ako se povlačiš sa 45, novac treba da traje 40 i više godina, ne 30.</p>
+  <p><b>Jedna zemlja, jedna istorija.</b> Američko tržište je bilo jedno od najuspešnijih. Oprezniji plan računa sa 28 do 33 puta godišnjih troškova, odnosno povlačenjem od 3 do 3,5%.</p>
+  <h2>Računaj samo razliku</h2>
+  <p>Ne moraš da pokriješ sve troškove. Ako očekuješ državnu penziju, rentu ili drugi prihod, kapital gradiš samo za razliku.</p>
+  <div class="mini" id="mini-25">
+    <div class="grid2">${f('m-exp', 'Mesečni troškovi u penziji', 1200, 'EUR', 'step="50"')}${f('m-pen', 'Penzija i drugi sigurni prihodi', 500, 'EUR', 'step="50"')}</div>
+    <div class="mini-out"><div><span class="mute small">25 puta, povlačenje 4%</span><b id="m-25"></b></div><div><span class="mute small">30 puta, povlačenje 3,3%</span><b id="m-30"></b></div></div>
+    <p class="small mute" id="m-sum" style="margin:10px 0 0"></p>
+  </div>
+  <p>Koliko to znači mesečno do penzije, izračunaj u <a href="alat-penzija.html">kalkulatoru za penziju</a>.</p>
+  ${fromCourse}`, D11);
+
 /* ================= O MENI ================= */
 pages['o-meni.html'] = {
   title: 'O meni i kako zarađujem',
@@ -439,7 +636,7 @@ pages['o-meni.html'] = {
     <div class="photo" style="width:160px;margin-bottom:18px">${PHOTO}<span>Mesto za fotografiju</span></div>
     <dl>
       <dt>Osnovna struka</dt><dd>Senior frontend developer, 15+ godina</dd>
-      <dt>Finansijska edukacija</dt><dd>Kurs Radeta Rakočevića; WVP obuka</dd>
+      <dt>Finansijska edukacija</dt><dd>Kurs investiranja kod Radeta Rakočevića (Senzal Capital); WVP obuka</dd>
       <dt>Licenca NBS</dt><dd>U pripremi, ispit planiran za maj 2027</dd>
       <dt>Saradnja</dt><dd>WVP: osiguranje i investicioni fondovi</dd>
       <dt>Grad</dt><dd>Novi Sad, uživo i online</dd>
