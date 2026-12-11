@@ -69,7 +69,8 @@ const ARTS = {
   porezi: ['clanak-etf-porezi.html', 'Ulaganje', 'ETF i porezi u Srbiji: šta da znaš pre prvog naloga', 'Akumulirajući ili distribuirajući, irski domicil, 15% na dobit i oslobođenje posle 10 godina.', '8 min', '11. decembar 2026'],
   dovoljno: ['clanak-25-puta.html', 'Penzija', 'Pravilo 25 puta: koliko je dovoljno za finansijsku slobodu', 'Odakle dolazi, gde ne važi za Srbiju i kako da ga računaš za sebe.', '5 min', '11. decembar 2026']
 };
-const artCards = keys => `<div class="arts">${keys.map(k => { const a = ARTS[k]; return `<a class="art" href="${a[0]}"><span class="tag">${a[1]}</span><h3>${a[2]}</h3><p>${a[3]}</p><span class="meta">${a[5] || '10. decembar 2026'} · ${a[4]}</span></a>`; }).join('')}</div>`;
+const CAT = { 'Osnove': ['#18804f', '#e4f4ea'], 'Ulaganje': ['#5b4bc4', '#eeebff'], 'Penzija': ['#176fa8', '#e3f2fd'], 'Zaštita prihoda': ['#d6336a', '#ffe9ef'] };
+const artCards = keys => `<div class="arts">${keys.map(k => { const a = ARTS[k], c = CAT[a[1]] || ['#176fa8', '#e3f2fd']; return `<a class="art" href="${a[0]}" style="--tc:${c[0]};--tt:${c[1]}"><span class="tag">${a[1]}</span><h3>${a[2]}</h3><p>${a[3]}</p><span class="meta">${a[5] || '10. decembar 2026'} · ${a[4]}</span></a>`; }).join('')}</div>`;
 
 const sampleReport = `<div class="report" aria-label="Primer finansijskog pregleda">
   <div class="rh"><b>Finansijski pregled</b><span class="tally">4 prolaze · 2 upozorenja · 1 za rešavanje</span></div>
@@ -413,7 +414,7 @@ for (const [file, s] of Object.entries(SEGPAGES)) {
     ${s.pri.map(([t, d], i) => `<div class="chk"><div class="s ${i === 0 ? 'bad' : 'warn'}">${i + 1}</div><div><b>${t}</b><span>${d}</span></div></div>`).join('')}
   </div></div>
 </div></section>
-<section class="band paper"><div class="wrap closing" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
+<section class="band paper"><div class="wrap closing seg">
   <div class="scene" style="background:#e8f5fe">${ILL[s.k]}</div>
   <div><h2>${s.vi ? 'Vaš put od 7 koraka' : 'Tvoj put od 7 koraka'}</h2><p class="mute">${s.vi ? 'Istaknuti koraci su oni na kojima ljudi u Vašoj situaciji najčešće zapnu.' : 'Istaknuti koraci su oni na kojima ljudi u tvojoj situaciji najčešće zapnu.'}</p></div>
 </div></section>
@@ -440,13 +441,14 @@ pages['edukacija.html'] = {
   body: `<section class="band"><div class="wrap">
   <h1>Edukacija</h1>
   <p class="lead">Tekstovi sa datumom i izvorima. Pišem i o opcijama koje ne nudim, jer bez toga edukacija nije poštena.</p>
-  <h2 class="tgroup">Osnove</h2>
+  <nav class="jump" aria-label="Na ovoj strani"><a href="#osnove">Osnove</a><a href="#ulaganje">Ulaganje i penzija</a><a href="#lekcije">Lekcije sa kursa</a><a href="#literatura">Knjige</a><a href="#izvori">Izvori</a></nav>
+  <h2 class="tgroup" id="osnove">Osnove</h2>
   ${artCards(['rezerva', 'dugovi', 'inflacija', 'bolovanje'])}
-  <h2 class="tgroup">Ulaganje i penzija</h2>
+  <h2 class="tgroup" id="ulaganje">Ulaganje i penzija</h2>
   ${artCards(['rizici', 'vrste', 'porezi', 'naknade', 'dovoljno'])}
 </div></section>
 
-<section class="band paper"><div class="wrap">
+<section class="band paper" id="lekcije"><div class="wrap">
   <div class="kicker">Šta sam poneo sa kursa</div>
   <h2>Šest lekcija sa kursa Radeta Rakočevića koje primenjujem</h2>
   <p class="mute">Ovo je moj sažetak, ne materijal kursa. Svaka lekcija vodi na alat ili tekst u kome je pretvorena u nešto što možeš da uradiš danas.</p>
@@ -467,20 +469,20 @@ pages['edukacija.html'] = {
   <h2>Šta da čitaš, po nivoima</h2>
   <p class="mute">Knjige koje su preporučene na kursu, sa mojom rečenicom o tome zašto vrede.</p>
   <div class="books">
-    <div><span class="tname">Početak</span>
+    <div style="--tc:#18804f;--tt:#e4f4ea"><span class="tname">Početak</span>
       <p><b>John C. Bogle, The Little Book of Common Sense Investing</b>Zašto jeftin indeksni fond dugoročno pobeđuje većinu aktivnih upravljača.</p>
       <p><b>Peter Lynch, One Up on Wall Street</b>Kako običan čovek može da prepozna dobru firmu pre analitičara.</p>
       <p><b>Joel Greenblatt, The Little Book That Beats the Market</b>Kratko i jasno o kupovini dobrih firmi po razumnoj ceni.</p></div>
-    <div><span class="tname">Psihologija</span>
+    <div style="--tc:#5b4bc4;--tt:#eeebff"><span class="tname">Psihologija</span>
       <p><b>Daniel Kahneman, Misliti, brzo i sporo</b>Zašto donosimo loše finansijske odluke i kako da ih uhvatimo na vreme.</p>
       <p><b>Howard Marks, The Most Important Thing</b>Rizik, ciklusi i strpljenje, iz ugla investitora sa decenijama iskustva.</p></div>
-    <div><span class="tname">Napredno</span>
+    <div style="--tc:#176fa8;--tt:#e3f2fd"><span class="tname">Napredno</span>
       <p><b>Benjamin Graham, Inteligentni investitor</b>Osnova vrednosnog ulaganja i razlika između investitora i špekulanta.</p>
       <p><b>Philip Fisher, Common Stocks and Uncommon Profits</b>Kako se procenjuje kvalitet firme, ne samo njena cena.</p>
       <p><b>Jack D. Schwager, Market Wizards</b>Razgovori sa vrhunskim trgovcima; korisno za razumevanje, ne za kopiranje.</p></div>
   </div>
-  <h2 style="margin-top:40px">Izvori koje preporučujem</h2>
-  <div class="pri" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <h2 style="margin-top:40px" id="izvori">Izvori koje preporučujem</h2>
+  <div class="pri two">
     <div><b>Rade Rakočević, kurs i podkast „Kako investirati na berzama“</b><p>Tridesetak godina na tržištu kapitala. Njegova poenta koju pamtim: novac vremenom gubi vrednost, a u Srbiji na berzi ulaže tek oko 0,1% ljudi, naspram 61% u SAD (<a href="${SRC.rade}">Kurir</a>). Kod njega sam završio kurs.</p></div>
     <div><b>Narodna banka Srbije</b><p>Zvanični podaci o inflaciji i registri ovlašćenih institucija. Pre svakog ulaganja proveri da li firma ima dozvolu. <a href="https://nbs.rs">nbs.rs</a></p></div>
     <div><b>Komisija za hartije od vrednosti</b><p>Registar investicionih fondova i upozorenja o prevarama na društvenim mrežama. <a href="https://www.sec.gov.rs">sec.gov.rs</a></p></div>
@@ -499,8 +501,8 @@ const article = (title, tag, mins, html, date = '10. decembar 2026') => ({
   <div class="meta">${date} · ${tag} · ${mins}</div>
   ${html}
   <p class="small mute" style="margin-top:28px">Tekst je edukativan i opšti; ne zamenjuje savet za tvoju situaciju. Autor je saradnik WVP-a.</p>
-  <div class="box"><b>Hoćeš da vidiš gde si?</b> <a href="provera.html">Pokreni proveru od 2 minuta</a> ili <a href="kontakt.html">zakaži razgovor</a>.</div>
-</article></section>`
+  <div class="endcta"><b>Hoćeš da vidiš gde si?</b><p>Provera traje dva minuta i pravi tvoj plan sa sledećim koracima.</p><div class="actions"><a class="btn" href="provera.html">Pokreni proveru</a><a class="btn ghost" href="kontakt.html">Zakaži razgovor</a></div></div>
+</article></section><!--related-->`
 });
 
 pages['clanak-bolovanje.html'] = article('Preduzetnik na bolovanju: ko plaća prvih 30 dana?', 'Zaštita prihoda', '5 min', `
@@ -733,5 +735,11 @@ pages['kontakt.html'] = {
 </div></section>`
 };
 
+const ORDER = ['rezerva', 'dugovi', 'inflacija', 'bolovanje', 'rizici', 'vrste', 'porezi', 'naknade', 'dovoljno'];
+for (const k of ORDER) {
+  const f = ARTS[k][0], pg = pages[f]; if (!pg) continue;
+  const i = ORDER.indexOf(k), rel = [ORDER[(i + 1) % ORDER.length], ORDER[(i + 2) % ORDER.length]];
+  pg.body = pg.body.replace('<!--related-->', `<section class="band paper"><div class="wrap"><h2>Sledeće za čitanje</h2>${artCards(rel).replace('class="arts"', 'class="arts rel"')}</div></section>`);
+}
 for (const [file, p] of Object.entries(pages)) writeFileSync(new URL(file, import.meta.url), layout({ file, ...p }));
 console.log('Generisano:', Object.keys(pages).join(', '));

@@ -413,6 +413,19 @@ moneyInputs().forEach(el => {
   }
 }
 
+/* ---------- telefon: glavni poziv uvek na dohvat palca ---------- */
+if (!document.querySelector('.tool .out .big') && !has('pbar') && !has('plan-root') && !has('c-name')) {
+  const pv = store.get('fk-provera-v1', {}), hasPlan = (pv.ans || []).filter(Boolean).length > 0 || Object.keys(store.get('fk-rez', {})).length > 0;
+  const a = document.createElement('a'); a.className = 'mcta'; a.hidden = true;
+  a.href = hasPlan ? 'plan.html' : 'provera.html';
+  a.innerHTML = hasPlan ? '<span>Tvoj plan je spreman</span><b>Otvori moj plan →</b>' : '<span>2 minuta, bez registracije</span><b>Pokreni proveru →</b>';
+  document.body.appendChild(a);
+  const foot = document.querySelector('footer'); let footVis = false;
+  if ('IntersectionObserver' in window && foot) new IntersectionObserver(([e]) => { footVis = e.isIntersecting; upd(); }).observe(foot);
+  const upd = () => { a.hidden = !(innerWidth <= 880 && scrollY > 520 && !footVis); };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+}
+
 /* ---------- forme ---------- */
 document.querySelectorAll('form[data-proto]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); const out = f.querySelector('.out-msg'), mail = f.querySelector('input[type=email]'), ok = f.querySelector('input[type=checkbox][required]'), name = f.querySelector('[data-req]');
