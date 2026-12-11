@@ -10,10 +10,11 @@ const SRC = {
   porezNovosti: 'https://www.novosti.rs/ekonomija/vesti/1568381/porez-prihode-inostranstva-evo-sta-gradjani-treba-znaju',
   porezBiznis: 'https://biznis.rs/vesti/srbija/investicije-do-200-000-evra-bez-poreza-u-hrvatskoj-dok-se-u-srbiji-porez-placa-10-godina/',
   kpmgPolugodiste: 'https://kpmg.com/rs/sr/analize-i-istrazivanja/poreske-vesti/2016/01/izmene-i-dopune-zakona-o-porezu-na-dohodak-gradjana.html',
-  senzal: 'https://www.senzalcapital.com'
+  senzal: 'https://www.senzalcapital.com',
+  kurs: 'https://www.novosti.rs/ekonomija/vesti/1678981/kursna-lista-9-decembar-ovo-danasnje-vrednosti-dinara-prema-evru-dolaru'
 };
 
-const NAV = [['index.html', 'Početna'], ['provera.html', 'Provera'], ['alati.html', 'Alati'], ['edukacija.html', 'Edukacija'], ['o-meni.html', 'O meni']];
+const NAV = [['provera.html', 'Provera'], ['plan.html', 'Moj plan'], ['alati.html', 'Alati'], ['edukacija.html', 'Edukacija'], ['o-meni.html', 'O meni']];
 
 
 const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
@@ -84,11 +85,21 @@ pages['index.html'] = {
   <div>
     <div class="kicker">Finansijsko planiranje, pošteno i sa brojevima</div>
     <h1>Tvoj novac, posložen pravim redom.</h1>
-    <p class="lead">Besplatni alati i edukacija pokazuju gde si danas i koji je tvoj sledeći korak. Kada ti zatreba, plan pravimo zajedno, sa svim troškovima na stolu.</p>
-    <div class="actions"><a class="btn" href="provera.html">Pokreni proveru, 2 minuta</a><a class="btn ghost" href="alati.html">Pogledaj alate</a></div>
+    <p class="lead">Za dva minuta vidiš gde si sa novcem i koja su tvoja sledeća tri koraka. Kalkulatori dodaju tvoje brojke, a kada ti zatreba, plan prolazimo zajedno, sa svim troškovima na stolu.</p>
+    <div class="actions"><a class="btn" href="provera.html">Pokreni proveru, 2 minuta</a></div>
+    <p class="small mute" style="margin:10px 0 0">Bez registracije. Ili <a href="alati.html">otvori jedan od 7 kalkulatora</a>.</p>
     <ul class="trust"><li>Bez prodaje na prvom razgovoru</li><li>Svaka naknada na stolu</li><li>Tvoji odgovori ostaju kod tebe</li></ul>
   </div>
   <div class="hero-art"><div class="blob"></div>${sampleReport}</div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Kako radi</h2>
+  <ol class="how">
+    <li><span class="hn">1</span><div><h3>Provera, 2 minuta</h3><p>Sedam pitanja sa odgovorom da, delimično ili ne. Vidiš šta već imaš i gde je rupa.</p><a href="provera.html">Pokreni proveru →</a></div></li>
+    <li><span class="hn">2</span><div><h3>Tvoj plan</h3><p>Sledeća tri koraka, sa tvojim brojkama iz kalkulatora. Pošalješ ga sebi na mejl ili sačuvaš kao PDF.</p><a href="plan.html">Pogledaj kako izgleda →</a></div></li>
+    <li><span class="hn">3</span><div><h3>Razgovor, kad ti zatreba</h3><p>45 minuta, besplatno. Krećemo od tvog plana, a na prvom razgovoru se ništa ne potpisuje.</p><a href="kontakt.html">Zakaži razgovor →</a></div></li>
+  </ol>
 </div></section>
 
 <section class="band paper"><div class="wrap person">
@@ -110,55 +121,11 @@ pages['index.html'] = {
   <div class="segs">${SEGCARDS.map(([h, k, t, d]) => `<a class="seg-card" href="${h}"><div class="ill">${ILL[k]}</div><div class="txt"><h3>${t}</h3><p>${d}</p><span class="go">Pogledaj plan →</span></div></a>`).join('')}</div>
 </div></section>
 
-<section class="band tint"><div class="wrap runway">
-  <div>
-    <h2>Koliko dugo možeš bez prihoda?</h2>
-    <p class="mute">Dva broja, jedan odgovor. Ovo je prvo pitanje svakog dobrog plana.</p>
-    <div class="grid2" style="margin-top:16px">
-      <div class="field"><label for="rw-exp">Mesečni troškovi života</label><div class="unit"><input id="rw-exp" type="number" inputmode="numeric" min="0" step="5000" value="150000"><span>RSD</span></div></div>
-      <div class="field"><label for="rw-sav">Ušteđevina dostupna odmah</label><div class="unit"><input id="rw-sav" type="number" inputmode="numeric" min="0" step="10000" value="350000"><span>RSD</span></div></div>
-    </div>
-    <p class="note">Za paušalce postoji <a href="alat-bez-prihoda.html">napredna verzija</a> sa naknadom od RFZO i doprinosima.</p>
-  </div>
-  <div class="out" style="background:var(--card)" aria-live="polite">
-    <div class="mute small">Tvoja rezerva traje</div>
-    <div class="big" id="rw-out">0</div>
-    <div class="cells" id="rw-cells"></div>
-    <div class="cells-l"><span>1. mesec</span><span>6.</span><span>12. mesec</span></div>
-    <p style="margin:14px 0 0" id="rw-txt"></p>
-  </div>
-</div></section>
-
 <section class="band"><div class="wrap">
   <h2>Redosled je važniji od proizvoda</h2>
   <p class="mute">Najčešća finansijska greška nije loš izbor fonda, nego pogrešan redosled: ulaganje pre rezerve, štednja pre zaštite prihoda.</p>
   <div class="route" data-route=""></div>
   <div class="actions"><a class="btn" href="provera.html">Proveri gde si na putu</a></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Za čitanje uz kafu</h2>
-  ${artCards(['inflacija', 'rezerva', 'porezi'])}
-  <p style="margin-top:18px"><a href="edukacija.html">Sva edukacija →</a></p>
-</div></section>
-
-<section class="band dark"><div class="wrap magnet">
-  <div>
-    <h2>12 stvari koje treba da proveriš pre nego što bilo šta potpišeš</h2>
-    <p class="mute">Kratka lista za svaki finansijski proizvod: osiguranje, fond ili kredit. Pošaljem je na mejl, uz jedan koristan tekst mesečno. Bez spama, odjava jednim klikom.</p>
-    <form class="inline" data-proto="Ovo je prototip: lista nije poslata. U pravoj verziji stiže na mejl za minut." novalidate>
-      <div class="field"><label for="m-mail">Email</label><input id="m-mail" type="email" autocomplete="email"></div>
-      <div style="align-self:end"><button class="btn" type="submit">Pošalji mi listu</button></div>
-      <div class="out-msg" style="flex-basis:100%" aria-live="polite"></div>
-    </form>
-  </div>
-  <ul class="checklist">
-    <li>Koliko iznose sve naknade, ulazne, godišnje i izlazne?</li>
-    <li>Šta se dešava ako prekinem posle 1, 3 ili 5 godina?</li>
-    <li>Šta tačno nije pokriveno osiguranjem?</li>
-    <li>Ko snosi rizik ulaganja, ja ili kompanija?</li>
-    <li>Kako i kada mogu da dođem do svog novca?</li>
-  </ul>
 </div></section>
 
 <section class="band"><div class="wrap closing">
@@ -189,20 +156,21 @@ pages['provera.html'] = {
       <div id="rep-list"></div>
       <div class="next" id="rep-next"></div>
     </div>
-    <div class="actions"><a class="btn" href="kontakt.html">Prođimo pregled zajedno</a><button class="btn ghost" type="button" id="rep-copy">Kopiraj</button><button class="btn ghost" type="button" id="rep-reset">Počni ispočetka</button></div>
+    <div class="actions"><a class="btn" href="plan.html">Otvori moj plan →</a><button class="btn ghost" type="button" id="rep-copy">Kopiraj</button><button class="btn ghost" type="button" id="rep-reset">Počni ispočetka</button></div>
     <p class="small mute" id="rep-msg"></p>
   </aside>
 </div></section>`
 };
 
 /* ================= ALATI ================= */
-const f = (id, label, val, unit, attrs = '') => `<div class="field"><label for="${id}">${label}</label>${unit ? `<div class="unit"><input id="${id}" type="number" inputmode="decimal" min="0" value="${val}" ${attrs}><span>${unit}</span></div>` : `<input id="${id}" type="number" inputmode="numeric" min="0" value="${val}" ${attrs}>`}</div>`;
+const CURSW = '<div class="curs" role="group" aria-label="Valuta"><button type="button" data-cur="RSD">RSD</button><button type="button" data-cur="EUR">EUR</button></div>';
+const f = (id, label, val, unit, attrs = '') => `<div class="field"><label for="${id}">${label}</label>${unit ? `<div class="unit"><input id="${id}" type="number" inputmode="decimal" min="0" value="${val}" ${/^(RSD|EUR)$/.test(unit) ? `data-m="${unit}" ` : ''}${attrs}><span${/^(RSD|EUR)$/.test(unit) ? ' class="cu"' : ''}>${unit}</span></div>` : `<input id="${id}" type="number" inputmode="numeric" min="0" value="${val}" ${attrs}>`}</div>`;
 const TOOLHTML = {
   'bez-prihoda': `<div class="tool" id="tool-bez-prihoda">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2>${CURSW}</div>
       <p class="mute">Za preduzetnike i paušalce: prvih 30 dana bolovanja su na tvoj teret, a doprinosi se i dalje plaćaju (<a href="${SRC.bolovanje}">Biznis.rs</a>). Od 31. dana stiže naknada od RFZO.</p>
-      <div class="grid2">${f('g-exp', 'Mesečni troškovi života', 180000, 'RSD', 'step="5000"')}${f('g-con', 'Doprinosi dok ne radiš', 25000, 'RSD', 'step="1000"')}${f('g-res', 'Dostupna ušteđevina', 400000, 'RSD', 'step="10000"')}${f('g-st', 'RFZO naknada od 31. dana', 60000, 'RSD', 'step="5000"')}
+      <div class="grid2">${f('g-exp', 'Mesečni troškovi života', 180000, 'RSD', 'step="5000" data-share="exp"')}${f('g-con', 'Doprinosi dok ne radiš', 25000, 'RSD', 'step="1000"')}${f('g-res', 'Dostupna ušteđevina', 400000, 'RSD', 'step="10000" data-share="sav"')}${f('g-st', 'RFZO naknada od 31. dana', 60000, 'RSD', 'step="5000"')}
         <div class="field"><label for="g-m">Koliko meseci ne radiš</label><select id="g-m"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></div>${f('g-ins', 'Isplata iz pokrića prihoda', 0, 'RSD', 'step="5000"')}</div>
       <p class="note">Kod bolesti ili povrede van rada naknada je po pravilu 65% osnova, a osnov je prosek iz prethodnih 12 meseci (<a href="https://www.novosti.rs/ekonomija/vesti/1639522/plata-bolovanje-odlazak-bolovanje-znaci-automatski-zaposleni-primiti-punu-platu">Novosti</a>). Kod preduzetnika je to osnovica na koju plaća doprinose, ne stvarni prihod, a doprinosi za zdravstveno se plaćaju i iz naknade. Tačan iznos potvrdi sa knjigovođom; ovde unesi procenu.</p>
     </div>
@@ -216,9 +184,9 @@ const TOOLHTML = {
   </div>`,
   'rezerva': `<div class="tool" id="tool-rezerva">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2>${CURSW}</div>
       <p class="mute">Računaj troškove, ne prihode. Što je prihod nestabilniji, to je cilj duži.</p>
-      <div class="grid2">${f('r-exp', 'Mesečni troškovi', 150000, 'RSD', 'step="5000"')}${f('r-have', 'Imaš sada', 350000, 'RSD', 'step="10000"')}
+      <div class="grid2">${f('r-exp', 'Mesečni troškovi', 150000, 'RSD', 'step="5000" data-share="exp"')}${f('r-have', 'Imaš sada', 350000, 'RSD', 'step="10000" data-share="sav"')}
         <div class="field"><label for="r-vol">Koliko je stabilan prihod</label><select id="r-vol"><option value="3">Stalna plata</option><option value="6" selected>Više klijenata ili porodica</option><option value="9">Jedan klijent ili sezonski posao</option></select></div>${f('r-save', 'Mesečno možeš da odvojiš', 30000, 'RSD', 'step="5000"')}</div>
     </div>
     <div class="out" aria-live="polite">
@@ -229,9 +197,9 @@ const TOOLHTML = {
   </div>`,
   'cekanje': `<div class="tool" id="tool-cekanje">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2>${CURSW}</div>
       <p class="mute">Isti mesečni iznos, isti prinos, samo kasniji početak.</p>
-      <div class="grid2">${f('w-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('w-age', 'Tvoje godine', 32, '', 'min="18" max="64"')}${f('w-d', 'Odlažeš početak', 5, 'god.', 'max="20"')}${f('w-r', 'Realni prinos godišnje', 4, '%', 'step="0.5" max="10"')}</div>
+      <div class="grid2">${f('w-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10" data-share="inv"')}${f('w-age', 'Tvoje godine', 32, '', 'min="18" max="64"')}${f('w-d', 'Odlažeš početak', 5, 'god.', 'max="20"')}${f('w-r', 'Realni prinos godišnje', 4, '%', 'step="0.5" max="10"')}</div>
       <p class="note">Ulaganje do 65. godine, iznosi u današnjem novcu. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan. Naknade i porezi nisu uračunati.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -241,9 +209,9 @@ const TOOLHTML = {
   </div>`,
   'naknade': `<div class="tool" id="tool-naknade">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2>${CURSW}</div>
       <p class="mute">Uporedi bilo koje tri opcije po ukupnoj godišnjoj naknadi sa dokumenata proizvoda.</p>
-      <div class="grid2">${f('f-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10"')}${f('f-y', 'Period', 20, 'god.', 'max="40"')}${f('f-r', 'Prinos pre naknada', 7, '%', 'step="0.5" max="12"')}${f('f-a', 'Naknada, opcija A', 0.25, '%', 'step="0.05" max="6"')}${f('f-b', 'Naknada, opcija B', 1.5, '%', 'step="0.05" max="6"')}${f('f-cc', 'Naknada, opcija C', 2.5, '%', 'step="0.05" max="6"')}</div>
+      <div class="grid2">${f('f-c', 'Mesečno ulaganje', 150, 'EUR', 'step="10" data-share="inv"')}${f('f-y', 'Period', 20, 'god.', 'max="40"')}${f('f-r', 'Prinos pre naknada', 7, '%', 'step="0.5" max="12"')}${f('f-a', 'Naknada, opcija A', 0.25, '%', 'step="0.05" max="6"')}${f('f-b', 'Naknada, opcija B', 1.5, '%', 'step="0.05" max="6"')}${f('f-cc', 'Naknada, opcija C', 2.5, '%', 'step="0.05" max="6"')}</div>
       <p class="note">Iznosi su nominalni, pre poreza. Ulazne naknade i troškovi pribave kod polisa dodatno smanjuju rezultat u prvim godinama, a porezi se razlikuju po proizvodu; ovaj alat ih ne prikazuje.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -254,7 +222,7 @@ const TOOLHTML = {
   </div>`,
   'penzija': `<div class="tool" id="tool-penzija">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2>${CURSW}</div>
       <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u oktobru 2026. bila 4,4% međugodišnje (<a href="${SRC.inflacija}">RZS, preko Biznis.rs</a>).</p>
       <div class="grid2">${f('p-w', 'Dodatak penziji mesečno', 500, 'EUR', 'step="50"')}${f('p-n', 'Godina do penzije', 25, '', 'min="1" max="45"')}${f('p-t', 'Koliko godina isplate', 20, '', 'min="5" max="35"')}${f('p-r', 'Realni prinos godišnje', 3, '%', 'step="0.5" max="8"')}</div>
       <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam. Realni prinos unesi posle naknada: ako proizvod košta 1,5% godišnje, a očekuješ 4,5% iznad inflacije, upiši 3%.</p>
@@ -267,14 +235,14 @@ const TOOLHTML = {
   </div>`,
   'imovina': `<div class="tool" id="tool-imovina">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
-      <p class="mute">Sve u evrima, okvirno. Upiši koliko bi danas dobio da prodaš, ne koliko si platio: auto, nameštaj i elektronika vremenom gube vrednost.</p>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2>${CURSW}</div>
+      <p class="mute">Sve okvirno. Upiši koliko bi danas dobio da prodaš, ne koliko si platio: auto, nameštaj i elektronika vremenom gube vrednost.</p>
       <h3 class="fgroup">Imovina</h3>
       <div class="grid2">${f('n-cash', 'Gotovina i računi', 4000, 'EUR', 'step="500"')}${f('n-dep', 'Oročena štednja, novčani fondovi', 6000, 'EUR', 'step="500"')}${f('n-re', 'Nekretnine', 120000, 'EUR', 'step="5000"')}${f('n-mov', 'Vozila i druga pokretna imovina', 9000, 'EUR', 'step="1000"')}${f('n-biz', 'Biznis ili udeli u firmi', 0, 'EUR', 'step="1000"')}${f('n-inv', 'Fondovi, ETF, akcije, polise sa štednjom', 5000, 'EUR', 'step="500"')}${f('n-cry', 'Kriptovalute', 500, 'EUR', 'step="100"')}</div>
       <h3 class="fgroup">Dugovi</h3>
       <div class="grid2">${f('n-debt', 'Krediti, minus, kartice, ostali dugovi', 45000, 'EUR', 'step="1000"')}</div>
       <h3 class="fgroup">Mesečno</h3>
-      <div class="grid2">${f('n-inc', 'Prihodi domaćinstva', 2200, 'EUR', 'step="100"')}${f('n-exp', 'Troškovi, sa ratama kredita', 1700, 'EUR', 'step="100"')}</div>
+      <div class="grid2">${f('n-inc', 'Prihodi domaćinstva', 2200, 'EUR', 'step="100"')}${f('n-exp', 'Troškovi, sa ratama kredita', 1700, 'EUR', 'step="100" data-share="exp"')}</div>
       <p class="note">Podaci ostaju u tvom pretraživaču. Nekretnina u kojoj živiš ulazi u imovinu, ali ne donosi prihod i ne prodaje se za nedelju dana. Zato je odvojeno prikazano koliko je imovine likvidno.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -335,6 +303,7 @@ pages['alati.html'] = {
   body: `<section class="band"><div class="wrap">
   <h1>Alati</h1>
   <p class="lead">Sedam zasebnih kalkulatora. Svaki odgovara na jedno pitanje i otvara se na svojoj strani. Izaberi pitanje koje te trenutno muči.</p>
+  <p class="small mute">Rezultati se skupljaju u <a href="plan.html">tvom planu</a>, a zajedničke brojke, kao mesečni troškovi, prenose se iz alata u alat. Iznose biraš u dinarima ili evrima; preračun je po srednjem kursu NBS od 117,65 dinara za evro, 9. decembra 2026 (<a href="${SRC.kurs}">Novosti</a>).</p>
   <h2 class="tgroup">Polazna tačka: gde sam danas</h2>
   <div class="trows">${TOOLS.filter(t => t.g === 'pregled').map(trow).join('')}</div>
   <h2 class="tgroup">Zaštita: šta ako nešto pođe naopako</h2>
@@ -357,11 +326,65 @@ for (const t of TOOLS) {
   ${TOOLHTML[t.id]}
 </div></section>
 <section class="band paper"><div class="wrap nextstep">
-  <div><h2>Šta dalje?</h2><p class="mute">Ovaj kalkulator odgovara na jedno pitanje. Ako želiš celu sliku, provera u 7 koraka pokazuje gde si i koji je sledeći korak.</p><div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div></div>
+  <div><h2>Šta dalje?</h2><p class="mute">Kada promeniš brojke, rezultat se upisuje u tvoj plan, zajedno sa proverom i ostalim alatima. Plan ostaje samo u ovom pretraživaču.</p><div class="actions"><a class="btn" href="plan.html">Otvori moj plan</a><a class="btn ghost" href="provera.html">Pokreni proveru u 7 koraka</a></div></div>
   <div><p class="small mute" style="margin:0 0 8px">Sledeći kalkulator koji preporučujem</p>${tcard(TOOLS.find(o => o.id === t.next))}<p style="margin:12px 0 0"><a href="alati.html">Svi kalkulatori →</a></p></div>
 </div></section>`
   };
 }
+
+/* ================= MOJ PLAN ================= */
+const ASK = ['Koliko iznose sve naknade: ulazne, godišnje i izlazne?', 'Šta se dešava ako prekinem posle 1, 3 ili 5 godina?', 'Šta tačno nije pokriveno?', 'Ko snosi rizik ulaganja, ja ili kompanija?', 'Kako i kada mogu da dođem do svog novca?', 'Kako zarađuje osoba koja mi ovo nudi?'];
+pages['plan.html'] = {
+  title: 'Moj plan',
+  search: 'Lični finansijski plan koji se sastavlja iz provere u 7 koraka i rezultata kalkulatora: status po koracima, sledeća tri koraka sa brojkama, pregled rezultata, slanje plana na mejl i čuvanje kao PDF. Podaci ostaju u pretraživaču. Uz listu pitanja pre potpisivanja bilo kog finansijskog proizvoda.',
+  body: `<section class="band" style="padding-bottom:0"><div class="wrap planh">
+  <div><div class="kicker">Moj plan</div><h1>Tvoj finansijski plan</h1><p class="lead" style="margin:0">Provera i brojke iz kalkulatora na jednom mestu, sa sledećim koracima. Plan je samo u ovom pretraživaču, dok ga ne pošalješ sebi.</p></div>
+  <div class="planmeta"><span class="small mute" id="plan-date"></span>${CURSW}</div>
+</div></section>
+<section class="band" id="plan-empty" hidden><div class="wrap emptyplan">
+  <div>
+    <h2>Plan nastaje za dva minuta</h2>
+    <p class="mute">Odgovori na sedam pitanja u proveri. Plan onda pokazuje gde si, sledeća tri koraka i brojke iz kalkulatora koje koristiš. Ništa se ne šalje dok to sam ne zatražiš.</p>
+    <div class="actions"><a class="btn" href="provera.html">Pokreni proveru</a><a class="btn ghost" href="alati.html">Počni od kalkulatora</a></div>
+  </div>
+  <div><div class="report" aria-label="Primer plana">
+    <div class="rh"><b>Primer: sledeći koraci</b></div>
+    <div class="chk"><div class="s bad">1</div><div><b>Puna rezerva</b><span>Nedostaje 550.000 RSD. Uz 30.000 RSD mesečno, cilj je dostignut za 19 meseci.</span></div></div>
+    <div class="chk"><div class="s warn">2</div><div><b>Zaštićen prihod i porodica</b><span>Za šest meseci bez rada nedostaje 530.000 RSD.</span></div></div>
+    <div class="chk"><div class="s warn">3</div><div><b>Odvajam za penziju</b><span>Za dodatak od 59.000 RSD mesečno treba odvajati oko 24.000 RSD.</span></div></div>
+  </div><p class="sample">Primer za izmišljen profil.</p></div>
+</div></section>
+<section class="band" id="plan-root" hidden><div class="wrap plan">
+  <div>
+    <h2>Sledeći koraci</h2>
+    <ol class="nsteps" id="plan-steps"></ol>
+    <h2 style="margin-top:44px">Tvoji brojevi</h2>
+    <div class="nums" id="plan-nums"></div>
+    <p class="small mute" id="plan-more" style="margin-top:14px"></p>
+  </div>
+  <aside class="sticky">
+    <div class="report"><div class="rh"><b>Gde si</b><span class="tally" id="plan-tally"></span></div><div id="plan-check"></div></div>
+    <div class="sendbox">
+      <h3>Pošalji plan sebi</h3>
+      <p class="small mute" style="margin:0 0 10px">Stiže kao PDF, da ga imaš i na telefonu. Ne prosleđujem ga nikome.</p>
+      <form class="form" data-proto="Ovo je prototip: plan nije poslat. U pravoj verziji stiže na mejl kao PDF za minut." novalidate>
+        <div class="field"><label for="pl-mail">Email</label><input id="pl-mail" type="email" autocomplete="email"></div>
+        <label class="checkline"><input type="checkbox" required><span>Saglasan sam da mi pošaljete ovaj plan na mejl.</span></label>
+        <label class="checkline"><input type="checkbox"><span>Može i jedan edukativni tekst mesečno. Odjava jednim klikom.</span></label>
+        <div><button class="btn" type="submit">Pošalji mi plan</button></div>
+        <div class="out-msg" aria-live="polite"></div>
+      </form>
+      <div class="actions" style="margin-top:14px"><button class="btn ghost" type="button" id="plan-print">Sačuvaj kao PDF</button><a class="btn ghost" href="kontakt.html">Prođimo plan zajedno</a></div>
+    </div>
+    <button class="linkbtn" type="button" id="plan-clear">Obriši plan sa ovog uređaja</button>
+  </aside>
+</div></section>
+<section class="band paper"><div class="wrap two">
+  <div><h2>Pre bilo kog potpisa, pitaj ovo</h2><p class="mute">Važi za svaki proizvod: osiguranje, fond ili kredit, i za svakog savetnika, uključujući mene. Dobar savetnik na ova pitanja odgovara rado i pismeno.</p></div>
+  <ol class="asklist">${ASK.map(q => `<li>${q}</li>`).join('')}</ol>
+</div></section>
+<script type="application/json" id="tool-meta">${JSON.stringify(TOOLS.map(t => ({ id: t.id, n: t.name, c: t.col, t: t.tint, q: t.q })))}</script>`
+};
 
 /* ================= SEGMENTI ================= */
 const SEGPAGES = {
@@ -660,6 +683,7 @@ pages['kontakt.html'] = {
       <div class="field"><label for="c-tel">Telefon, nije obavezno</label><input id="c-tel" type="tel" autocomplete="tel"></div>
       <div class="field"><label for="c-st">Šta te najbolje opisuje</label><select id="c-st"><option>Zaposlen sam</option><option>Paušalac ili preduzetnik</option><option>Roditelj</option><option>Bliži mi se penzija</option><option>Drugo</option></select></div>
       <div class="field"><label for="c-msg">Šta te najviše brine kod novca?</label><textarea id="c-msg"></textarea></div>
+      <label class="checkline" id="c-plan" hidden><input type="checkbox" checked><span>Priloži moj plan iz ovog pretraživača, da razgovor počne od mojih brojki.</span></label>
       <label class="checkline"><input type="checkbox" id="c-ok" required><span>Saglasan sam da autor sajta obrađuje moje podatke i prosledi ih licenciranom savetniku WVP-a radi zakazivanja razgovora. Pristanak mogu da povučem u svakom trenutku.</span></label>
       <div><button class="btn" type="submit">Pošalji zahtev</button></div>
       <div class="out-msg" aria-live="polite"></div>

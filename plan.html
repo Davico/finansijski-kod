@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moj plan</title>
+<meta name="claude:search" content="Lični finansijski plan koji se sastavlja iz provere u 7 koraka i rezultata kalkulatora: status po koracima, sledeća tri koraka sa brojkama, pregled rezultata, slanje plana na mejl i čuvanje kao PDF. Podaci ostaju u pretraživaču. Uz listu pitanja pre potpisivanja bilo kog finansijskog proizvoda.">
+<meta name="description" content="Lični finansijski plan koji se sastavlja iz provere u 7 koraka i rezultata kalkulatora: status po koracima, sledeća tri koraka sa brojkama, pregled rezultata, slanje plana na mejl i čuvanje kao PDF. Podaci ostaju u pretraživaču. Uz listu pitanja pre potpisivanja bilo kog finansijskog proizvoda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
+  <nav class="main" aria-label="Glavna navigacija"><a href="provera.html">Provera</a><a href="plan.html" aria-current="page">Moj plan</a><a href="alati.html">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
+  <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
+</div></header>
+<main>
+<section class="band" style="padding-bottom:0"><div class="wrap planh">
+  <div><div class="kicker">Moj plan</div><h1>Tvoj finansijski plan</h1><p class="lead" style="margin:0">Provera i brojke iz kalkulatora na jednom mestu, sa sledećim koracima. Plan je samo u ovom pretraživaču, dok ga ne pošalješ sebi.</p></div>
+  <div class="planmeta"><span class="small mute" id="plan-date"></span><div class="curs" role="group" aria-label="Valuta"><button type="button" data-cur="RSD">RSD</button><button type="button" data-cur="EUR">EUR</button></div></div>
+</div></section>
+<section class="band" id="plan-empty" hidden><div class="wrap emptyplan">
+  <div>
+    <h2>Plan nastaje za dva minuta</h2>
+    <p class="mute">Odgovori na sedam pitanja u proveri. Plan onda pokazuje gde si, sledeća tri koraka i brojke iz kalkulatora koje koristiš. Ništa se ne šalje dok to sam ne zatražiš.</p>
+    <div class="actions"><a class="btn" href="provera.html">Pokreni proveru</a><a class="btn ghost" href="alati.html">Počni od kalkulatora</a></div>
+  </div>
+  <div><div class="report" aria-label="Primer plana">
+    <div class="rh"><b>Primer: sledeći koraci</b></div>
+    <div class="chk"><div class="s bad">1</div><div><b>Puna rezerva</b><span>Nedostaje 550.000 RSD. Uz 30.000 RSD mesečno, cilj je dostignut za 19 meseci.</span></div></div>
+    <div class="chk"><div class="s warn">2</div><div><b>Zaštićen prihod i porodica</b><span>Za šest meseci bez rada nedostaje 530.000 RSD.</span></div></div>
+    <div class="chk"><div class="s warn">3</div><div><b>Odvajam za penziju</b><span>Za dodatak od 59.000 RSD mesečno treba odvajati oko 24.000 RSD.</span></div></div>
+  </div><p class="sample">Primer za izmišljen profil.</p></div>
+</div></section>
+<section class="band" id="plan-root" hidden><div class="wrap plan">
+  <div>
+    <h2>Sledeći koraci</h2>
+    <ol class="nsteps" id="plan-steps"></ol>
+    <h2 style="margin-top:44px">Tvoji brojevi</h2>
+    <div class="nums" id="plan-nums"></div>
+    <p class="small mute" id="plan-more" style="margin-top:14px"></p>
+  </div>
+  <aside class="sticky">
+    <div class="report"><div class="rh"><b>Gde si</b><span class="tally" id="plan-tally"></span></div><div id="plan-check"></div></div>
+    <div class="sendbox">
+      <h3>Pošalji plan sebi</h3>
+      <p class="small mute" style="margin:0 0 10px">Stiže kao PDF, da ga imaš i na telefonu. Ne prosleđujem ga nikome.</p>
+      <form class="form" data-proto="Ovo je prototip: plan nije poslat. U pravoj verziji stiže na mejl kao PDF za minut." novalidate>
+        <div class="field"><label for="pl-mail">Email</label><input id="pl-mail" type="email" autocomplete="email"></div>
+        <label class="checkline"><input type="checkbox" required><span>Saglasan sam da mi pošaljete ovaj plan na mejl.</span></label>
+        <label class="checkline"><input type="checkbox"><span>Može i jedan edukativni tekst mesečno. Odjava jednim klikom.</span></label>
+        <div><button class="btn" type="submit">Pošalji mi plan</button></div>
+        <div class="out-msg" aria-live="polite"></div>
+      </form>
+      <div class="actions" style="margin-top:14px"><button class="btn ghost" type="button" id="plan-print">Sačuvaj kao PDF</button><a class="btn ghost" href="kontakt.html">Prođimo plan zajedno</a></div>
+    </div>
+    <button class="linkbtn" type="button" id="plan-clear">Obriši plan sa ovog uređaja</button>
+  </aside>
+</div></section>
+<section class="band paper"><div class="wrap two">
+  <div><h2>Pre bilo kog potpisa, pitaj ovo</h2><p class="mute">Važi za svaki proizvod: osiguranje, fond ili kredit, i za svakog savetnika, uključujući mene. Dobar savetnik na ova pitanja odgovara rado i pismeno.</p></div>
+  <ol class="asklist"><li>Koliko iznose sve naknade: ulazne, godišnje i izlazne?</li><li>Šta se dešava ako prekinem posle 1, 3 ili 5 godina?</li><li>Šta tačno nije pokriveno?</li><li>Ko snosi rizik ulaganja, ja ili kompanija?</li><li>Kako i kada mogu da dođem do svog novca?</li><li>Kako zarađuje osoba koja mi ovo nudi?</li></ol>
+</div></section>
+<script type="application/json" id="tool-meta">[{"id":"bez-prihoda","n":"Bez prihoda","c":"#d6336a","t":"#ffe9ef","q":"Koliko dugo mogu bez prihoda?"},{"id":"rezerva","n":"Rezerva","c":"#18804f","t":"#e4f4ea","q":"Kolika mi rezerva treba?"},{"id":"cekanje","n":"Cena čekanja","c":"#a86400","t":"#fff1d9","q":"Koliko me košta ako odložim ulaganje?"},{"id":"naknade","n":"Naknade","c":"#5b4bc4","t":"#eeebff","q":"Koliko me koštaju naknade?"},{"id":"penzija","n":"Penzija","c":"#176fa8","t":"#e8f5fe","q":"Koliko da odvajam za penziju?"},{"id":"imovina","n":"Neto vrednost","c":"#0c6b71","t":"#e0f4f4","q":"Koliko zaista imam?"},{"id":"profil","n":"Profil rizika","c":"#a8431b","t":"#fde9e0","q":"Koliki rizik mi odgovara?"}]</script>
+</main>
+<footer class="band"><div class="wrap">
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

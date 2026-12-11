@@ -15,7 +15,7 @@
 <div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
-  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html">Provera</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
+  <nav class="main" aria-label="Glavna navigacija"><a href="provera.html">Provera</a><a href="plan.html">Moj plan</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
   <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
 </div></header>
 <main>
@@ -26,9 +26,9 @@
 <section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">
   <div class="tool" id="tool-cekanje">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2><div class="curs" role="group" aria-label="Valuta"><button type="button" data-cur="RSD">RSD</button><button type="button" data-cur="EUR">EUR</button></div></div>
       <p class="mute">Isti mesečni iznos, isti prinos, samo kasniji početak.</p>
-      <div class="grid2"><div class="field"><label for="w-c">Mesečno ulaganje</label><div class="unit"><input id="w-c" type="number" inputmode="decimal" min="0" value="150" step="10"><span>EUR</span></div></div><div class="field"><label for="w-age">Tvoje godine</label><input id="w-age" type="number" inputmode="numeric" min="0" value="32" min="18" max="64"></div><div class="field"><label for="w-d">Odlažeš početak</label><div class="unit"><input id="w-d" type="number" inputmode="decimal" min="0" value="5" max="20"><span>god.</span></div></div><div class="field"><label for="w-r">Realni prinos godišnje</label><div class="unit"><input id="w-r" type="number" inputmode="decimal" min="0" value="4" step="0.5" max="10"><span>%</span></div></div></div>
+      <div class="grid2"><div class="field"><label for="w-c">Mesečno ulaganje</label><div class="unit"><input id="w-c" type="number" inputmode="decimal" min="0" value="150" data-m="EUR" step="10" data-share="inv"><span class="cu">EUR</span></div></div><div class="field"><label for="w-age">Tvoje godine</label><input id="w-age" type="number" inputmode="numeric" min="0" value="32" min="18" max="64"></div><div class="field"><label for="w-d">Odlažeš početak</label><div class="unit"><input id="w-d" type="number" inputmode="decimal" min="0" value="5" max="20"><span>god.</span></div></div><div class="field"><label for="w-r">Realni prinos godišnje</label><div class="unit"><input id="w-r" type="number" inputmode="decimal" min="0" value="4" step="0.5" max="10"><span>%</span></div></div></div>
       <p class="note">Ulaganje do 65. godine, iznosi u današnjem novcu. Prinos je pretpostavka za računicu, ne obećanje; u pojedinim godinama može biti i negativan. Naknade i porezi nisu uračunati.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -38,7 +38,7 @@
   </div>
 </div></section>
 <section class="band paper"><div class="wrap nextstep">
-  <div><h2>Šta dalje?</h2><p class="mute">Ovaj kalkulator odgovara na jedno pitanje. Ako želiš celu sliku, provera u 7 koraka pokazuje gde si i koji je sledeći korak.</p><div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div></div>
+  <div><h2>Šta dalje?</h2><p class="mute">Kada promeniš brojke, rezultat se upisuje u tvoj plan, zajedno sa proverom i ostalim alatima. Plan ostaje samo u ovom pretraživaču.</p><div class="actions"><a class="btn" href="plan.html">Otvori moj plan</a><a class="btn ghost" href="provera.html">Pokreni proveru u 7 koraka</a></div></div>
   <div><p class="small mute" style="margin:0 0 8px">Sledeći kalkulator koji preporučujem</p><a class="tcard" href="alat-profil.html" style="--tc:#a8431b;--tt:#fde9e0"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44a24 24 0 0 1 48 0" fill="none" stroke="#cfeeff" stroke-width="10"/><path d="M8 44a24 24 0 0 1 24-24" fill="none" stroke="#8fd3ff" stroke-width="10"/><path d="M32 44L46 26" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="44" r="5" fill="#0a2540"/><path d="M6 56h52" stroke="#0a2540" stroke-width="4" stroke-linecap="round"/></svg></div><div><span class="tname">Profil rizika</span><h3>Koliki rizik mi odgovara?</h3><p>Horizont i tolerancija na rizik u šest pitanja. Profil biraš pre proizvoda, ne posle.</p><span class="tmeta">Pre prvog ulaganja · 1 minut</span></div></a><p style="margin:12px 0 0"><a href="alati.html">Svi kalkulatori →</a></p></div>
 </div></section>
 </main>

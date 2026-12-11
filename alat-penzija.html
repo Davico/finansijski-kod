@@ -15,7 +15,7 @@
 <div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
-  <nav class="main" aria-label="Glavna navigacija"><a href="index.html">Početna</a><a href="provera.html">Provera</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
+  <nav class="main" aria-label="Glavna navigacija"><a href="provera.html">Provera</a><a href="plan.html">Moj plan</a><a href="alati.html" aria-current="page">Alati</a><a href="edukacija.html">Edukacija</a><a href="o-meni.html">O meni</a></nav>
   <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
 </div></header>
 <main>
@@ -26,9 +26,9 @@
 <section class="band" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap">
   <div class="tool" id="tool-penzija">
     <div>
-      <h2 style="font-size:21px">Tvoji podaci</h2>
+      <div class="tdh"><h2 style="font-size:21px">Tvoji podaci</h2><div class="curs" role="group" aria-label="Valuta"><button type="button" data-cur="RSD">RSD</button><button type="button" data-cur="EUR">EUR</button></div></div>
       <p class="mute">Sve u današnjem novcu: prinos je realan, već umanjen za inflaciju, koja je u oktobru 2026. bila 4,4% međugodišnje (<a href="https://biznis.rs/vesti/medjugodisnja-inflacija-u-srbiji-u-oktobru-povecana-na-44-odsto-mesecna-08-odsto/">RZS, preko Biznis.rs</a>).</p>
-      <div class="grid2"><div class="field"><label for="p-w">Dodatak penziji mesečno</label><div class="unit"><input id="p-w" type="number" inputmode="decimal" min="0" value="500" step="50"><span>EUR</span></div></div><div class="field"><label for="p-n">Godina do penzije</label><input id="p-n" type="number" inputmode="numeric" min="0" value="25" min="1" max="45"></div><div class="field"><label for="p-t">Koliko godina isplate</label><input id="p-t" type="number" inputmode="numeric" min="0" value="20" min="5" max="35"></div><div class="field"><label for="p-r">Realni prinos godišnje</label><div class="unit"><input id="p-r" type="number" inputmode="decimal" min="0" value="3" step="0.5" max="8"><span>%</span></div></div></div>
+      <div class="grid2"><div class="field"><label for="p-w">Dodatak penziji mesečno</label><div class="unit"><input id="p-w" type="number" inputmode="decimal" min="0" value="500" data-m="EUR" step="50"><span class="cu">EUR</span></div></div><div class="field"><label for="p-n">Godina do penzije</label><input id="p-n" type="number" inputmode="numeric" min="0" value="25" min="1" max="45"></div><div class="field"><label for="p-t">Koliko godina isplate</label><input id="p-t" type="number" inputmode="numeric" min="0" value="20" min="5" max="35"></div><div class="field"><label for="p-r">Realni prinos godišnje</label><div class="unit"><input id="p-r" type="number" inputmode="decimal" min="0" value="3" step="0.5" max="8"><span>%</span></div></div></div>
       <p class="note">Državna penzija nije uračunata; ovo je samo dodatak koji gradiš sam. Realni prinos unesi posle naknada: ako proizvod košta 1,5% godišnje, a očekuješ 4,5% iznad inflacije, upiši 3%.</p>
     </div>
     <div class="out" aria-live="polite">
@@ -39,7 +39,7 @@
   </div>
 </div></section>
 <section class="band paper"><div class="wrap nextstep">
-  <div><h2>Šta dalje?</h2><p class="mute">Ovaj kalkulator odgovara na jedno pitanje. Ako želiš celu sliku, provera u 7 koraka pokazuje gde si i koji je sledeći korak.</p><div class="actions"><a class="btn" href="provera.html">Pokreni proveru u 7 koraka</a><a class="btn ghost" href="kontakt.html">Prođimo brojke zajedno</a></div></div>
+  <div><h2>Šta dalje?</h2><p class="mute">Kada promeniš brojke, rezultat se upisuje u tvoj plan, zajedno sa proverom i ostalim alatima. Plan ostaje samo u ovom pretraživaču.</p><div class="actions"><a class="btn" href="plan.html">Otvori moj plan</a><a class="btn ghost" href="provera.html">Pokreni proveru u 7 koraka</a></div></div>
   <div><p class="small mute" style="margin:0 0 8px">Sledeći kalkulator koji preporučujem</p><a class="tcard" href="alat-imovina.html" style="--tc:#0c6b71;--tt:#e0f4f4"><div class="tic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#cfeeff"/><path d="M32 32V6a26 26 0 0 1 24.7 18z" fill="#0a2540"/><path d="M32 32l24.7-8A26 26 0 0 1 44 55z" fill="#8fd3ff"/><circle cx="32" cy="32" r="26" fill="none" stroke="#0a2540" stroke-width="4"/></svg></div><div><span class="tname">Neto vrednost</span><h3>Koliko zaista imam?</h3><p>Imovina minus dugovi, od čega se sastoji i koliko je likvidno. Sačuvaj presek i uporedi za šest meseci.</p><span class="tmeta">Svi, jednom u šest meseci · 1 minut</span></div></a><p style="margin:12px 0 0"><a href="alati.html">Svi kalkulatori →</a></p></div>
 </div></section>
 </main>
