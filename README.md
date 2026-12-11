@@ -1,12 +1,10 @@
-# Finansijski kod (prototip)
+# Finansijski kod
 
-Prototip edukativne platforme o ličnim finansijama za IT ljude i paušalce u Srbiji.
+Edukativna platforma o ličnim finansijama u Srbiji: provera u 7 koraka, kalkulatori, lični plan i članci.
 
-- Kalkulator praznine u prihodima ("šta ako ne možeš da radiš 6 meseci")
-- Alati: rezerva, trošak čekanja, naknade, penzija
-- Samoprocena "finansijski redosled u 7 koraka"
-- Edukativni članci, stranica "Kako radim i kako zarađujem", kontakt forma (bez backend-a)
-
-Jedan statički `index.html` sa hash rutiranjem (`#alati`, `#plan`, `#edukacija`...). Radni naziv i brojke su primeri.
+- `build.mjs` generiše sve HTML stranice iz zajedničkog layout-a: `node build.mjs`
+- `assets/app.js` sadrži proveru, kalkulatore, plan i izbor valute
+- `assets/site.css` sadrži stilove
+- Podaci korisnika ostaju u njegovom pretraživaču (localStorage)
 
 Sadržaj je edukativan i ne predstavlja investicioni savet niti ponudu osiguranja.

@@ -23,7 +23,6 @@ const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<meta name="claude:search" content="${search}">
 <meta name="description" content="${search}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,19 +30,19 @@ const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="proto">Prototip platforme. Radni naziv „Finansijski kod“; brojke u primerima menjaš sam.</div>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Finansijski kod, početna"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0a2540"/><path d="M8 20 L13 14 L17 17 L23 9" stroke="#8fd3ff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#ff5c8a"/></svg>Finansijski kod</a>
-  <nav class="main" aria-label="Glavna navigacija">${NAV.map(([h, l]) => `<a href="${h}"${h === file || (h === 'alati.html' && file.startsWith('alat-')) || (h === 'edukacija.html' && file.startsWith('clanak-')) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Meni</button>
+  <nav class="main" id="site-nav" aria-label="Glavna navigacija">${NAV.map(([h, l]) => `<a href="${h}"${h === file || (h === 'alati.html' && file.startsWith('alat-')) || (h === 'edukacija.html' && file.startsWith('clanak-')) ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
   <a class="btn cta" href="kontakt.html">Zakaži razgovor</a>
 </div></header>
 <main>
 ${body}
 </main>
 <footer class="band"><div class="wrap">
-  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a; <a href="o-meni.html">kako zarađujem</a>.</p></div>
+  <div><b>Finansijski kod</b><p style="margin-top:8px">Sadržaj je edukativan i opšti. Ne predstavlja investicioni savet niti ponudu osiguranja. Alati koriste pretpostavke koje unosiš sam i ne garantuju rezultat; vrednost ulaganja može da padne. Autor je saradnik WVP-a.</p><p class="small" style="margin-top:8px"><a href="zastita-podataka.html">Zaštita podataka</a></p></div>
   <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
-  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p><p class="small">Adresa i domen su primer za prototip.</p></div>
+  <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p></div>
 </div></footer>
 <script src="assets/app.js"></script>
 </body>
@@ -108,11 +107,6 @@ pages['index.html'] = {
     <p class="quote">„Petnaest godina pravim softver. Naučio sam da visok prihod nije isto što i sigurnost. Sada pomažem ljudima da im novac radi kao dobro napravljen sistem.“</p>
     <p class="mute" style="margin:0">David, finansijski savetnik u pripremi, Novi Sad · <a href="o-meni.html">više o meni</a></p>
   </div>
-  <div class="money">
-    <h3>Kako zarađujem</h3>
-    <p>Saradnik sam WVP-a. Kada izabereš proizvod koji WVP nudi, proviziju plaća osiguravajuća kuća ili društvo za upravljanje fondom.</p>
-    <p style="margin:0">Za razgovor ne plaćaš ništa. Pišem to ovde, a ne u sitnim slovima, jer poverenje počinje od toga.</p>
-  </div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -163,7 +157,7 @@ pages['provera.html'] = {
 };
 
 /* ================= ALATI ================= */
-const CURSW = '<div class="curs" role="group" aria-label="Valuta"><button type="button" data-cur="RSD">RSD</button><button type="button" data-cur="EUR">EUR</button></div>';
+const CURSW = '<div class="curs" role="group" aria-label="Valuta za iznose"><span>Iznosi u</span><button type="button" data-cur="RSD">RSD</button><button type="button" data-cur="EUR">EUR</button></div>';
 const f = (id, label, val, unit, attrs = '') => `<div class="field"><label for="${id}">${label}</label>${unit ? `<div class="unit"><input id="${id}" type="number" inputmode="decimal" min="0" value="${val}" ${/^(RSD|EUR)$/.test(unit) ? `data-m="${unit}" ` : ''}${attrs}><span${/^(RSD|EUR)$/.test(unit) ? ' class="cu"' : ''}>${unit}</span></div>` : `<input id="${id}" type="number" inputmode="numeric" min="0" value="${val}" ${attrs}>`}</div>`;
 const TOOLHTML = {
   'bez-prihoda': `<div class="tool" id="tool-bez-prihoda">
@@ -339,7 +333,7 @@ pages['plan.html'] = {
   search: 'Lični finansijski plan koji se sastavlja iz provere u 7 koraka i rezultata kalkulatora: status po koracima, sledeća tri koraka sa brojkama, pregled rezultata, slanje plana na mejl i čuvanje kao PDF. Podaci ostaju u pretraživaču. Uz listu pitanja pre potpisivanja bilo kog finansijskog proizvoda.',
   body: `<section class="band" style="padding-bottom:0"><div class="wrap planh">
   <div><div class="kicker">Moj plan</div><h1>Tvoj finansijski plan</h1><p class="lead" style="margin:0">Provera i brojke iz kalkulatora na jednom mestu, sa sledećim koracima. Plan je samo u ovom pretraživaču, dok ga ne pošalješ sebi.</p></div>
-  <div class="planmeta"><span class="small mute" id="plan-date"></span>${CURSW}</div>
+  <div class="planmeta">${CURSW}<span class="small mute" id="plan-date"></span></div>
 </div></section>
 <section class="band" id="plan-empty" hidden><div class="wrap emptyplan">
   <div>
@@ -367,9 +361,9 @@ pages['plan.html'] = {
     <div class="sendbox">
       <h3>Pošalji plan sebi</h3>
       <p class="small mute" style="margin:0 0 10px">Stiže kao PDF, da ga imaš i na telefonu. Ne prosleđujem ga nikome.</p>
-      <form class="form" data-proto="Ovo je prototip: plan nije poslat. U pravoj verziji stiže na mejl kao PDF za minut." novalidate>
+      <form class="form" data-proto="Slanje još nije povezano, pa plan nije poslat. Do tada ga sačuvaj kao PDF." novalidate>
         <div class="field"><label for="pl-mail">Email</label><input id="pl-mail" type="email" autocomplete="email"></div>
-        <label class="checkline"><input type="checkbox" required><span>Saglasan sam da mi pošaljete ovaj plan na mejl.</span></label>
+        <label class="checkline"><input type="checkbox" required><span>Saglasan sam da mi pošaljete ovaj plan na mejl, u skladu sa <a href="zastita-podataka.html">obaveštenjem o zaštiti podataka</a>.</span></label>
         <label class="checkline"><input type="checkbox"><span>Može i jedan edukativni tekst mesečno. Odjava jednim klikom.</span></label>
         <div><button class="btn" type="submit">Pošalji mi plan</button></div>
         <div class="out-msg" aria-live="polite"></div>
@@ -642,16 +636,13 @@ pages['clanak-25-puta.html'] = article('Pravilo 25 puta: koliko je dovoljno za f
 
 /* ================= O MENI ================= */
 pages['o-meni.html'] = {
-  title: 'O meni i kako zarađujem',
-  search: 'Stranica o autoru finansijske platforme: iskustvo, finansijska edukacija, saradnja sa WVP-om, kako zarađuje od provizije i šta radi do dobijanja licence Narodne banke Srbije.',
+  title: 'O meni',
+  search: 'Stranica o autoru finansijske platforme: iskustvo, finansijska edukacija, saradnja sa WVP-om i šta radi do dobijanja licence Narodne banke Srbije.',
   body: `<section class="band"><div class="wrap two">
   <div>
-    <h1>O meni i kako zarađujem</h1>
+    <h1>O meni</h1>
     <p>Ja sam David. Petnaest godina pravim softver, većinu tog vremena kao samostalac. Naučio sam na svojoj koži ono što mnogi shvate kasno: visok prihod nije isto što i sigurnost. Zato sam ozbiljno učio finansije, završio kurs kod Radeta Rakočevića i počeo da radim u WVP-u.</p>
     <p>Iz IT-a sam doneo naviku koja dobro radi i u finansijama: prvo dijagnoza, pa rešenje. Nijedan dobar inženjer ne menja sistem pre nego što razume gde puca.</p>
-    <h2>Kako zarađujem</h2>
-    <p>Saradnik sam WVP-a. Kada klijent izabere proizvod koji WVP nudi, osiguravajuća kuća ili društvo za upravljanje fondom plaća proviziju. Za razgovor sa mnom ne plaćaš ništa.</p>
-    <p>To znači da imam interes, i zato ga pišem ovde. Moj posao opstaje samo ako si zadovoljan i posle deset godina, pa mi se ne isplati da ti prodam nešto što ćeš prekinuti.</p>
     <h2>Šta radim, a šta ne</h2>
     <p>Sadržaj na ovom sajtu je edukativan i važi za svakoga. Ličnu analizu i ponudu radimo na razgovoru, uz licenciranog savetnika WVP-a, dok ne položim ispit za ovlašćenog zastupnika kod Narodne banke Srbije.</p>
   </div>
@@ -664,9 +655,34 @@ pages['o-meni.html'] = {
       <dt>Saradnja</dt><dd>WVP: osiguranje i investicioni fondovi</dd>
       <dt>Grad</dt><dd>Novi Sad, uživo i online</dd>
     </dl>
-    <p class="small mute" style="margin:16px 0 0">Podaci za prototip; tačne nazive potvrđuje WVP pre objave.</p>
   </aside>
 </div></section>`
+};
+
+/* ================= ZAŠTITA PODATAKA ================= */
+pages['zastita-podataka.html'] = {
+  title: 'Zaštita podataka',
+  search: 'Obaveštenje o obradi podataka o ličnosti: šta ostaje samo u pretraživaču (provera, kalkulatori, plan), šta se obrađuje kroz forme (plan na mejl, zakazivanje razgovora), pravni osnov, rok čuvanja, prava i pritužba Povereniku.',
+  body: `<section class="band"><article class="article">
+  <h1>Zaštita podataka</h1>
+  <div class="meta">Važi od 11. decembra 2026.</div>
+  <p>Ovde piše koje podatke koristim, zašto i kako ih brišeš. Kratko: provera, kalkulatori i tvoj plan ne napuštaju tvoj uređaj. Podatke dobijam samo kada mi ih sam pošalješ kroz formu.</p>
+  <h2>Ko obrađuje podatke</h2>
+  <p>David, Novi Sad, kontakt: kontakt@finansijskikod.rs.</p>
+  <h2>Šta ostaje samo kod tebe</h2>
+  <p>Odgovori iz provere, brojke iz kalkulatora, preseci neto vrednosti i tvoj plan čuvaju se samo u pretraživaču na tvom uređaju (localStorage). Ne šalju se na server i ne vidim ih. Brišeš ih jednim klikom na strani <a href="plan.html">Moj plan</a> ili brisanjem podataka sajta u pretraživaču. Sajt ne koristi kolačiće za praćenje ni oglase.</p>
+  <h2>Šta mi šalješ kroz forme</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Forma</th><th>Podaci</th><th>Svrha</th><th>Koliko čuvam</th></tr></thead>
+    <tbody>
+      <tr><td>Pošalji plan sebi</td><td>Email, tvoj plan</td><td>Slanje plana; mesečni tekst samo ako to posebno označiš</td><td>Dok ne povučeš pristanak, najduže 2 godine od poslednjeg kontakta</td></tr>
+      <tr><td>Zakaži razgovor</td><td>Ime, email, telefon, poruka, plan ako ga priložiš</td><td>Dogovor termina i priprema razgovora; prosleđivanje licenciranom savetniku WVP-a</td><td>Dok ne povučeš pristanak, najduže 2 godine od poslednjeg kontakta</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pravni osnov je tvoj pristanak. Podatke ne prodajem i ne ustupam nikome osim licenciranom savetniku WVP-a, i to samo uz pristanak iz forme za razgovor.</p>
+  <h2>Tvoja prava</h2>
+  <p>Imaš pravo da tražiš uvid u svoje podatke, ispravku, brisanje, ograničenje obrade i prenos podataka, kao i da povučeš pristanak u svakom trenutku, bez posledica. Dovoljan je mejl na kontakt@finansijskikod.rs; odgovaram u roku od 30 dana. Ako smatraš da su prava povređena, možeš da podneseš pritužbu Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti (<a href="https://www.poverenik.rs">poverenik.rs</a>).</p>
+</article></section>`
 };
 
 /* ================= KONTAKT ================= */
@@ -677,14 +693,14 @@ pages['kontakt.html'] = {
   <div>
     <h1>Zakaži besplatan finansijski pregled</h1>
     <p class="mute">45 minuta, uživo u Novom Sadu ili online. Nema obaveze kupovine i ništa se ne potpisuje na prvom razgovoru.</p>
-    <form class="form" data-proto="Ovo je prototip: zahtev nije poslat. U pravoj verziji stiže potvrda na mejl i predlog termina u roku od 24 sata." novalidate>
+    <form class="form" data-proto="Slanje još nije povezano, pa zahtev nije poslat. Piši direktno na kontakt@finansijskikod.rs." novalidate>
       <div class="field"><label for="c-name">Ime</label><input id="c-name" autocomplete="name" data-req></div>
       <div class="field"><label for="c-mail">Email</label><input id="c-mail" type="email" autocomplete="email"></div>
       <div class="field"><label for="c-tel">Telefon, nije obavezno</label><input id="c-tel" type="tel" autocomplete="tel"></div>
       <div class="field"><label for="c-st">Šta te najbolje opisuje</label><select id="c-st"><option>Zaposlen sam</option><option>Paušalac ili preduzetnik</option><option>Roditelj</option><option>Bliži mi se penzija</option><option>Drugo</option></select></div>
       <div class="field"><label for="c-msg">Šta te najviše brine kod novca?</label><textarea id="c-msg"></textarea></div>
       <label class="checkline" id="c-plan" hidden><input type="checkbox" checked><span>Priloži moj plan iz ovog pretraživača, da razgovor počne od mojih brojki.</span></label>
-      <label class="checkline"><input type="checkbox" id="c-ok" required><span>Saglasan sam da autor sajta obrađuje moje podatke i prosledi ih licenciranom savetniku WVP-a radi zakazivanja razgovora. Pristanak mogu da povučem u svakom trenutku.</span></label>
+      <label class="checkline"><input type="checkbox" id="c-ok" required><span>Saglasan sam da autor sajta obrađuje moje podatke i prosledi ih licenciranom savetniku WVP-a radi zakazivanja razgovora. Pristanak mogu da povučem u svakom trenutku. <a href="zastita-podataka.html">Kako se čuvaju podaci</a>.</span></label>
       <div><button class="btn" type="submit">Pošalji zahtev</button></div>
       <div class="out-msg" aria-live="polite"></div>
     </form>

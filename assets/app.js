@@ -336,8 +336,9 @@ if (has('plan-root')) {
     const { pv, rez } = planData(), ans = pv.ans || [], answered = ans.filter(Boolean).length, used = meta.filter(t => rez[t.id]);
     const empty = !answered && !used.length;
     $('plan-empty').hidden = !empty; $('plan-root').hidden = empty;
-    $('plan-date').textContent = 'Stanje na dan ' + new Date().toLocaleDateString('sr-RS');
+    document.querySelector('.planmeta').hidden = empty;
     if (empty) return;
+    $('plan-date').textContent = 'Sastavljeno ' + new Date().toLocaleDateString('sr-Latn-RS') + ' iz tvojih odgovora';
     // gde si
     const c = { ok: 0, warn: 0, bad: 0 }; ans.forEach(a => a && c[ST[a]]++);
     $('plan-tally').textContent = answered < 7 ? `Provera: ${answered} od 7` : `${c.ok} prolazi · ${c.warn} delimično · ${c.bad} nedostaje`;
@@ -372,7 +373,44 @@ if (has('plan-root')) {
   });
 }
 
-/* ---------- forme (prototip) ---------- */
+/* ---------- meni na telefonu ---------- */
+{
+  const btn = document.querySelector('.menu-btn'), top = document.querySelector('header.top');
+  if (btn) {
+    const set = o => { top.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+    btn.addEventListener('click', () => set(!top.classList.contains('open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    top.querySelectorAll('nav a, .cta').forEach(a => a.addEventListener('click', () => set(false)));
+  }
+}
+
+/* ---------- čitljiv zapis velikih iznosa ispod polja ---------- */
+moneyInputs().forEach(el => {
+  const h = document.createElement('span'); h.className = 'hint'; h.setAttribute('aria-hidden', 'true');
+  el.closest('.unit').after(h);
+  const upd = () => { const v = +el.value; h.textContent = v >= 10000 ? '= ' + money(v) : ''; };
+  el.addEventListener('input', upd); upd();
+});
+
+/* ---------- rezultat uvek na vidiku dok menjaš brojke (telefon) ---------- */
+{
+  const out = document.querySelector('.tool .out'), big = out && out.querySelector('.big');
+  if (big && 'IntersectionObserver' in window) {
+    const lab = big.previousElementSibling ? big.previousElementSibling.textContent : 'Rezultat';
+    const bar = document.createElement('button'); bar.type = 'button'; bar.className = 'mbar'; bar.hidden = true;
+    bar.innerHTML = `<span>${lab}</span><b></b><i aria-hidden="true">↑</i>`; document.body.appendChild(bar);
+    const sync = () => { bar.querySelector('b').textContent = big.textContent; };
+    new MutationObserver(sync).observe(big, { childList: true, characterData: true, subtree: true }); sync();
+    let outVis = true, toolVis = false;
+    const show = () => { bar.hidden = !(toolVis && !outVis && innerWidth <= 880); };
+    new IntersectionObserver(([e]) => { outVis = e.isIntersecting; show(); }).observe(out);
+    new IntersectionObserver(([e]) => { toolVis = e.isIntersecting; show(); }).observe(out.closest('.tool'));
+    addEventListener('resize', show);
+    bar.addEventListener('click', () => out.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+}
+
+/* ---------- forme ---------- */
 document.querySelectorAll('form[data-proto]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); const out = f.querySelector('.out-msg'), mail = f.querySelector('input[type=email]'), ok = f.querySelector('input[type=checkbox][required]'), name = f.querySelector('[data-req]');
   if (name && !name.value.trim()) { out.innerHTML = '<p style="color:var(--pinkd)">Upiši ime.</p>'; return; }
