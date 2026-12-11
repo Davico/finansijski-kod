@@ -426,6 +426,28 @@ if (!document.querySelector('.tool .out .big') && !has('pbar') && !has('plan-roo
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 }
 
+/* ---------- tabele u člancima: oznake kolona za prikaz kartica na telefonu ---------- */
+document.querySelectorAll('.article table').forEach(t => {
+  const h = [...t.querySelectorAll('thead th')].map(x => x.textContent);
+  t.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((c, i) => c.setAttribute('data-label', h[i] || '')));
+});
+
+/* ---------- napredak čitanja ---------- */
+{
+  const bar = document.querySelector('.rprog i'), art = document.querySelector('.article');
+  if (bar && art) {
+    const upd = () => { const r = art.getBoundingClientRect(), total = r.height - innerHeight; bar.style.width = Math.min(100, Math.max(0, total > 0 ? -r.top / total * 100 : 100)) + '%'; };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+}
+
+/* ---------- knjige: kartice po nivou na telefonu ---------- */
+document.querySelectorAll('.btabs').forEach(tl => tl.addEventListener('click', e => {
+  const b = e.target.closest('[role=tab]'); if (!b) return;
+  tl.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.bpanel').forEach(p => p.classList.toggle('on', p.id === b.getAttribute('aria-controls')));
+}));
+
 /* ---------- forme ---------- */
 document.querySelectorAll('form[data-proto]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault(); const out = f.querySelector('.out-msg'), mail = f.querySelector('input[type=email]'), ok = f.querySelector('input[type=checkbox][required]'), name = f.querySelector('[data-req]');

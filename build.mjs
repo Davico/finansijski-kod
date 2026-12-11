@@ -1,5 +1,7 @@
 // Generiše statičke HTML stranice iz zajedničkog layout-a.  Pokretanje: node build.mjs
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const VER = createHash('sha1').update(readFileSync(new URL('assets/site.css', import.meta.url))).update(readFileSync(new URL('assets/app.js', import.meta.url))).digest('hex').slice(0, 8);
 import { ILL, SCENE, PHOTO } from './illustrations.mjs';
 
 const SRC = {
@@ -27,7 +29,7 @@ const layout = ({ file, title, search, body }) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=${VER}">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -44,7 +46,7 @@ ${body}
   <div><b>Za koga</b><p style="margin-top:8px"><a href="za-zaposlene.html">Zaposleni</a><br><a href="za-pausalce.html">Paušalci i preduzetnici</a><br><a href="za-roditelje.html">Roditelji</a><br><a href="pred-penziju.html">Pred penziju</a></p></div>
   <div><b>Kontakt</b><p style="margin-top:8px">Novi Sad, uživo i online<br>kontakt@finansijskikod.rs<br><a href="kontakt.html">Zakaži razgovor</a></p></div>
 </div></footer>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=${VER}"></script>
 </body>
 </html>
 `;
@@ -435,70 +437,84 @@ for (const [file, s] of Object.entries(SEGPAGES)) {
 }
 
 /* ================= EDUKACIJA ================= */
+const artList = keys => `<ul class="alist">${keys.map(k => { const a = ARTS[k], c = CAT[a[1]] || CAT['Osnove']; return `<li><a href="${a[0]}" style="--tc:${c[0]};--tt:${c[1]}"><span class="at"><b>${a[2]}</b><span>${a[3]}</span></span><span class="am">${a[4]}</span></a></li>`; }).join('')}</ul>`;
+const LESSONS = [
+  ['Novac koji stoji gubi vrednost.', 'Rezerva da, ali sve preko nje treba da ima posao.', 'clanak-inflacija.html', 'Inflacija: tihi trošak'],
+  ['Prvo presek, pa plan.', 'Zapiši šta imaš, šta duguješ i koliki je udeo svake vrste imovine. Ponovi za šest meseci.', 'alat-imovina.html', 'Kalkulator Neto vrednost'],
+  ['Profil pre proizvoda.', 'Rok i tolerancija na rizik određuju koliko akcija ima smisla, a slabija od te dve stvari odlučuje.', 'alat-profil.html', 'Kalkulator Profil rizika'],
+  ['Različitost je glavna odbrana.', 'Većina rizika se smanjuje imovinom koja se ne kreće zajedno.', 'clanak-rizici.html', 'Osam rizika ulaganja'],
+  ['Vreme na tržištu je važnije od trenutka ulaska.', 'Počni ranije, dodaj postepeno i ne povlači novac bez potrebe.', 'alat-cekanje.html', 'Kalkulator Cena čekanja'],
+  ['Troškovi i porezi su deo prinosa.', 'Naknada fonda, domicil i pravilo od 10 godina menjaju rezultat više nego što deluje.', 'clanak-etf-porezi.html', 'ETF i porezi u Srbiji']
+];
+const BOOKS = [
+  ['pocetak', 'Početak', '#18804f', '#e4f4ea', [['The Little Book of Common Sense Investing', 'John C. Bogle', 'Zašto jeftin indeksni fond dugoročno pobeđuje većinu aktivnih upravljača.'], ['One Up on Wall Street', 'Peter Lynch', 'Kako običan čovek može da prepozna dobru firmu pre analitičara.'], ['The Little Book That Beats the Market', 'Joel Greenblatt', 'Kratko i jasno o kupovini dobrih firmi po razumnoj ceni.']]],
+  ['psiha', 'Psihologija', '#5b4bc4', '#eeebff', [['Misliti, brzo i sporo', 'Daniel Kahneman', 'Zašto donosimo loše finansijske odluke i kako da ih uhvatimo na vreme.'], ['The Most Important Thing', 'Howard Marks', 'Rizik, ciklusi i strpljenje, iz ugla investitora sa decenijama iskustva.']]],
+  ['napredno', 'Napredno', '#176fa8', '#e3f2fd', [['Inteligentni investitor', 'Benjamin Graham', 'Osnova vrednosnog ulaganja i razlika između investitora i špekulanta.'], ['Common Stocks and Uncommon Profits', 'Philip Fisher', 'Kako se procenjuje kvalitet firme, ne samo njena cena.'], ['Market Wizards', 'Jack D. Schwager', 'Razgovori sa vrhunskim trgovcima; korisno za razumevanje, ne za kopiranje.']]]
+];
+const SOURCES = [
+  ['RR', 'Rade Rakočević, Senzal Capital', 'Tridesetak godina na tržištu kapitala. Kod njega sam završio kurs investiranja.', SRC.senzal, 'senzalcapital.com', '#0a2540'],
+  ['NBS', 'Narodna banka Srbije', 'Inflacija, kursna lista i registar ovlašćenih institucija. Proveri dozvolu pre svakog ulaganja.', 'https://nbs.rs', 'nbs.rs', '#176fa8'],
+  ['KHV', 'Komisija za hartije od vrednosti', 'Registar investicionih fondova i upozorenja o prevarama na mrežama.', 'https://www.sec.gov.rs', 'sec.gov.rs', '#5b4bc4'],
+  ['RFZO', 'Republički fond za zdravstveno osiguranje', 'Pravila o bolovanju i naknadama, važna svakom preduzetniku.', 'https://rfzo.rs', 'rfzo.rs', '#d6336a'],
+  ['jE', 'justETF', 'Pretraga evropskih ETF-ova po domicilu, naknadi i isplati dividendi.', 'https://www.justetf.com', 'justetf.com', '#18804f'],
+  ['SEC', 'Kalkulator složene kamate', 'Brza provera bilo koje računice sa redovnim ulaganjem, od američke komisije za hartije.', 'https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator', 'investor.gov', '#a86400']
+];
 pages['edukacija.html'] = {
   title: 'Finansijska edukacija',
-  search: 'Edukativni članci o ličnim finansijama u Srbiji: rezerva, inflacija, bolovanje preduzetnika, rizici ulaganja, vrste imovine, ETF i porezi, pravilo 25 puta. Šest lekcija sa kursa investiranja Radeta Rakočevića prepričanih sopstvenim rečima, literatura po nivoima i proverljivi izvori.',
-  body: `<section class="band"><div class="wrap">
+  search: 'Edukativni članci o ličnim finansijama u Srbiji: rezerva, dugovi, inflacija, bolovanje preduzetnika, rizici ulaganja, vrste imovine, ETF i porezi, pravilo 25 puta. Šest lekcija sa kursa investiranja Radeta Rakočevića prepričanih sopstvenim rečima, knjige po nivoima i proverljivi izvori.',
+  body: `<section class="band eduhead"><div class="wrap">
   <h1>Edukacija</h1>
-  <p class="lead">Tekstovi sa datumom i izvorima. Pišem i o opcijama koje ne nudim, jer bez toga edukacija nije poštena.</p>
-  <nav class="jump" aria-label="Na ovoj strani"><a href="#osnove">Osnove</a><a href="#ulaganje">Ulaganje i penzija</a><a href="#lekcije">Lekcije sa kursa</a><a href="#literatura">Knjige</a><a href="#izvori">Izvori</a></nav>
-  <h2 class="tgroup" id="osnove">Osnove</h2>
-  ${artCards(['rezerva', 'dugovi', 'inflacija', 'bolovanje'])}
-  <h2 class="tgroup" id="ulaganje">Ulaganje i penzija</h2>
-  ${artCards(['rizici', 'vrste', 'porezi', 'naknade', 'dovoljno'])}
+  <p class="lead">Kratki tekstovi o novcu, sa brojkama i izvorima. Pišem i o opcijama koje ne nudim, jer bez toga edukacija nije poštena.</p>
+</div></section>
+<nav class="jump" aria-label="Na ovoj strani"><div class="wrap"><a href="#clanci">Članci</a><a href="#lekcije">Lekcije sa kursa</a><a href="#knjige">Knjige</a><a href="#izvori">Izvori</a></div></nav>
+<section class="band" id="clanci"><div class="wrap">
+  <a class="feat" href="${ARTS.rezerva[0]}">
+    <span class="fk">Počni ovde</span>
+    <span class="ft">${ARTS.rezerva[2]}</span>
+    <span class="fd">${ARTS.rezerva[3]}</span>
+    <span class="fm"><span>${ARTS.rezerva[4]} čitanja</span><b>Čitaj →</b></span>
+  </a>
+  <div class="agroups">
+    <div><h2 class="tgroup">Osnove</h2>${artList(['dugovi', 'inflacija', 'bolovanje'])}</div>
+    <div><h2 class="tgroup">Ulaganje i penzija</h2>${artList(['rizici', 'vrste', 'porezi', 'naknade', 'dovoljno'])}</div>
+  </div>
 </div></section>
 
 <section class="band paper" id="lekcije"><div class="wrap">
   <div class="kicker">Šta sam poneo sa kursa</div>
   <h2>Šest lekcija sa kursa Radeta Rakočevića koje primenjujem</h2>
-  <p class="mute">Ovo je moj sažetak, ne materijal kursa. Svaka lekcija vodi na alat ili tekst u kome je pretvorena u nešto što možeš da uradiš danas.</p>
-  <ol class="lessons">
-    ${[
-      ['Novac koji stoji gubi vrednost.', 'Rezerva da, ali sve preko nje treba da ima posao.', 'clanak-inflacija.html', 'Inflacija: tihi trošak'],
-      ['Prvo presek, pa plan.', 'Zapiši šta imaš, šta duguješ i koliki je udeo svake vrste imovine. Ponovi za šest meseci.', 'alat-imovina.html', 'Kalkulator Neto vrednost'],
-      ['Profil pre proizvoda.', 'Rok i tolerancija na rizik određuju koliko akcija ima smisla, a slabija od te dve stvari odlučuje.', 'alat-profil.html', 'Kalkulator Profil rizika'],
-      ['Različitost je glavna odbrana.', 'Većina rizika se smanjuje imovinom koja se ne kreće zajedno.', 'clanak-rizici.html', 'Osam rizika ulaganja'],
-      ['Vreme na tržištu je važnije od trenutka ulaska.', 'Počni ranije, dodaj postepeno i ne povlači novac bez potrebe.', 'alat-cekanje.html', 'Kalkulator Cena čekanja'],
-      ['Troškovi i porezi su deo prinosa.', 'Naknada fonda, domicil i pravilo od 10 godina menjaju rezultat više nego što deluje.', 'clanak-etf-porezi.html', 'ETF i porezi u Srbiji']
-    ].map(([t, d, h, l]) => `<li><div><b>${t}</b><p>${d}</p><a href="${h}">${l} →</a></div></li>`).join('')}
+  <p class="mute" style="max-width:60ch">Moj sažetak, ne materijal kursa. Svaka lekcija vodi na alat ili tekst u kome je pretvorena u nešto što možeš da uradiš danas.</p>
+  <ol class="lessons2">
+    ${LESSONS.map(([t, d, h, l], i) => `<li><span class="ln">${String(i + 1).padStart(2, '0')}</span><div><b>${t}</b><p>${d}</p><a href="${h}">${l} →</a></div></li>`).join('')}
   </ol>
-  <p class="small mute">Ceo kurs, sa tehnikama analize akcija i primerima, drži Rade Rakočević: <a href="${SRC.senzal}">senzalcapital.com</a>.</p>
 </div></section>
 
-<section class="band" id="literatura"><div class="wrap">
+<section class="band" id="knjige"><div class="wrap">
   <h2>Šta da čitaš, po nivoima</h2>
-  <p class="mute">Knjige koje su preporučene na kursu, sa mojom rečenicom o tome zašto vrede.</p>
-  <div class="books">
-    <div style="--tc:#18804f;--tt:#e4f4ea"><span class="tname">Početak</span>
-      <p><b>John C. Bogle, The Little Book of Common Sense Investing</b>Zašto jeftin indeksni fond dugoročno pobeđuje većinu aktivnih upravljača.</p>
-      <p><b>Peter Lynch, One Up on Wall Street</b>Kako običan čovek može da prepozna dobru firmu pre analitičara.</p>
-      <p><b>Joel Greenblatt, The Little Book That Beats the Market</b>Kratko i jasno o kupovini dobrih firmi po razumnoj ceni.</p></div>
-    <div style="--tc:#5b4bc4;--tt:#eeebff"><span class="tname">Psihologija</span>
-      <p><b>Daniel Kahneman, Misliti, brzo i sporo</b>Zašto donosimo loše finansijske odluke i kako da ih uhvatimo na vreme.</p>
-      <p><b>Howard Marks, The Most Important Thing</b>Rizik, ciklusi i strpljenje, iz ugla investitora sa decenijama iskustva.</p></div>
-    <div style="--tc:#176fa8;--tt:#e3f2fd"><span class="tname">Napredno</span>
-      <p><b>Benjamin Graham, Inteligentni investitor</b>Osnova vrednosnog ulaganja i razlika između investitora i špekulanta.</p>
-      <p><b>Philip Fisher, Common Stocks and Uncommon Profits</b>Kako se procenjuje kvalitet firme, ne samo njena cena.</p>
-      <p><b>Jack D. Schwager, Market Wizards</b>Razgovori sa vrhunskim trgovcima; korisno za razumevanje, ne za kopiranje.</p></div>
-  </div>
-  <h2 style="margin-top:40px" id="izvori">Izvori koje preporučujem</h2>
-  <div class="pri two">
-    <div><b>Rade Rakočević, kurs i podkast „Kako investirati na berzama“</b><p>Tridesetak godina na tržištu kapitala. Njegova poenta koju pamtim: novac vremenom gubi vrednost, a u Srbiji na berzi ulaže tek oko 0,1% ljudi, naspram 61% u SAD (<a href="${SRC.rade}">Kurir</a>). Kod njega sam završio kurs.</p></div>
-    <div><b>Narodna banka Srbije</b><p>Zvanični podaci o inflaciji i registri ovlašćenih institucija. Pre svakog ulaganja proveri da li firma ima dozvolu. <a href="https://nbs.rs">nbs.rs</a></p></div>
-    <div><b>Komisija za hartije od vrednosti</b><p>Registar investicionih fondova i upozorenja o prevarama na društvenim mrežama. <a href="https://www.sec.gov.rs">sec.gov.rs</a></p></div>
-    <div><b>Republički fond za zdravstveno osiguranje</b><p>Pravila o bolovanju i naknadama, važna svakom preduzetniku. <a href="https://rfzo.rs">rfzo.rs</a></p></div>
-    <div><b>justETF</b><p>Pretraga evropskih ETF-ova po domicilu, naknadi i tome da li isplaćuju dividende. <a href="https://www.justetf.com">justetf.com</a></p></div>
-    <div><b>Kalkulator složene kamate, SEC (SAD)</b><p>Jednostavna provera bilo koje računice sa redovnim ulaganjem. <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator">investor.gov</a></p></div>
-  </div>
+  <p class="mute" style="max-width:60ch">Knjige preporučene na kursu, sa mojom rečenicom o tome zašto vrede.</p>
+  <div class="btabs" role="tablist" aria-label="Nivo">${BOOKS.map(([id, n, c, t], i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="bk-${id}" style="--tc:${c};--tt:${t}">${n}</button>`).join('')}</div>
+  <div class="bcols">${BOOKS.map(([id, n, c, t, list], i) => `<div class="bpanel${i === 0 ? ' on' : ''}" id="bk-${id}" role="tabpanel" style="--tc:${c};--tt:${t}"><h3><span class="tname">${n}</span></h3><ul>${list.map(([b, a, w]) => `<li><b>${b}</b><span class="ba">${a}</span><p>${w}</p></li>`).join('')}</ul></div>`).join('')}</div>
+</div></section>
+
+<section class="band paper" id="izvori"><div class="wrap">
+  <h2>Izvori koje preporučujem</h2>
+  <p class="mute" style="max-width:60ch">Ljudi i institucije od kojih učim i koje proveravam pre nego što napišem broj.</p>
+  <ul class="srcs">${SOURCES.map(([m, n, d, u, dom, c]) => `<li><a href="${u}" rel="noopener" style="--tc:${c}"><span class="mono">${m}</span><span class="st2"><b>${n}</b><span>${d}</span><em>${dom} ↗</em></span></a></li>`).join('')}</ul>
+</div></section>
+
+<section class="band"><div class="wrap eduend">
+  <div><h2>Od čitanja do plana</h2><p class="mute" style="margin:0">Provera traje dva minuta i pokazuje koja su tvoja sledeća tri koraka.</p></div>
+  <div class="actions" style="margin:0"><a class="btn" href="provera.html">Pokreni proveru</a><a class="btn ghost" href="alati.html">Kalkulatori</a></div>
 </div></section>`
 };
 
 const article = (title, tag, mins, html, date = '10. decembar 2026') => ({
   title, search: `Edukativni članak: ${title}. Objavljeno ${date}, sa izvorima i napomenom da je sadržaj opšti.`,
-  body: `<section class="band"><article class="article">
+  body: `<div class="rprog" aria-hidden="true" style="--tc:${(CAT[tag] || CAT['Osnove'])[0]}"><i></i></div><section class="band"><article class="article">
   <a class="back" href="edukacija.html">← Sva edukacija</a>
+  <span class="acat" style="--tc:${(CAT[tag] || CAT['Osnove'])[0]};--tt:${(CAT[tag] || CAT['Osnove'])[1]}">${tag}</span>
   <h1>${title}</h1>
-  <div class="meta">${date} · ${tag} · ${mins}</div>
+  <div class="meta">${date} · ${mins} čitanja</div>
   ${html}
   <p class="small mute" style="margin-top:28px">Tekst je edukativan i opšti; ne zamenjuje savet za tvoju situaciju. Autor je saradnik WVP-a.</p>
   <div class="endcta"><b>Hoćeš da vidiš gde si?</b><p>Provera traje dva minuta i pravi tvoj plan sa sledećim koracima.</p><div class="actions"><a class="btn" href="provera.html">Pokreni proveru</a><a class="btn ghost" href="kontakt.html">Zakaži razgovor</a></div></div>
@@ -739,7 +755,7 @@ const ORDER = ['rezerva', 'dugovi', 'inflacija', 'bolovanje', 'rizici', 'vrste',
 for (const k of ORDER) {
   const f = ARTS[k][0], pg = pages[f]; if (!pg) continue;
   const i = ORDER.indexOf(k), rel = [ORDER[(i + 1) % ORDER.length], ORDER[(i + 2) % ORDER.length]];
-  pg.body = pg.body.replace('<!--related-->', `<section class="band paper"><div class="wrap"><h2>Sledeće za čitanje</h2>${artCards(rel).replace('class="arts"', 'class="arts rel"')}</div></section>`);
+  pg.body = pg.body.replace('<!--related-->', `<section class="band paper"><div class="wrap"><h2>Sledeće za čitanje</h2><div class="relw">${artList(rel)}</div></div></section>`);
 }
 for (const [file, p] of Object.entries(pages)) writeFileSync(new URL(file, import.meta.url), layout({ file, ...p }));
 console.log('Generisano:', Object.keys(pages).join(', '));
